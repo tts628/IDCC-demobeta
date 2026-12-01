@@ -1,18 +1,18 @@
 # DataExchange：SPC 來源表 → 正式 IDCC 全量交換
 
-直接讀取八份 SQL 所用的七張 **SPC SQL Server 實體表**，以 `SELECT *` 取得實際存在的全部欄位與全部資料列，寫入正式 **IDCC PostgreSQL** 的同名表。不再依 View 的欄位投影、計算、JOIN 或篩選讀取，因此不要求來源有 WaterUsed、PowerUsed、SteamUsed 等預設欄位。不改動來源／DemoIDCC，也不受 Demo 開關影響。
+直接讀取八份 SQL 所用的七張 **SPC SQL Server 實體表**，以 `SELECT *` 取得實際存在的全部欄位與全部資料列，寫入正式 **IDCC PostgreSQL** 的spc schema 的同名表，並建立 public 的八個 View。不依 View 的欄位投影、計算、JOIN 或篩選讀取來源原始資料，因此不要求來源有 WaterUsed、PowerUsed、SteamUsed 等預設欄位。不改動來源／DemoIDCC，也不受 Demo 開關影響。
 
 | SPC 來源 | PostgreSQL 目標 |
 |---|---|
-| dbo.DispenserEvent | public."DispenserEvent" |
-| dbo.DyelotsBulkedRecipe | public."DyelotsBulkedRecipe" |
-| dbo.Dyelots | public."Dyelots" |
-| dbo.StepVisits | public."StepVisits" |
-| dbo.Delays | public."Delays" |
-| dbo.Alarms | public."Alarms" |
-| dbo.Machines | public."Machines" |
+| dbo.DispenserEvent | spc."DispenserEvent" |
+| dbo.DyelotsBulkedRecipe | spc."DyelotsBulkedRecipe" |
+| dbo.Dyelots | spc."Dyelots" |
+| dbo.StepVisits | spc."StepVisits" |
+| dbo.Delays | spc."Delays" |
+| dbo.Alarms | spc."Alarms" |
+| dbo.Machines | spc."Machines" |
 
-`StepVisits`、`Dyelots` 被多份 View 共用，各只同步一次。這不是整個 SPC 資料庫備份。舊版的 DispenserProduction、DyeEnergyUsage、DyeEvent、DyeMachines、DyeProduction、DyeStepVisits 計算結果不再產生／更新；如果它們已存在，不會自動刪除。
+`StepVisits`、`Dyelots` 被多份 View 共用，各只同步一次。這不是整個 SPC 資料庫備份。八個 View 現在會在每次同步中一併建立／更新，不帶 vw_ 前綴，詳見下方。
 
 ## Windows 操作
 
@@ -69,13 +69,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\docker.ps1 compose
 1. 在來源以 prepared statement metadata 檢查七個 SELECT 欄位，並檢查目標結構。
 2. 在 PostgreSQL 開啟一個交易與互斥鎖，避免同時執行兩次交換。
 3. 來源逐列讀取，分批寫入 session 暫存表；預設每批最多 500 筆，並按參數數量與約 4 MiB 內容自動縮小。
-4. 七張暫存表筆數核對成功後，短暫鎖定這七張目標表、刪除舊資料、寫入新資料、再次核對筆數，最後一次提交。
+4. 七張暫存表筆數核對成功後，短暫鎖定這七張目標表、刪除舊資料、寫入新資料、再次核對筆數，再更新八個 View，最後一次提交。
 
 提交前出錯會回復整批目標變更。若最後提交時網路中斷，程式會明確標示「提交結果未能確認」，不能假設一定沒提交，請先檢查目標筆數。工具不使用 DROP TABLE、TRUNCATE CASCADE 或全域清除。
 
 若來源資料庫已允許 SNAPSHOT，會使用同一個唯讀快照讀取；未啟用時採逐表讀取，來源持續寫入時，各表讀取時點可能不同。工具不會替來源開啟 SNAPSHOT，也不會執行 ALTER DATABASE。SQL 中 GETDATE 計算仍使用各查詢的執行時間。
 
-目標表不存在時自動建立，保留來源欄位名稱大小寫，欄位允許 NULL。已存在且僅名稱大小寫不同的表會重用，欄位按名稱對應，不重複建立另一張大小寫不同的表。現有一般索引與唯一值限制保留，資料不符合限制就失敗回復，不會自動更改現有欄位。
+目標表不存在時自動建立，保留來源欄位名稱大小寫，欄位允許 NULL。已存在且僅名稱大小寫不同的表會重用，欄位按名稱對應，不重複建立另一張大小寫不同的表。新來源欄位會自動增加，既有型別不強制變更；一般索引與唯一值限制保留，資料不符合限制就失敗回復。
 
 為避免間接影響其他資料，若既有目標是 View、分割／繼承表、啟用 RLS，或存在外鍵、觸發器、identity/generated/sequence 欄位，檢查會停止，不會自行刪除這些限制。這是交換用資料表，不複製 SQL Server 的索引、主鍵、權限、預設值、觸發器或 stored procedure。
 
@@ -85,7 +85,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\docker.ps1 compose
 
 `references/` 保存原始八份 SQL（manifest 保留原始 SHA256），`references/view-queries/` 保存舊版轉換查詢，兩者皆不執行。新流程不需 DATEDIFF_BIG、LAG、時間偏移或資料關聯；時間及數值直接取來源欄位，不重新計算。
 
-已存在的目標表仍須能容納來源欄位；若來源日後新增／刪除欄位造成結構不同，會停止並指出目標結構問題，避免自動刪除既有欄位或依賴。這個限制和 View 預期欄位檢查不同；目前不再要求來源存在任何指定的業務欄位。
+已存在的目標表仍須能容納來源欄位；來源新增欄位時會在同步交易內增加原始表的對應欄位（允許 NULL）；來源移除欄位時保留舊的原始欄位，不自動 DROP，View 依本次來源 metadata 改用型別明確的 NULL。現有欄位型別不相容仍會停止回復，不會強制轉換原始資料。這個限制和 View 預期欄位檢查不同；目前不再要求來源存在任何指定的業務欄位。
 
 ## 型別與精度
 
@@ -155,6 +155,31 @@ docker compose --profile data-exchange stop data-exchange
 
 ## 從舊版 View 同步更新
 
-若排程已啟用，更新整包程式前先停用，避免更新一半時啟動一輪。更新後在 setup 的「定時資料同步」先檢查再啟用，或執行 `schedule.ps1 -Action Enable`。Ubuntu 同樣先 stop，更新完整程式後再 up。原本的計算結果表保留，這次只更新上述七張來源同名表，不自動移除其他表。
+若排程已啟用，更新整包程式前先停用，避免更新一半時啟動一輪。更新後在 setup 的「定時資料同步」先檢查再啟用，或執行 `schedule.ps1 -Action Enable`。Ubuntu 同樣先 stop，更新完整程式後再 up。原本七張 public 原始表會在交易內保留資料搬到 spc。若八個 View 的名字已被其他實體表占用，檢查會停止，請先保留資料改名；不會自動刪除。
 
 setup 的固定「同步排程」狀態會顯示已啟用／已停用／尚未啟用／狀態未知。自動更新在背景讀取，不會重設下方流程進度或鎖住視窗；查詢失敗不會誤顯示已停用。已啟用代表排程服務運作，個別同步結果仍以紀錄中的結束代碼為準。
+
+## 同步時建立八個 View（不帶 vw_）
+
+原始表統一為 `spc."DispenserEvent"`、`spc."DyelotsBulkedRecipe"`、`spc."Dyelots"`、`spc."StepVisits"`、`spc."Delays"`、`spc."Alarms"`、`spc."Machines"`。第一次升級時，既有 public 原始表會在同一交易內以 ALTER TABLE SET SCHEMA 搬移；不刪除資料，解決 DispenserEvent／DyelotsBulkedRecipe 的表和 View 同名衝突。DBeaver 請重新整理 schema。
+
+View 位於 public：DispenserEvent、DispenserProduction、DyeEnergyUsage、DyeEvent、DyelotsBulkedRecipe、DyeMachines、DyeProduction、DyeStepVisits。查詢例如：
+
+```sql
+SELECT * FROM public."DyeEnergyUsage";
+SELECT * FROM spc."StepVisits";
+```
+
+`views.json` 定義欄位型別、運算與依賴，`views.php` 依每次來源 metadata 產生 PostgreSQL View。某個輸出運算所需的來源欄位缺少時，整個該輸出先為 NULL::型別，而不是假造 0；原始表不新增虛構欄位。日後來源欄位出現，下次成功同步會自動增加原始欄位並更新 View，開始使用真實資料。已存在但值為 NULL 的欄位仍沿用原 View 的 COALESCE 規則；這和「來源欄位不存在」不同。
+
+固定投影的七個 View 使用穩定型別（文字／numeric／timestamp），來源數字、日期無法解析時，僅 View 的轉型結果為 NULL，原始資料仍完整保存。DyeStepVisits 保留既有 View 欄位順序／型別，新來源欄位追加在後；來源欄位消失時原輸出保留為 NULL。時間字串保留原 SQL 約七小時偏移，DyeMachines 的 D1／D2 仍採原本全域最早兩筆查找，不改成每機台排程。所有先前已取消的資料篩選仍不恢復。
+
+`--check` 會列出預計搬移、View 與缺少欄位，不寫入資料；正式同步在同一個 PostgreSQL 交易內搬移原始表、增欄、替換資料、CREATE OR REPLACE VIEW。任一步失敗則整批回復。既有 View 若有不相容的輸出型別／順序，或名稱被非 View 物件占用，會停止，不使用 DROP CASCADE。
+
+需要 PostgreSQL 17（專案預設版本）。View 轉型使用 [PostgreSQL 的資料有效性檢查](https://www.postgresql.org/docs/17/functions-info.html#FUNCTIONS-INFO-VALIDITY)。請先停用排程再更新整包程式；在 setup 先檢查，通過再啟用，手動／定時同步都會更新 View。
+
+### View 測試
+
+可在 PHP CLI 執行 `php DataExchange/tests/test-views.php`，驗證缺欄位、未來新增欄位、名稱衝突與搬移計畫。`test.php` 另驗證 View／搬移失敗會使同步回復；`test-target.php` 驗證增欄不刪欄。
+
+PostgreSQL 核心整合測試使用僅供開發測試的 PGlite（不隨產品安裝，也不連客戶資料庫）：將 `generate-view-fixtures.php` 的 JSON 輸出存到暫存檔，再執行 `node DataExchange/tests/test-views-pg.mjs <PGlite dist/index.js 絕對路徑> <JSON 絕對路徑>`。涵蓋八個 View 的完整／缺欄位結構、補上 WaterUsed、無效數字／日期、供料運算、機台 JOIN、事件分類及交易回復。

@@ -50,6 +50,13 @@ $oddColumns=Schema::columns([['Name'=>'CustomerSpecificField','Type'=>-9],['Name
 $s=new FakeSource($oddColumns,$definitions);foreach($s->data as$q=>$rows)$s->data[$q]=[['custom','9',"\x01\x02"]];
 $t=new FakeTarget($definitions);$x=new Exchange($s,$t,static fn($line)=>null);$customJobs=$x->check($definitions);$x->sync($customJobs);
 ensure($t->tables['StepVisits']===[['custom','9','\\x0102']],'Arbitrary source fields not copied');
+foreach(['prepare','views']as$phase){
+    $s=new FakeSource($columns,$definitions);$t=new FakeTarget($definitions);$before=$t->tables;
+    $fail=static function($jobs){throw new SyncError('Simulated view/migration failure');};
+    $x=new Exchange($s,$t,static fn($line)=>null,$phase==='prepare'?$fail:null,$phase==='views'?$fail:null);
+    try{$x->sync($x->check($definitions));throw new Exception('Expected hook failure');}catch(SyncError$error){}
+    ensure($t->tables===$before&&in_array('rollback',$t->calls,true)&&!in_array('commit',$t->calls,true),'View/migration failure committed partial data');
+}
 $precise=Schema::columns([['Name'=>'Amount','Type'=>3,'Precision'=>38,'Scale'=>12],['Name'=>'Date','Type'=>93,'Scale'=>7],['Name'=>'Blob','Type'=>-3],['Name'=>'Flag','Type'=>-7]]);
 ensure($precise[0]['pg_type']==='numeric(38,12)' && Schema::value('12345678901234567890.123456789012',$precise[0])==='12345678901234567890.123456789012','Decimal precision lost');
 ensure($precise[1]['pg_type']==='text' && Schema::value('2026-01-01 00:00:00.1234567',$precise[1])==='2026-01-01 00:00:00.1234567','Date precision lost');

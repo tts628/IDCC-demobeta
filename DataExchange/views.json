@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "views": [
+    {
+      "name": "DispenserEvent",
+      "aliases": {
+        "S": "DispenserEvent"
+      },
+      "from_sql": "{{table:DispenserEvent}} S",
+      "fields": [
+        {
+          "name": "EventID",
+          "type": "numeric",
+          "expression": "{{S.EventID:numeric}}"
+        },
+        {
+          "name": "EventType",
+          "type": "numeric",
+          "expression": "{{S.EventType:numeric}}"
+        },
+        {
+          "name": "Dispenser",
+          "type": "text",
+          "expression": "{{S.Dispenser:text}}"
+        },
+        {
+          "name": "Device",
+          "type": "text",
+          "expression": "{{S.Device:text}}"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "{{S.Dyelot:text}}"
+        },
+        {
+          "name": "ReDye",
+          "type": "numeric",
+          "expression": "{{S.ReDye:numeric}}"
+        },
+        {
+          "name": "StepNumber",
+          "type": "numeric",
+          "expression": "{{S.StepNumber:numeric}}"
+        },
+        {
+          "name": "Code",
+          "type": "text",
+          "expression": "{{S.Code:text}}"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "expression": "{{S.Description:text}}"
+        },
+        {
+          "name": "Description_BIG",
+          "type": "text",
+          "expression": "{{S.Description_BIG:text}}"
+        },
+        {
+          "name": "Description_GB",
+          "type": "text",
+          "expression": "{{S.Description_GB:text}}"
+        },
+        {
+          "name": "CreateDate",
+          "type": "timestamp",
+          "expression": "{{S.CreateDate:timestamp}}"
+        },
+        {
+          "name": "ConfirmDate",
+          "type": "timestamp",
+          "expression": "{{S.ConfirmDate:timestamp}}"
+        },
+        {
+          "name": "FinishDate",
+          "type": "timestamp",
+          "expression": "{{S.FinishDate:timestamp}}"
+        },
+        {
+          "name": "Shift",
+          "type": "numeric",
+          "expression": "{{S.Shift:numeric}}"
+        },
+        {
+          "name": "UserAccount",
+          "type": "text",
+          "expression": "{{S.UserAccount:text}}"
+        }
+      ]
+    },
+    {
+      "name": "DyelotsBulkedRecipe",
+      "aliases": {
+        "S": "DyelotsBulkedRecipe"
+      },
+      "from_sql": "{{table:DyelotsBulkedRecipe}} S",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "text",
+          "expression": "{{S.ID:text}}"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "{{S.Dyelot:text}}"
+        },
+        {
+          "name": "ReDye",
+          "type": "numeric",
+          "expression": "{{S.ReDye:numeric}}"
+        },
+        {
+          "name": "StepNumber",
+          "type": "numeric",
+          "expression": "{{S.StepNumber:numeric}}"
+        },
+        {
+          "name": "Station",
+          "type": "numeric",
+          "expression": "{{S.Station:numeric}}"
+        },
+        {
+          "name": "DevideNo",
+          "type": "numeric",
+          "expression": "{{S.DevideNo:numeric}}"
+        },
+        {
+          "name": "ShotNo",
+          "type": "numeric",
+          "expression": "{{S.ShotNo:numeric}}"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text",
+          "expression": "{{S.ProductCode:text}}"
+        },
+        {
+          "name": "ProductName",
+          "type": "text",
+          "expression": "{{S.ProductName:text}}"
+        },
+        {
+          "name": "ProductType",
+          "type": "numeric",
+          "expression": "{{S.ProductType:numeric}}"
+        },
+        {
+          "name": "ProductLot",
+          "type": "text",
+          "expression": "{{S.ProductLot:text}}"
+        },
+        {
+          "name": "ProductClass",
+          "type": "text",
+          "expression": "{{S.ProductClass:text}}"
+        },
+        {
+          "name": "SN",
+          "type": "text",
+          "expression": "{{S.SN:text}}"
+        },
+        {
+          "name": "Amount",
+          "type": "text",
+          "expression": "{{S.Amount:text}}"
+        },
+        {
+          "name": "Grams",
+          "type": "numeric",
+          "expression": "{{S.Grams:numeric}}"
+        },
+        {
+          "name": "Created",
+          "type": "timestamp",
+          "expression": "{{S.Created:timestamp}}"
+        },
+        {
+          "name": "DispenseStartTime",
+          "type": "timestamp",
+          "expression": "{{S.DispenseStartTime:timestamp}}"
+        },
+        {
+          "name": "DispenseEndTime",
+          "type": "timestamp",
+          "expression": "{{S.DispenseEndTime:timestamp}}"
+        },
+        {
+          "name": "DispenseTime",
+          "type": "timestamp",
+          "expression": "{{S.DispenseTime:timestamp}}"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric",
+          "expression": "{{S.DispenseGrams:numeric}}"
+        },
+        {
+          "name": "DispenseResult",
+          "type": "numeric",
+          "expression": "{{S.DispenseResult:numeric}}"
+        },
+        {
+          "name": "LADispenseResult",
+          "type": "numeric",
+          "expression": "{{S.LADispenseResult:numeric}}"
+        },
+        {
+          "name": "Volume",
+          "type": "numeric",
+          "expression": "{{S.Volume:numeric}}"
+        },
+        {
+          "name": "HostRead",
+          "type": "numeric",
+          "expression": "{{S.HostRead:numeric}}"
+        },
+        {
+          "name": "State",
+          "type": "numeric",
+          "expression": "{{S.State:numeric}}"
+        },
+        {
+          "name": "NeedDispense",
+          "type": "numeric",
+          "expression": "{{S.NeedDispense:numeric}}"
+        },
+        {
+          "name": "MixTankNo",
+          "type": "numeric",
+          "expression": "{{S.MixTankNo:numeric}}"
+        },
+        {
+          "name": "DyeWeightTime",
+          "type": "timestamp",
+          "expression": "{{S.DyeWeightTime:timestamp}}"
+        },
+        {
+          "name": "Process",
+          "type": "numeric",
+          "expression": "{{S.Process:numeric}}"
+        },
+        {
+          "name": "FinalProcess",
+          "type": "numeric",
+          "expression": "{{S.FinalProcess:numeric}}"
+        },
+        {
+          "name": "Dispenser",
+          "type": "text",
+          "expression": "{{S.Dispenser:text}}"
+        },
+        {
+          "name": "TankNo",
+          "type": "numeric",
+          "expression": "{{S.TankNo:numeric}}"
+        },
+        {
+          "name": "Error",
+          "type": "numeric",
+          "expression": "{{S.Error:numeric}}"
+        },
+        {
+          "name": "BucketNo",
+          "type": "numeric",
+          "expression": "{{S.BucketNo:numeric}}"
+        },
+        {
+          "name": "DID",
+          "type": "text",
+          "expression": "{{S.DID:text}}"
+        },
+        {
+          "name": "StepDevideNo",
+          "type": "numeric",
+          "expression": "{{S.StepDevideNo:numeric}}"
+        },
+        {
+          "name": "StepTotalBuckets",
+          "type": "numeric",
+          "expression": "{{S.StepTotalBuckets:numeric}}"
+        },
+        {
+          "name": "ReferenceDyelot",
+          "type": "text",
+          "expression": "{{S.ReferenceDyelot:text}}"
+        },
+        {
+          "name": "DispenseWater",
+          "type": "numeric",
+          "expression": "{{S.DispenseWater:numeric}}"
+        },
+        {
+          "name": "DrainWater",
+          "type": "numeric",
+          "expression": "{{S.DrainWater:numeric}}"
+        },
+        {
+          "name": "DissolveTemperature",
+          "type": "numeric",
+          "expression": "{{S.DissolveTemperature:numeric}}"
+        },
+        {
+          "name": "SchDispenseTime",
+          "type": "timestamp",
+          "expression": "{{S.SchDispenseTime:timestamp}}"
+        },
+        {
+          "name": "UserAccount",
+          "type": "text",
+          "expression": "{{S.UserAccount:text}}"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric",
+          "expression": "{{S.TargetGrams:numeric}}"
+        },
+        {
+          "name": "ActualGrams",
+          "type": "numeric",
+          "expression": "{{S.ActualGrams:numeric}}"
+        },
+        {
+          "name": "FinishTime",
+          "type": "timestamp",
+          "expression": "{{S.FinishTime:timestamp}}"
+        },
+        {
+          "name": "Tagged",
+          "type": "numeric",
+          "expression": "{{S.Tagged:numeric}}"
+        },
+        {
+          "name": "TotalBuckets",
+          "type": "numeric",
+          "expression": "{{S.TotalBuckets:numeric}}"
+        },
+        {
+          "name": "Final",
+          "type": "numeric",
+          "expression": "{{S.Final:numeric}}"
+        },
+        {
+          "name": "DissolveManual",
+          "type": "numeric",
+          "expression": "{{S.DissolveManual:numeric}}"
+        },
+        {
+          "name": "Concentration",
+          "type": "numeric",
+          "expression": "{{S.Concentration:numeric}}"
+        },
+        {
+          "name": "DeductTotalBuckets",
+          "type": "numeric",
+          "expression": "{{S.DeductTotalBuckets:numeric}}"
+        },
+        {
+          "name": "DeductBuckets",
+          "type": "numeric",
+          "expression": "{{S.DeductBuckets:numeric}}"
+        },
+        {
+          "name": "Flow",
+          "type": "numeric",
+          "expression": "{{S.Flow:numeric}}"
+        },
+        {
+          "name": "CallTime",
+          "type": "timestamp",
+          "expression": "{{S.CallTime:timestamp}}"
+        },
+        {
+          "name": "BreakGrams",
+          "type": "numeric",
+          "expression": "{{S.BreakGrams:numeric}}"
+        },
+        {
+          "name": "RecoveryAction",
+          "type": "numeric",
+          "expression": "{{S.RecoveryAction:numeric}}"
+        },
+        {
+          "name": "SmallDye",
+          "type": "numeric",
+          "expression": "{{S.SmallDye:numeric}}"
+        },
+        {
+          "name": "PrepareTank",
+          "type": "numeric",
+          "expression": "{{S.PrepareTank:numeric}}"
+        },
+        {
+          "name": "DeductBox",
+          "type": "numeric",
+          "expression": "{{S.DeductBox:numeric}}"
+        },
+        {
+          "name": "Shade",
+          "type": "text",
+          "expression": "{{S.Shade:text}}"
+        },
+        {
+          "name": "LAState",
+          "type": "numeric",
+          "expression": "{{S.LAState:numeric}}"
+        },
+        {
+          "name": "EstTotalBuckets",
+          "type": "numeric",
+          "expression": "{{S.EstTotalBuckets:numeric}}"
+        },
+        {
+          "name": "OnShelf",
+          "type": "numeric",
+          "expression": "{{S.OnShelf:numeric}}"
+        },
+        {
+          "name": "SortString",
+          "type": "text",
+          "expression": "{{S.SortString:text}}"
+        },
+        {
+          "name": "SAPStatus",
+          "type": "numeric",
+          "expression": "{{S.SAPStatus:numeric}}"
+        }
+      ]
+    },
+    {
+      "name": "DispenserProduction",
+      "aliases": {
+        "S": "DyelotsBulkedRecipe",
+        "D": "Dyelots"
+      },
+      "from_sql": "{{table:DyelotsBulkedRecipe}} S",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "text",
+          "expression": "{{S.ID:text}}"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "{{S.Dyelot:text}}"
+        },
+        {
+          "name": "ReDye",
+          "type": "numeric",
+          "expression": "{{S.ReDye:numeric}}"
+        },
+        {
+          "name": "Machine",
+          "type": "text",
+          "expression": "{{S.Dispenser:text}}"
+        },
+        {
+          "name": "Destination",
+          "type": "text",
+          "expression": "(SELECT {{D.Machine:text}} FROM {{table:Dyelots}} D WHERE {{D.Dyelot:text}}={{S.Dyelot:text}} LIMIT 1)"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text",
+          "expression": "{{S.ProductCode:text}}"
+        },
+        {
+          "name": "ProductName",
+          "type": "text",
+          "expression": "{{S.ProductName:text}}"
+        },
+        {
+          "name": "ProductType",
+          "type": "numeric",
+          "expression": "{{S.ProductType:numeric}}"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric",
+          "expression": "CASE WHEN pg_input_is_valid(replace(replace(replace({{S.Amount:text}}, ',', ''), 'g', ''), ' ', ''), 'numeric') THEN (replace(replace(replace({{S.Amount:text}}, ',', ''), 'g', ''), ' ', ''))::numeric END"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric",
+          "expression": "{{S.DispenseGrams:numeric}}"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp",
+          "expression": "COALESCE({{S.DispenseStartTime:timestamp}},{{S.DispenseTime:timestamp}})"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp",
+          "expression": "{{S.DispenseEndTime:timestamp}}"
+        },
+        {
+          "name": "Process",
+          "type": "numeric",
+          "expression": "{{S.Process:numeric}}"
+        },
+        {
+          "name": "StepNumber",
+          "type": "numeric",
+          "expression": "{{S.StepNumber:numeric}}"
+        },
+        {
+          "name": "DispenseSeconds",
+          "type": "numeric",
+          "expression": "extract(epoch FROM (date_trunc('second',{{S.DispenseEndTime:timestamp}})-date_trunc('second',COALESCE({{S.DispenseStartTime:timestamp}},{{S.DispenseTime:timestamp}}))))"
+        },
+        {
+          "name": "DispenseError",
+          "type": "numeric",
+          "expression": "{{S.DispenseGrams:numeric}}-(CASE WHEN pg_input_is_valid(replace(replace(replace({{S.Amount:text}}, ',', ''), 'g', ''), ' ', ''), 'numeric') THEN (replace(replace(replace({{S.Amount:text}}, ',', ''), 'g', ''), ' ', ''))::numeric END)"
+        }
+      ]
+    },
+    {
+      "name": "DyeEnergyUsage",
+      "aliases": {
+        "S": "StepVisits"
+      },
+      "from_sql": "{{table:StepVisits}} S",
+      "fields": [
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "{{S.Dyelot:text}}"
+        },
+        {
+          "name": "Redye",
+          "type": "numeric",
+          "expression": "{{S.Redye:numeric}}"
+        },
+        {
+          "name": "Machine",
+          "type": "text",
+          "expression": "{{S.Machine:text}}"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp",
+          "expression": "{{S.StartTime:timestamp}}"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp",
+          "expression": "{{S.EndTime:timestamp}}"
+        },
+        {
+          "name": "WaterUsage",
+          "type": "numeric",
+          "expression": "{{S.WaterUsed:numeric}}-lag({{S.WaterUsed:numeric}},1,0::numeric) OVER (PARTITION BY {{S.Dyelot:text}} ORDER BY {{S.EndTime:timestamp}})"
+        },
+        {
+          "name": "PowerUsage",
+          "type": "numeric",
+          "expression": "{{S.PowerUsed:numeric}}-lag({{S.PowerUsed:numeric}},1,0::numeric) OVER (PARTITION BY {{S.Dyelot:text}} ORDER BY {{S.EndTime:timestamp}})"
+        },
+        {
+          "name": "SteamUsage",
+          "type": "numeric",
+          "expression": "{{S.SteamUsed:numeric}}-lag({{S.SteamUsed:numeric}},1,0::numeric) OVER (PARTITION BY {{S.Dyelot:text}} ORDER BY {{S.EndTime:timestamp}})"
+        },
+        {
+          "name": "Note",
+          "type": "text",
+          "expression": "{{S.Notes:text}}"
+        }
+      ]
+    },
+    {
+      "name": "DyeEvent",
+      "aliases": {
+        "S": "Delays"
+      },
+      "from_sql": "{{table:Delays}} S",
+      "fields": [
+        {
+          "name": "EventType",
+          "type": "text",
+          "expression": "CASE WHEN {{S.Name:text}} ILIKE '%異常%' OR {{S.Name:text}} ILIKE '%過載%' OR {{S.Name:text}} ILIKE '%短路%' OR {{S.Name:text}} ILIKE '%斷路%' OR {{S.Name:text}} ILIKE '%Low%' OR {{S.Name:text}} ILIKE '%不足%' OR {{S.Name:text}} ILIKE '%纏車%' OR {{S.Name:text}} ILIKE '%超溫%' THEN '3' WHEN {{S.Name:text}} ILIKE '%超時%' OR {{S.Name:text}} ILIKE '%太%' OR {{S.Name:text}} ILIKE '%無法%' OR {{S.Name:text}} ILIKE '%等待%' THEN '2' WHEN {{S.Name:text}} ILIKE '%暫停%' THEN '2' WHEN {{S.Name:text}} ILIKE '%故障%' OR {{S.Name:text}} ILIKE '%無PLC%' THEN '4' ELSE '1' END"
+        },
+        {
+          "name": "Machine",
+          "type": "text",
+          "expression": "{{S.Machine:text}}"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "COALESCE({{S.Dyelot:text}}, '')"
+        },
+        {
+          "name": "ReDye",
+          "type": "numeric",
+          "expression": "COALESCE({{S.ReDye:numeric}},0)"
+        },
+        {
+          "name": "Description",
+          "type": "text",
+          "expression": "COALESCE({{S.Name:text}}, '')"
+        },
+        {
+          "name": "Description_BIG",
+          "type": "text",
+          "expression": "COALESCE({{S.Name:text}}, '')"
+        },
+        {
+          "name": "Description_Local",
+          "type": "text",
+          "expression": "COALESCE({{S.Name:text}}, '')"
+        },
+        {
+          "name": "CreateDate",
+          "type": "text",
+          "expression": "to_char({{S.StartTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "ConfirmDate",
+          "type": "text",
+          "expression": "to_char({{S.EndTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "FinishDate",
+          "type": "text",
+          "expression": "to_char({{S.EndTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Duration",
+          "type": "numeric",
+          "expression": "{{S.Duration:numeric}}"
+        },
+        {
+          "name": "IdccEventType",
+          "type": "text",
+          "expression": "CASE WHEN {{S.Name:text}} ILIKE '%異常%' OR {{S.Name:text}} ILIKE '%過載%' OR {{S.Name:text}} ILIKE '%短路%' OR {{S.Name:text}} ILIKE '%斷路%' OR {{S.Name:text}} ILIKE '%Low%' OR {{S.Name:text}} ILIKE '%不足%' OR {{S.Name:text}} ILIKE '%纏車%' OR {{S.Name:text}} ILIKE '%超溫%' THEN '1' WHEN {{S.Name:text}} ILIKE '%超時%' OR {{S.Name:text}} ILIKE '%太%' OR {{S.Name:text}} ILIKE '%無法%' OR {{S.Name:text}} ILIKE '%等待%' THEN '2' WHEN {{S.Name:text}} ILIKE '%暫停%' THEN '3' WHEN {{S.Name:text}} ILIKE '%故障%' OR {{S.Name:text}} ILIKE '%無PLC%' THEN '5' ELSE '4' END"
+        }
+      ],
+      "union_tables": [
+        "Delays",
+        "Alarms"
+      ]
+    },
+    {
+      "name": "DyeMachines",
+      "aliases": {
+        "M": "Machines",
+        "D": "Dyelots",
+        "D1": "Dyelots",
+        "D2": "Dyelots",
+        "Q": "Dyelots"
+      },
+      "from_sql": "{{table:Machines}} M LEFT JOIN {{table:Dyelots}} D ON {{D.Machine:text}}={{M.Name:text}} AND {{D.Dyelot:text}}={{M.DispenseDyelot:text}} AND {{D.ReDye:numeric}}={{M.DispenseReDye:numeric}} LEFT JOIN (SELECT * FROM {{table:Dyelots}} Q ORDER BY {{Q.StartTime:timestamp}} ASC NULLS FIRST LIMIT 1 OFFSET 0) D1 ON {{D1.Machine:text}}={{M.Name:text}} LEFT JOIN (SELECT * FROM {{table:Dyelots}} Q ORDER BY {{Q.StartTime:timestamp}} ASC NULLS FIRST LIMIT 1 OFFSET 1) D2 ON {{D2.Machine:text}}={{M.Name:text}}",
+      "fields": [
+        {
+          "name": "Name",
+          "type": "text",
+          "expression": "{{M.Name:text}}"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "COALESCE({{M.DispenseDyelot:text}}, '')"
+        },
+        {
+          "name": "Redye",
+          "type": "numeric",
+          "expression": "COALESCE({{M.DispenseReDye:numeric}},0)"
+        },
+        {
+          "name": "Batch",
+          "type": "text",
+          "expression": "{{D.Batch:text}}"
+        },
+        {
+          "name": "Color",
+          "type": "text",
+          "expression": "{{D.Color:text}}"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric",
+          "expression": "{{D.TotalWeight:numeric}}"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric",
+          "expression": "{{D.TotalVolume:numeric}}"
+        },
+        {
+          "name": "Capacity",
+          "type": "text",
+          "expression": "CASE WHEN {{M.Name:numeric}} IN (1,2,7,11,12,13,14,29,34) THEN 'B' WHEN {{M.Name:numeric}} IN (3,4,5,17,18,19,30,31,35) THEN 'M' ELSE 'S' END"
+        },
+        {
+          "name": "FabricName",
+          "type": "text",
+          "expression": "COALESCE({{D.FabricName:text}}, '')"
+        },
+        {
+          "name": "ColorName",
+          "type": "text",
+          "expression": "COALESCE({{D.ColorName:text}}, '')"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "text",
+          "expression": "COALESCE({{M.MainTemperature:text}}, '')"
+        },
+        {
+          "name": "Program",
+          "type": "text",
+          "expression": "COALESCE({{M.ProgramNumberAndName:text}}, '')"
+        },
+        {
+          "name": "Step",
+          "type": "text",
+          "expression": "COALESCE({{M.StepNumberAndText:text}}, '')"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text",
+          "expression": "COALESCE({{M.ActiveAlarms:text}}, '')"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text",
+          "expression": "to_char({{D.StartTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text",
+          "expression": "to_char({{D.EndTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text",
+          "expression": "{{D1.Dyelot:text}}"
+        },
+        {
+          "name": "Redye1",
+          "type": "numeric",
+          "expression": "{{D1.Redye:numeric}}"
+        },
+        {
+          "name": "Color1",
+          "type": "text",
+          "expression": "{{D1.Color:text}}"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text",
+          "expression": "{{D1.FabricName:text}}"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text",
+          "expression": "{{D1.ColorName:text}}"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric",
+          "expression": "{{D1.TotalWeight:numeric}}"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text",
+          "expression": "to_char({{D1.StartTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text",
+          "expression": "to_char({{D1.EndTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text",
+          "expression": "{{D2.Dyelot:text}}"
+        },
+        {
+          "name": "Redye2",
+          "type": "numeric",
+          "expression": "{{D2.Redye:numeric}}"
+        },
+        {
+          "name": "Color2",
+          "type": "text",
+          "expression": "{{D2.Color:text}}"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text",
+          "expression": "{{D2.FabricName:text}}"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text",
+          "expression": "{{D2.ColorName:text}}"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric",
+          "expression": "{{D2.TotalWeight:numeric}}"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text",
+          "expression": "to_char({{D2.StartTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text",
+          "expression": "to_char({{D2.EndTime:timestamp}} + interval '1 day' * 0.291667, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "Note",
+          "type": "text",
+          "expression": "{{M.ActiveAlarms:text}}"
+        }
+      ]
+    },
+    {
+      "name": "DyeProduction",
+      "aliases": {
+        "S": "Dyelots"
+      },
+      "from_sql": "{{table:Dyelots}} S",
+      "fields": [
+        {
+          "name": "Dyelot",
+          "type": "text",
+          "expression": "{{S.Dyelot:text}}"
+        },
+        {
+          "name": "ReDye",
+          "type": "numeric",
+          "expression": "{{S.ReDye:numeric}}"
+        },
+        {
+          "name": "Machine",
+          "type": "text",
+          "expression": "{{S.Machine:text}}"
+        },
+        {
+          "name": "Batch",
+          "type": "text",
+          "expression": "{{S.Batch:text}}"
+        },
+        {
+          "name": "StartTime",
+          "type": "text",
+          "expression": "to_char({{S.StartTime:timestamp}} + interval '1 day' * 0.29166, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "EndTime",
+          "type": "text",
+          "expression": "to_char({{S.EndTime:timestamp}} + interval '1 day' * 0.29166, 'YYYY-MM-DD HH24:MI:SS')"
+        },
+        {
+          "name": "ProcessTime",
+          "type": "text",
+          "expression": "((extract(epoch FROM (date_trunc('minute',{{S.EndTime:timestamp}})-date_trunc('minute',{{S.StartTime:timestamp}})))/60)/1440)::text"
+        },
+        {
+          "name": "StandardTime",
+          "type": "numeric",
+          "expression": "COALESCE({{S.StandardTime:numeric}},0)"
+        },
+        {
+          "name": "OverRunTime",
+          "type": "numeric",
+          "expression": "((extract(epoch FROM (date_trunc('minute',{{S.EndTime:timestamp}})-date_trunc('minute',{{S.StartTime:timestamp}})))/60)/1440)-{{S.StandardTime:numeric}}"
+        },
+        {
+          "name": "Program",
+          "type": "text",
+          "expression": "{{S.Program:text}}"
+        },
+        {
+          "name": "Notes",
+          "type": "text",
+          "expression": "{{S.Notes:text}}"
+        },
+        {
+          "name": "Color",
+          "type": "text",
+          "expression": "{{S.Color:text}}"
+        },
+        {
+          "name": "CreationTime",
+          "type": "timestamp",
+          "expression": "{{S.CreationTime:timestamp}}"
+        },
+        {
+          "name": "Process",
+          "type": "numeric",
+          "expression": "trunc(extract(epoch FROM (date_trunc('second',{{S.EndTime:timestamp}})-date_trunc('second',localtimestamp)))/NULLIF(extract(epoch FROM (date_trunc('second',{{S.EndTime:timestamp}})-date_trunc('second',{{S.StartTime:timestamp}}))),0))"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric",
+          "expression": "{{S.TotalWeight:numeric}}"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric",
+          "expression": "{{S.TotalVolume:numeric}}"
+        },
+        {
+          "name": "SheetNo",
+          "type": "text",
+          "expression": "{{S.SheetNo:text}}"
+        },
+        {
+          "name": "CustomerName",
+          "type": "text",
+          "expression": "{{S.CustomerName:text}}"
+        },
+        {
+          "name": "CUSTOMER_CODE",
+          "type": "text",
+          "expression": "{{S.CUSTOMER_CODE:text}}"
+        },
+        {
+          "name": "GRAMS_YARD",
+          "type": "numeric",
+          "expression": "{{S.GRAMS_YARD:numeric}}"
+        },
+        {
+          "name": "FABRIC_CODE",
+          "type": "text",
+          "expression": "{{S.FABRIC_CODE:text}}"
+        },
+        {
+          "name": "Shade",
+          "type": "text",
+          "expression": "{{S.Shade:text}}"
+        }
+      ]
+    },
+    {
+      "name": "DyeStepVisits",
+      "dynamic_table": "StepVisits"
+    }
+  ]
+}

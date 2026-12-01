@@ -3,13 +3,14 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 ini_set('display_errors','0');ini_set('log_errors','0');set_time_limit(0);
 require_once __DIR__.'/lib.php';
-use DataExchange\{Exchange,Schema,SqlServerSource,PostgresTarget,SyncError,CommitUncertain};
+require_once __DIR__.'/views.php';
+use DataExchange\{Exchange,Schema,SqlServerSource,PostgresTarget,SyncError,CommitUncertain,ViewManager};
 
 function exchangeDefinitions(): array
 {
     $manifest=json_decode(file_get_contents(__DIR__.'/tables.json'),true,512,JSON_THROW_ON_ERROR);
     $expected=['DispenserEvent','DyelotsBulkedRecipe','Dyelots','StepVisits','Delays','Alarms','Machines'];
-    if(($manifest['schema']??'')!=='public'||($manifest['source_profile']??'')!=='SPC'||($manifest['target_profile']??'')!=='IDCC_SERVER'||($manifest['mode']??'')!=='full_replace'||($manifest['scope']??'')!=='source_tables')throw new SyncError('交換設定必須是 SPC → 正式 IDCC_SERVER，public schema、來源實體表 full_replace。');
+    if(($manifest['schema']??'')!=='spc'||($manifest['views_schema']??'')!=='public'||($manifest['source_profile']??'')!=='SPC'||($manifest['target_profile']??'')!=='IDCC_SERVER'||($manifest['mode']??'')!=='full_replace'||($manifest['scope']??'')!=='source_tables')throw new SyncError('交換設定必須是 SPC → 正式 IDCC_SERVER，spc schema、來源實體表 full_replace。');
     $names=array_column($manifest['tables']??[],'table');$sorted=$names;$allowed=$expected;sort($sorted);sort($allowed);
     if($sorted!==$allowed)throw new SyncError('交換設定必須包含指定的七張來源表，每張一次。');
     $definitions=[];
@@ -84,18 +85,19 @@ function exchangeMain(array$args): int
     try{
         $definitions=exchangeDefinitions();
         $emit('來源：SPC SQL Server → 目標：正式 IDCC PostgreSQL（不受 Demo 開關影響）');
-        $emit('範圍：七張來源實體表；SELECT * 同步全部現有欄位與資料列，不執行 View 計算或關聯。');
+        $emit('範圍：七張來源實體表；SELECT * 同步全部現有欄位與資料列，原始表在 spc；同步後建立 public 的八個 View，缺少欄位以 NULL 代替。');
         [$sourceConnection,$pdo]=exchangeConnections();
-        $source=new SqlServerSource($sourceConnection,$timeout);$target=new PostgresTarget($pdo);
-        $exchange=new Exchange($source,$target,$emit);$jobs=$exchange->check($definitions);
+        $source=new SqlServerSource($sourceConnection,$timeout);$target=new PostgresTarget($pdo,'spc',true);
+        $views=new ViewManager($pdo,$emit);
+        $exchange=new Exchange($source,$target,$emit,[$views,'prepare'],[$views,'apply']);$jobs=$exchange->check($definitions);$views->plan($jobs);
         if(!$sync){$emit('檢查完成，沒有更動來源或目標資料。正式交換請使用 --sync。');return 0;}
         if(!$yes){
-            $emit('將全量替換正式 IDCC 的這七張來源同名表；來源零筆也會清空對應目標表。其他表不在同步範圍。');
+            $emit('將全量替換正式 IDCC 的這七張來源同名表；來源零筆也會清空對應目標表，並更新 public 的八個 View；首次會將舊原始表搬到 spc。');
             $emit('輸入 SYNC 確認執行，其他輸入取消：');
             if(trim(fgets(STDIN)?:'')!=='SYNC'){$emit('已取消，未更動資料。');return 0;}
         }
         $summary=$exchange->sync($jobs,$batch);
-        $emit('交換完成，七張目標表已一併提交：');
+        $emit('交換完成，七張原始表與八個 View 已一併提交：');
         foreach($summary as$table=>$count)$emit('  '.$table.'：'.$count.' 筆');
         return 0;
     }finally{if($sourceConnection!==null)sqlsrv_close($sourceConnection);}

@@ -1,5 +1,5 @@
 {
-  "schema": "public",
+  "schema": "spc",
   "source_profile": "SPC",
   "target_profile": "IDCC_SERVER",
   "mode": "full_replace",
@@ -81,5 +81,6 @@
       "file": "references/vw_DyeStepVisits.txt",
       "sha256": "8673f72e88718c2f72a46336720f8c155e5b22f36d368bbd7ace1e69b4958d6d"
     }
-  ]
+  ],
+  "views_schema": "public"
 }

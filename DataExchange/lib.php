@@ -138,7 +138,7 @@ final class SqlServerSource implements Source
 final class PostgresTarget implements Target
 {
     private array $inserts = [];
-    public function __construct(private \PDO $pdo, private string $schema = 'public') { Schema::quote($schema); }
+    public function __construct(private \PDO $pdo, private string $schema = 'public', private bool $allowNewColumns = false) { Schema::quote($schema); }
     private function qualified(string $table): string { return Schema::quote($this->schema) . '.' . Schema::quote($table); }
     public function inspect(string $table, array $columns): array
     {
@@ -158,9 +158,9 @@ final class PostgresTarget implements Target
             if ($field['is_generated'] !== 'NEVER' || $field['is_identity'] === 'YES' || str_starts_with((string)$field['column_default'],'nextval(')) throw new SyncError('目標有自動產生或流水號欄位，工具不會自動更改它：' . $table);
             $key=strtolower($field['column_name']); if (isset($lookup[$key])) throw new SyncError('目標欄位大小寫不明確：' . $table); $lookup[$key]=$field['column_name'];
         }
-        if(count($fields)!==count($columns)) throw new SyncError('目標欄位數與來源不同，請先調整結構；不會自動刪除或新增現有欄位：' . $table);
-        $names=[];foreach($columns as $column){$key=strtolower($column['name']);if(!isset($lookup[$key]))throw new SyncError('目標缺少來源欄位：'.$table.'.'.$column['name']);$names[]=$lookup[$key];}
-        return ['table'=>$match['relname'],'exists'=>true,'columns'=>$names];
+        if(!$this->allowNewColumns && count($fields)!==count($columns)) throw new SyncError('目標欄位數與來源不同，請先調整結構；不會自動刪除或新增現有欄位：' . $table);
+        $names=[];$missing=[];foreach($columns as $column){$key=strtolower($column['name']);if(!isset($lookup[$key])){if(!$this->allowNewColumns)throw new SyncError('目標缺少來源欄位：'.$table.'.'.$column['name']);$missing[]=$column;}$names[]=$lookup[$key]??$column['name'];}
+        return ['table'=>$match['relname'],'exists'=>true,'columns'=>$names,'missing'=>$missing];
     }
     public function begin(): void
     {
@@ -202,6 +202,7 @@ final class PostgresTarget implements Target
         foreach($jobs as $index=>$job){
             $target=$this->inspect($targets[$index]['table'],$job['columns']);
             $name=$this->qualified($target['table']);
+            foreach($target['missing']??[] as $column){$this->pdo->exec('ALTER TABLE '.$name.' ADD COLUMN '.Schema::quote($column['name']).' '.$column['pg_type']);}
             $this->pdo->exec('DELETE FROM '.$name);
             $dst=implode(',',array_map([Schema::class,'quote'],$target['columns']));
             $src=implode(',',array_map(static fn($c)=>Schema::quote($c['name']),$job['columns']));
@@ -215,7 +216,7 @@ final class PostgresTarget implements Target
 
 final class Exchange
 {
-    public function __construct(private Source $source,private Target $target,private $emit) {}
+    public function __construct(private Source $source,private Target $target,private $emit,private $prepare=null,private $finish=null) {}
     public function check(array $definitions): array
     {
         $jobs=[];
@@ -233,6 +234,7 @@ final class Exchange
         $summary=[];
         try{
             $this->target->begin();
+            if($this->prepare)($this->prepare)($jobs);
             $snapshot=$this->source->beginRead();
             ($this->emit)($snapshot?'來源使用唯讀 SNAPSHOT，一致時點讀取。':'來源未啟用 SNAPSHOT，採逐表讀取；持續寫入時，各表讀取時點可能不同。');
             foreach($jobs as $index=>&$job){
@@ -255,6 +257,7 @@ final class Exchange
             $this->source->finishRead();
             ($this->emit)('全部來源讀取完成，正在一次替換正式 IDCC 的目標資料…');
             $this->target->replace($jobs);
+            if($this->finish)($this->finish)($jobs);
             try{$this->target->commit();}catch(\Throwable$error){throw new CommitUncertain('最後提交結果未能確認。請先檢查目標筆數，再決定是否重跑。',0,$error);}
             return $summary;
         }catch(\Throwable$error){

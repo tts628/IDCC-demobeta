@@ -214,7 +214,7 @@ $savePages=New-Button $pageButtons '儲存頁面選擇' {
 $exchangeLayout=New-Object Windows.Forms.TableLayoutPanel;$exchangeLayout.Dock='Fill';$exchangeLayout.ColumnCount=1;$exchangeLayout.RowCount=4
 foreach($height in @(90,48,78)){[void]$exchangeLayout.RowStyles.Add((New-Object Windows.Forms.RowStyle('Absolute',$height)))}
 [void]$exchangeLayout.RowStyles.Add((New-Object Windows.Forms.RowStyle('Percent',100)));$exchangeTab.Controls.Add($exchangeLayout)
-$exchangeLayout.Controls.Add((New-Label "選用流程：先安裝環境，並在資料庫設定儲存、套用 SPC 連線。`n啟用後立即執行，再每 10 分鐘將 SPC 來源實體表全欄位替換至正式 IDCC PostgreSQL 的七張表。`n不受 Demo 開關影響；來源零筆也會清空目標。上一輪未完成時不重複執行。"),0,0)
+$exchangeLayout.Controls.Add((New-Label "選用流程：先安裝環境，並在資料庫設定儲存、套用 SPC 連線。`n啟用後立即執行，再每 10 分鐘將 SPC 來源實體表全欄位替換至正式 IDCC PostgreSQL 的七張表。`n同步後更新 public 的八個 View，原始表保存在 spc，缺欄位暫為 NULL。`n不受 Demo 開關影響；來源零筆也會清空目標。上一輪未完成時不重複執行。"),0,0)
 $exchangeButtons=New-Object Windows.Forms.FlowLayoutPanel;$exchangeButtons.Dock='Fill';$exchangeLayout.Controls.Add($exchangeButtons,0,1)
 $exchangeCheck=New-Button $exchangeButtons '先檢查（不寫入）' {Start-Task SyncCheck}
 $exchangeEnable=New-Button $exchangeButtons '啟用每 10 分鐘同步' {

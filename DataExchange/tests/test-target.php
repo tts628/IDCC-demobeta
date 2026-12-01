@@ -55,3 +55,10 @@ $p=new CatalogPdo;$p->lock=false;$target=new PostgresTarget($p);
 try{$target->begin();throw new Exception('Concurrent exchange accepted');}catch(SyncError$error){$target->rollback();}
 assertTarget(!$p->transaction,'Lock failure transaction not released');
 echo "PASS: production target adapter guards (mocked PostgreSQL), case mapping, bound data, scoped replacement, unsafe target rejection and concurrency lock\n";
+
+$pdo=new CatalogPdo;$columns[]=Schema::columns([['Name'=>'NewEnergy','Type'=>3,'Precision'=>18,'Scale'=>2]])[0];
+$target=new PostgresTarget($pdo,'spc',true);$info=$target->inspect('Dyelots',$columns);
+assertTarget(count($info['missing'])===1,'New source column was not planned');
+$target->begin();$target->replace([['table'=>'Dyelots','columns'=>$columns,'stage'=>'exchange_test','rows'=>2]]);$target->rollback();
+assertTarget(str_contains(implode("\n",$pdo->sql),'ADD COLUMN "NewEnergy" numeric(18,2)'),'New source column not added transactionally');
+echo "PASS: new source columns automatically added without dropping existing fields\n";
