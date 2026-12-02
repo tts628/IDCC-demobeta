@@ -167,15 +167,15 @@ ORDER BY FormattedUploadTime ASC;";
     // var_dump($sql);
 // var_dump($endDateTime);
 
-    $stmt = sqlsrv_query($conn, $sql);
+    $stmt = \Config\SqlBridge\query($conn, $sql);
     if ($stmt === false) {
-        die(print_r(sqlsrv_errors(), true));
+        die(print_r(\Config\SqlBridge\errors(), true));
     }
 
     $data_table_1 = array();
     $i = 0;
     $data_tabletitle_temp = [];
-    while ($row_machine = sqlsrv_fetch_array($stmt)) {
+    while ($row_machine = \Config\SqlBridge\fetch_array($stmt)) {
         $name_array[] = array($row_machine['Machine']);
         $Dyelot_array[] = array($row_machine['Dyelot']);
         $UploadTime_array[] = array($row_machine['FormattedUploadTime']);
@@ -348,7 +348,7 @@ foreach ($daily_runtimes as $date => $total_runtime) {
 
 //var_dump($jsonData_table);
 // 產能報表完
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 

@@ -5,7 +5,7 @@ class MachineNameModel
     {
         $rootPath = $_SERVER['DOCUMENT_ROOT'];
         $clientRoot = explode('/', $_SERVER["REQUEST_URI"])[1];
-        require_once ($rootPath . '/' . $clientRoot . '/db/database_SPC.php');
+        require_once ($rootPath . '/' . $clientRoot . '/env/database_SPC.php');
 
         $machineNameSql = "SELECT
             DISTINCT(Machine)
@@ -14,19 +14,19 @@ class MachineNameModel
         ORDER BY
             Machine";
 
-        $machineNameStmt = sqlsrv_prepare($conn, $machineNameSql);
+        $machineNameStmt = \Config\SqlBridge\prepare($conn, $machineNameSql);
 
         // Execute the statement
-        if (!sqlsrv_execute($machineNameStmt)) {
+        if (!\Config\SqlBridge\execute($machineNameStmt)) {
             // echo json_encode("stmt yield execution is false");
-            echo json_encode(sqlsrv_errors());
-            sqlsrv_close($conn);
+            echo json_encode(\Config\SqlBridge\errors());
+            \Config\SqlBridge\close($conn);
             exit();
         }
 
         $data = [];
         // Fetch results
-        while ($row = sqlsrv_fetch_array($machineNameStmt, SQLSRV_FETCH_ASSOC)) {
+        while ($row = \Config\SqlBridge\fetch_array($machineNameStmt, SQLSRV_FETCH_ASSOC)) {
             $data[] = $row["Machine"];
         }
 

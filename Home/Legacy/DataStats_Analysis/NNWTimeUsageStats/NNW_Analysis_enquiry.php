@@ -1,7 +1,7 @@
 <?php
 // error_reporting(E_ALL);
 // ini_set('display_errors', '1');
-session_start();
+\Config\SqlBridge\start_session();
 $_SESSION['user'] = 'test';
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/language/language.php");
@@ -513,7 +513,7 @@ $lang->load("menu");
         //   sqlsrv_close($conn);
         ?>
 
-        // options=<?//php echo json_encode($options); ?>;
+        // options=<?//php echo json_encode($options ?? []); ?>;
         // options.unshift("D1202+D1204");
 
         // console.log(optionsID);

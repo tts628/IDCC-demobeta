@@ -46,19 +46,19 @@
 FROM [Daluen_mds_report]
 ORDER BY [年]
 ";
-    $stmt = sqlsrv_query($conn, $sql);
+    $stmt = \Config\SqlBridge\query($conn, $sql);
     if ($stmt === false) {
-        die(print_r(sqlsrv_errors(), true));
+        die(print_r(\Config\SqlBridge\errors(), true));
     }
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $options[] = $row['年'];
     }
 
 
-    foreach ($options as $index => $option) {
+    foreach (($options ?? []) as $index => $option) {
         if ($index % 7 == 0 && $index != 0)
             echo "<br>";
-        if ($option == end($options))
+        if ($option == (!empty($options) ? end($options) : ''))
             echo "<input type='checkbox'  id='$option' value='$option' checked onclick='handleCheckbox(this)'>";
         else
             echo "<input type='checkbox'  id='$option' value='$option' onclick='handleCheckbox(this)'>";
@@ -152,7 +152,7 @@ ORDER BY [年]
             //   ajaxCall()
             // }, 300000);
         }
-        ajaxCall(["<?php echo end($options); ?>"])
+        ajaxCall(["<?php echo (!empty($options) ? end($options) : ''); ?>"])
 
 
 

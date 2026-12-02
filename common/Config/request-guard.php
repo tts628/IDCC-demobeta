@@ -1,5 +1,9 @@
 <?php
+require_once __DIR__.'/SqlBridge.php';
 if (PHP_SAPI !== 'cli') {
+    if(session_status()===PHP_SESSION_NONE&&!headers_sent())session_start();
+    require_once __DIR__ . '/DataState.php';
+    idccInstallDataState();
     require_once __DIR__ . '/PageFeatures.php';
     $root = str_replace('\\', '/', dirname(__DIR__, 2)) . '/';
     $script = str_replace('\\', '/', realpath($_SERVER['SCRIPT_FILENAME'] ?? '') ?: '');

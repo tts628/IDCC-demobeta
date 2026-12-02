@@ -68,8 +68,8 @@ strlen($end_date) > 15){
 }
 
 $sql1="SELECT * from DyeMachines";
-$result_mach=sqlsrv_query($link,$sql1)or die("sql error:".sqlsrv_errors()); 
-while ($row_mach=sqlsrv_fetch_array($result_mach)){
+$result_mach=\Config\SqlBridge\query($link,$sql1)or die("sql error:".\Config\SqlBridge\errors()); 
+while ($row_mach=\Config\SqlBridge\fetch_array($result_mach)){
     //$today=date("2020-10-24");
     $today=date("Y_m-d");
     if($start_date!=''&&$end_date!=''){
@@ -170,13 +170,13 @@ while ($row_mach=sqlsrv_fetch_array($result_mach)){
         ,[State]
         ,[DeliveryTime] from DyeProduction where '$today' between CONVERT(varchar,StartTime ,23) and CONVERT(varchar,EndTime ,23)";
     }
-    $result=sqlsrv_query($link,$sql)or die("sql error:".sqlsrv_errors());
+    $result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors());
         echo "
         <div class='card-deck'>
             <div class='card'>
                 <div class='card-header'><h5>$row_mach[Name]</h5></div>
         ";//機台名稱
-       while ($row=sqlsrv_fetch_array($result)) {
+       while ($row=\Config\SqlBridge\fetch_array($result)) {
             if ($row_mach['Name']==$row['Machine']) {
                 //顏色
             if($row['Color']==''){

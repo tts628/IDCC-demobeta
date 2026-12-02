@@ -57,18 +57,18 @@ class DateLimitModel
                 )
                 AND StartTime IS NOT NULL";
 
-            $dateLimitStmt = sqlsrv_prepare($conn, $dateLimitSql, $machines);
+            $dateLimitStmt = \Config\SqlBridge\prepare($conn, $dateLimitSql, $machines);
 
             // Execute the statement
-            if (!sqlsrv_execute($dateLimitStmt)) {
+            if (!\Config\SqlBridge\execute($dateLimitStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
+                var_dump(\Config\SqlBridge\errors());
                 throw new Exception('Query error on dateLimitStmt');
             }
 
             $data = [];
             // Fetch results
-            while ($row = sqlsrv_fetch_array($dateLimitStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($dateLimitStmt, SQLSRV_FETCH_ASSOC)) {
                 $data = $row;
             }
 

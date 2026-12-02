@@ -7,12 +7,12 @@ $conn = $dbMapper->getLink(['IDCC', 'ReturnDatesAsStrings']);
 
 $sql = " SELECT * FROM [Dispenser_LA302F_RealtimeFlie] ";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 } else {
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
         $allRows[] = $row;
     }
@@ -27,12 +27,12 @@ if ($stmt === false) {
 
 $sql2 = " SELECT [ProductCode] ,[ProductName] FROM [DispenserProduction] GROUP BY  [ProductCode] ,[ProductName]";
 
-$stmt2 = sqlsrv_query($conn, $sql2);
+$stmt2 = \Config\SqlBridge\query($conn, $sql2);
 
 if ($stmt2 === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 } else {
-    while ($row2 = sqlsrv_fetch_array($stmt2, SQLSRV_FETCH_ASSOC)) {
+    while ($row2 = \Config\SqlBridge\fetch_array($stmt2, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
         $allRows2[] = $row2;
     }
@@ -46,12 +46,12 @@ $conn2 = $dbMapper3->getLink(['SPC', 'ReturnDatesAsStrings']);
 // print_r($conn2);
 $sql3 = " SELECT [Dyelot] ,[OrderNo] FROM [Dyelots] ";
 
-$stmt3 = sqlsrv_query($conn2, $sql3);
+$stmt3 = \Config\SqlBridge\query($conn2, $sql3);
 
 if ($stmt3 === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 } else {
-    while ($row3 = sqlsrv_fetch_array($stmt3, SQLSRV_FETCH_ASSOC)) {
+    while ($row3 = \Config\SqlBridge\fetch_array($stmt3, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
         $allRows3[] = $row3;
     }

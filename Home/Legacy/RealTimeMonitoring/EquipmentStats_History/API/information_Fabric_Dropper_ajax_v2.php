@@ -38,15 +38,15 @@ FROM [FinishMachines]
 where [Name] in $selectedOption_machine_number
 
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temperature = array();
 $rpm = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $machine[]= $row["IoData"];
 
 }
@@ -73,7 +73,7 @@ foreach ($dataArray as $item) {
     var_dump($value);
 }
 
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 function getValueOrDefault($defaultValue) {
     return isset($defaultValue) ? $defaultValue : '&nbsp;';
 }

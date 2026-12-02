@@ -62,13 +62,13 @@ class DyelotMonthStatisticsModel
             ORDER BY
                 Min(EndTime)";
 
-            $dyelotMonthStatisticsStmt = sqlsrv_prepare($conn, $dyelotMonthStatisticsSql, $params);
+            $dyelotMonthStatisticsStmt = \Config\SqlBridge\prepare($conn, $dyelotMonthStatisticsSql, $params);
 
             // Execute the statement
-            if (!sqlsrv_execute($dyelotMonthStatisticsStmt)) {
+            if (!\Config\SqlBridge\execute($dyelotMonthStatisticsStmt)) {
                 // Handle invalid sql execution
-                sqlsrv_close($conn);
-                throw new Exception('Invalid sql query execution: ' . sqlsrv_errors());
+                \Config\SqlBridge\close($conn);
+                throw new Exception('Invalid sql query execution: ' . \Config\SqlBridge\errors());
             }
 
             function replaceSpaces($str) {
@@ -78,7 +78,7 @@ class DyelotMonthStatisticsModel
             $data = $sqlData = [];
             $monthMap = ["機台\月份"];
             // Fetch results
-            while ($row = sqlsrv_fetch_array($dyelotMonthStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($dyelotMonthStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
                 // $data[$row["Month"]][$row["Machine"]] = $row["Dyelots"];
                 $Machine = $row["Machine"];
                 $Month = $row["Month"];

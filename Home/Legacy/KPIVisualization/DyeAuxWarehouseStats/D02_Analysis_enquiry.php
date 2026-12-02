@@ -499,7 +499,7 @@ $lang->load("menu");
         //   sqlsrv_close($conn);
         ?>
 
-        // options=<?//php echo json_encode($options);           ?>;
+        // options=<?//php echo json_encode($options ?? []);           ?>;
         // options.unshift("D1202+D1204");
 
         // console.log(optionsID);
@@ -723,7 +723,7 @@ $lang->load("menu");
             },
             success: function (response) {
 
-                // options=<?php echo json_encode($options); ?>;
+                // options=<?php echo json_encode($options ?? []); ?>;
                 // options.unshift("D1202+D1204");
 
                 options = JSON.parse(response);
@@ -791,7 +791,7 @@ $lang->load("menu");
             },
             success: function (response) {
 
-                // options=<?php echo json_encode($options); ?>;
+                // options=<?php echo json_encode($options ?? []); ?>;
                 // options.unshift("D1202+D1204");
 
                 options = JSON.parse(response);

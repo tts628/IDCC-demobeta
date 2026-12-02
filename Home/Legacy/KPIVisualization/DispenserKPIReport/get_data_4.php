@@ -35,29 +35,29 @@ $sql = "select * FROM (SELECT  CAST([重量] AS DECIMAL(18,2)) as 'TotalWeight'
 from [ERP_Production] where [製程]='染色')DyeProduction
  where  EndTime < '$today_end' and EndTime > '$today_start' and CONVERT(FLOAT, TotalWeight) != '' and CONVERT(FLOAT, TotalWeight) > '0'";
 
-$result = sqlsrv_query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+$result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
 
 if ($result === false) {
     // 查询执行失败，打印错误信息
-    die( print_r( sqlsrv_errors(), true));
+    die( print_r( \Config\SqlBridge\errors(), true));
 }
 
-$num = sqlsrv_num_rows($result);//生產缸數
+$num = \Config\SqlBridge\num_rows($result);//生產缸數
 
 $weight_all = 0;
 
 $time = 0;
 
 //抓今天有運作的資料
-while ($row = sqlsrv_fetch_array($result)) {
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     $weight = $row['TotalWeight'];
     $weight_all = $weight_all + $weight;//生產量
 }
 
 $sql_2 = "select * from DyeProduction where  EndTime < '$today_end' and EndTime > '$today_start' and OverRunTime > '0.04167'";
 
-$result_2 = sqlsrv_query($link, $sql_2, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
-$num_2 = sqlsrv_num_rows($result_2);//延遲缸數
+$result_2 = \Config\SqlBridge\query($link, $sql_2, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+$num_2 = \Config\SqlBridge\num_rows($result_2);//延遲缸數
 
 
 $all_data_array[] = array("chart_name" => 'data4', "number1" => $weight_all, "number2" => $num, "delay" => $num_2);

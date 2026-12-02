@@ -232,9 +232,9 @@ END
 
 
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $data_table = array();
@@ -256,7 +256,7 @@ function compared_to_this_year_percent($compared_year,$this_year) {
 $i=0;
 $data_table_x = ["50以下","50~120","120~240","240~320","320~480","480以上"];
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
   // 整個table
   $data_table[] = array(

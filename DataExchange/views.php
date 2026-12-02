@@ -35,7 +35,9 @@ final class ViewBuilder
                         [, $alias,$field,$type]=$parts;$table=$aliases[$alias];$found=null;
                         foreach($sources[$table]['columns']as$c)if(strcasecmp($c['source_name']??$c['name'],$field)===0){$found=$c;break;}
                         if(!$found){$absent[$table.'.'.$field]=true;return 'NULL::'.$type;}
-                        return self::convert($alias.'.'.Schema::quote($found['name']),$type);
+                        $sql=$alias.'.'.Schema::quote($found['name']);
+                        if($type==='numeric'&&($found['pg_type']??'')==='boolean')return 'CASE WHEN '.$sql.' IS NULL THEN NULL::numeric WHEN '.$sql.' THEN 1::numeric ELSE 0::numeric END';
+                        return self::convert($sql,$type);
                     },$template);
                 };
                 $fields=[];

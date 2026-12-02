@@ -26,11 +26,11 @@ FROM [LabProduction]
 where EndTime >= '$today_start' and EndTime <= '$today_end'
 and [Name] <> 'test'";
 
-$result_quantity = sqlsrv_query($link, $sql_quantity) or die("sql error" . sqlsrv_errors());
+$result_quantity = \Config\SqlBridge\query($link, $sql_quantity) or die("sql error" . \Config\SqlBridge\errors());
 
 //$num = sqlsrv_num_rows($result);
 $quantity_total = 0;
-while ($row_quantity = sqlsrv_fetch_array($result_quantity)) {
+while ($row_quantity = \Config\SqlBridge\fetch_array($result_quantity)) {
     // $quantity = $row_quantity['quantity'];
     // $quantity_total = $quantity_total + $quantity;
     // $quantity_total = $quantity_total + 1;
@@ -44,11 +44,11 @@ while ($row_quantity = sqlsrv_fetch_array($result_quantity)) {
 
 $sql_reconsider = "select COUNT(*) AS reconsider from LabProduction where EndTime >= '$today_start' and EndTime <= '$today_end' and ExportCode<>'' GROUP BY Dyelot ";
 
-$result_reconsider = sqlsrv_query($link, $sql_reconsider) or die("sql error" . sqlsrv_errors());
+$result_reconsider = \Config\SqlBridge\query($link, $sql_reconsider) or die("sql error" . \Config\SqlBridge\errors());
 
 //$num = sqlsrv_num_rows($result);
 $reconsider_total = 0;
-while ($row_reconsider = sqlsrv_fetch_array($result_reconsider)) {
+while ($row_reconsider = \Config\SqlBridge\fetch_array($result_reconsider)) {
     $reconsider = $row_reconsider['reconsider'];
     // $reconsider_total = $reconsider_total + $reconsider;
     $reconsider_total = $reconsider_total + 1;
@@ -58,11 +58,11 @@ while ($row_reconsider = sqlsrv_fetch_array($result_reconsider)) {
 
 $sql_confirm = "select COUNT(*) AS confirm from LabProduction where EndTime >= '$today_start' and EndTime <= '$today_end' and ExportCode='' GROUP BY Dyelot , ShotNo , ExportCode ";
 
-$result_confirm = sqlsrv_query($link, $sql_confirm) or die("sql error" . sqlsrv_errors());
+$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or die("sql error" . \Config\SqlBridge\errors());
 
 //$num = sqlsrv_num_rows($result);
 $confirm_total = 0;
-while ($row_reconsider = sqlsrv_fetch_array($result_confirm)) {
+while ($row_reconsider = \Config\SqlBridge\fetch_array($result_confirm)) {
     $confirm = $row_reconsider['confirm'];
     // $confirm_total = $confirm_total + $confirm;
     $confirm_total = $confirm_total + 1;
@@ -91,11 +91,11 @@ SELECT [Machine],
   
   ";
 
-$result_confirm = sqlsrv_query($link, $sql_confirm) or die("sql error" . sqlsrv_errors());
+$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or die("sql error" . \Config\SqlBridge\errors());
 
 //$num = sqlsrv_num_rows($result);
 $confirm_total = 0;
-while ($row_reconsider = sqlsrv_fetch_array($result_confirm)) {
+while ($row_reconsider = \Config\SqlBridge\fetch_array($result_confirm)) {
     // $confirm = $row_reconsider['confirm'];
     // $confirm_total = $confirm_total + $confirm;
     // $confirm_total = $confirm_total + 1;
@@ -107,6 +107,6 @@ while ($row_reconsider = sqlsrv_fetch_array($result_confirm)) {
 $all_data_array[] = array("quantity" => $quantity_total, "reconsider" => $reconsider_total, "dripping_total" => $dripping_total, "average_success_rate" => $home_index_average_success_rate, "confirm" => $confirm_total);
 
 echo json_encode($all_data_array);
-sqlsrv_close($link);
+\Config\SqlBridge\close($link);
 
 ?>

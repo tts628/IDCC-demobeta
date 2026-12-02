@@ -84,10 +84,10 @@ ORDER BY [new_end_hour_plus_one_hour] DESC
 ";
 
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
@@ -107,7 +107,7 @@ $data_time = array();
 
 
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
 
@@ -131,14 +131,14 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 $sql = "SELECT COUNT(DISTINCT  [Machine])AS 'num'
 FROM [DyeEnergyUsage]";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 $machine_num = 0;
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
   $machine_num = $row['num'];
 
 }
@@ -202,14 +202,14 @@ FROM (
 )
 GROUP BY [Machine],  [new_end_hour_plus_one_hour]";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 $machine_using_num_array = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
   $machine_using_num_array[] = $row['Machine'];
 
 }
@@ -221,8 +221,8 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 $machine_using_num = count($machine_using_num_array);
 
 
-sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
+\Config\SqlBridge\free_stmt($stmt);
+\Config\SqlBridge\close($conn);
 
 // $jsonData_Temperature1 = json_encode($lastTemperature1);
 // $jsonData_Temperature2 = json_encode($lastTemperature2);

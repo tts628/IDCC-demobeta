@@ -13,13 +13,13 @@ class MaintenanceFormModel
             FROM Maintenance_Records 
             WHERE Deleted = 0";
 
-            $maintenanceFormStmt = sqlsrv_prepare($conn, $maintenanceFormSql);
+            $maintenanceFormStmt = \Config\SqlBridge\prepare($conn, $maintenanceFormSql);
 
             // Execute the statement
-            if (!sqlsrv_execute($maintenanceFormStmt)) {
+            if (!\Config\SqlBridge\execute($maintenanceFormStmt)) {
                 // Handle invalid sql execution
-                sqlsrv_close($conn);
-                throw new Exception('Sql error: ' . sqlsrv_errors());
+                \Config\SqlBridge\close($conn);
+                throw new Exception('Sql error: ' . \Config\SqlBridge\errors());
             }
 
             $columnDefs = [
@@ -37,7 +37,7 @@ class MaintenanceFormModel
             // Fetch results
             $i = 0;
             $rowData = [];
-            while ($row = sqlsrv_fetch_array($maintenanceFormStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($maintenanceFormStmt, SQLSRV_FETCH_ASSOC)) {
                 $rowData[$i] = $row;
                 $rowData[$i]["insert"] = false;
                 $rowData[$i]["Photo"] = base64_encode($row["Photo"]);

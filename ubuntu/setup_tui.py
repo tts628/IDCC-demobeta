@@ -313,7 +313,7 @@ class TerminalUI:
                 return
             selected = choice
             if choice == 0:
-                if demo and not self.confirm('關閉 Demo 前須先移植 SQL 與資料表，確定？'):
+                if demo and not self.confirm('關閉 Demo 將使用正式 PostgreSQL；未提供資料的模組為空，確定？'):
                     continue
                 demo = not demo
             elif choice == 1:

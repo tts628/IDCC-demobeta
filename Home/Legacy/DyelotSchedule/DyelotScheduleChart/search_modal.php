@@ -87,8 +87,8 @@ $sql="SELECT  [ID]
 ,[B]
 ,[State]
 ,[DeliveryTime] from DyeProduction WHERE Dyelot = '$order_num' ";
-$result=sqlsrv_query($link,$sql)or die("sql error:".sqlsrv_errors()); 
-while ($row=sqlsrv_fetch_array($result)){
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors()); 
+while ($row=\Config\SqlBridge\fetch_array($result)){
         echo "
         <div class='card-deck'>
             <div class='card'>

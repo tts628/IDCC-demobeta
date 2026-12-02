@@ -17,12 +17,12 @@ $sql = "   SELECT *
   FROM [DyeMachines]
   WHERE [Name]='$machine'
 "; 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
   // 手動預設
@@ -147,7 +147,7 @@ $row['PowderState']='202';
 );
 }
 
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 
 function stringToAssociativeArray($inputString) {

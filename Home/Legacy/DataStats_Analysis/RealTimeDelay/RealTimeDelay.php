@@ -1,5 +1,5 @@
 <?php
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
@@ -17,7 +17,7 @@ $sql = "SELECT TOP(20) StartTime,Machine,Dyelot,Name,Duration
     WHERE row_num = 1
     AND Name<>'Normal Running'
     ORDER BY Duration DESC";
-$stmt = sqlsrv_query($link, $sql);
+$stmt = \Config\SqlBridge\query($link, $sql);
 ?>
 <html>
 
@@ -97,7 +97,7 @@ $stmt = sqlsrv_query($link, $sql);
                         <tbody class="table-bordered table-dark">
                             <?php
                             $hasData = false;
-                            while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+                            while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
                                 $hasData = true;
                                 $Duration = round($rows["Duration"] * 86400);
                                 $Percentage = round($Duration / 600 * 100);

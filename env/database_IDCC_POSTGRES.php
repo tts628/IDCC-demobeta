@@ -10,14 +10,16 @@ foreach ([$host, $port, $Database] as $part) {
     if (preg_match('/[;\x00-\x20]/', $part)) throw new \RuntimeException('Invalid PostgreSQL connection setting.');
 }
 try {
-    $PDOconn = new \PDO("pgsql:host=$host;port=$port;dbname=$Database;connect_timeout=8", $UID, $PWD, [
+    require_once dirname(__DIR__).'/common/Config/PgConnection.php';
+    require_once dirname(__DIR__).'/common/Config/SqlBridge.php';
+    $PDOconn = new \Config\PgConnection("pgsql:host=$host;port=$port;dbname=$Database;connect_timeout=8", $UID, $PWD, [
         \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
         \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
     ]);
 } catch (\PDOException $error) {
     throw new \RuntimeException('PostgreSQL connection failed. Run docker/diagnose-idcc.php.');
 }
-// A PostgreSQL PDO object cannot be passed to legacy sqlsrv_* functions.
-$conn = null;
+// Procedural callers use the SQL bridge; PDO callers share the translated connection.
+$conn = new \Config\SqlBridge\Connection($PDOconn);
 $serverName = null;
 $connectionInfo = null;

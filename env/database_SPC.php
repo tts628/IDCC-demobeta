@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__).'/common/Config/SqlBridge.php';
 $serverName = getenv('SPC_DB_HOST') ?: getenv('HOST');
 $Database = getenv('SPC_DB_NAME') ?: getenv('MDSVN_SPC_DB');
 $UID = getenv('SPC_DB_UID') ?: getenv('UID');

@@ -36,7 +36,7 @@ class Language
     {
         // check session
         $session_id = session_id();
-        empty($session_id) and session_start();
+        empty($session_id) and \Config\SqlBridge\start_session();
     }
 
     public function load($langfile = '', $idiom = '')

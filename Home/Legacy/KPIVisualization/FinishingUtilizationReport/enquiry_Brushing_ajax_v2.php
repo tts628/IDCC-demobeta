@@ -166,15 +166,15 @@ order by CONVERT(DATETIME, SUBSTRING(IoDataUpdated, 1, 23), 121) ASC
     // var_dump($sql);
 // var_dump($endDateTime);
 
-    $stmt = sqlsrv_query($conn, $sql);
+    $stmt = \Config\SqlBridge\query($conn, $sql);
     if ($stmt === false) {
-        die(print_r(sqlsrv_errors(), true));
+        die(print_r(\Config\SqlBridge\errors(), true));
     }
 
     $data_table = array();
     $i = 0;
     $data_tabletitle_temp = [];
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
         $Machine_Data = (str_replace("None", "\"\"", str_replace("'", '"', ($row['Machine_Data']))));
@@ -273,7 +273,7 @@ order by CONVERT(DATETIME, SUBSTRING(IoDataUpdated, 1, 23), 121) ASC
 
 
 // 產能報表完
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 

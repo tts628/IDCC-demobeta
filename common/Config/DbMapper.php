@@ -35,10 +35,8 @@ class DbMapper
     public function getLink(array $connectOption)
     {
         require_once dirname(__DIR__, 2) . '/env/idcc-mode.php';
-        if (strtoupper((string) ($connectOption[0] ?? '')) === 'IDCC' && !idccDemoMode()) {
-            throw new \RuntimeException('PostgreSQL mode selected. This legacy sqlsrv page must be migrated to PostgreSQL PDO first.');
-        }
         $config = $this->load($connectOption);
+        if($config['pdo'] instanceof PgConnection){require_once __DIR__.'/SqlBridge.php';return new \Config\SqlBridge\Connection($config['pdo'],in_array('ReturnDatesAsStrings',$connectOption,true));}
         if (in_array('ReturnDatesAsStrings', $connectOption, true)) {
             if (!$config['server'] || !is_array($config['options'])) {
                 throw new \RuntimeException('The environment does not expose SQL Server connection options.');

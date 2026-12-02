@@ -69,7 +69,7 @@ foreach ($data as $key => $element) {
         $todayN += 1;
     }
 }
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 $yesterday = date("Y-m-d", (strtotime(date("Y-m-d") . " 00:00:00") - 60 * 60));
 ?>
 <div class="container-fluid" style="height:40vh;width:98vw;color:white">

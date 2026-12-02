@@ -10,7 +10,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 處理資料庫連結錯誤，回傳json格式
 if ($conn === false) {
-    die(json_encode(array("status" => "error", "message" => "Database connection failed", "error" => sqlsrv_errors())));
+    die(json_encode(array("status" => "error", "message" => "Database connection failed", "error" => \Config\SqlBridge\errors())));
 }
 //====================Mapping映射(依據前端傳來的數據做映射)=====================
 $tableNames = [
@@ -201,13 +201,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             //$sqlquery = SQLQuery($selectedOption, $config['fields'], $config['table'], $selectedOption_machine_number, $startDateTime, $endDateTime);
 
             // sqlsrv預處理語句成功返回$stmt
-            $stmt = sqlsrv_prepare($conn, $sql, $params);
+            $stmt = \Config\SqlBridge\prepare($conn, $sql, $params);
             if ($stmt === false) {
-                throw new Exception(print_r(sqlsrv_errors(), true));
+                throw new Exception(print_r(\Config\SqlBridge\errors(), true));
             }
             // sqlsrv執行語句成功返回true
-            if (!sqlsrv_execute($stmt)) {
-                throw new Exception(print_r(sqlsrv_errors(), true));
+            if (!\Config\SqlBridge\execute($stmt)) {
+                throw new Exception(print_r(\Config\SqlBridge\errors(), true));
             }
             //====================執行下載CSV========================
             writeToCSV_V3($stmt, $selectedOption_machine_number, $startDateTime, $endDateTime);
@@ -251,7 +251,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // 非 POST 請求
     echo json_encode(array("status" => "error", "message" => "Invalid request method"));
 }
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 //====================通用函式：用if找資料表 getTableName_v2()===================
 function getTableName_v2($selectedOption, $selectedOption_machine_number) {
   $selectedOption_machine_number_prefix = substr($selectedOption_machine_number, 0, 3);
@@ -326,7 +326,7 @@ function SQLQuery($selectedOption, $field, $table_name, $selectedOption_machine_
 }
 //====================專屬門富士定型機稼動率計算函式：寫入CSV writeToCSV()===================
 function writeToCSV($stmt, $output) {
-  while ($row_machine = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+  while ($row_machine = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
       $date = $row_machine['FormattedUploadTime'];
       $run_time = (float) $row_machine['run_time'];
     
@@ -354,7 +354,7 @@ function writeToCSV_V2($stmt, $selectedOption_machine_number, $startDateTime, $e
   fputcsv($output, ['日期', '實際運作時間_小時', '稼動率%']);
 
   $daily_runtimes = [];
-  while ($row_machine = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+  while ($row_machine = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
       $date = $row_machine['FormattedUploadTime'];
       $run_time = (float) $row_machine['run_time'];
   
@@ -373,7 +373,7 @@ function writeToCSV_V2($stmt, $selectedOption_machine_number, $startDateTime, $e
 //====================後整理機台歷史查詢函式：寫入CSV writeToCSV_V3()===================
 function writeToCSV_V3($stmt, $selectedOption_machine_number, $startDateTime, $endDateTime) {
     $data_table = [];
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         // 轉換解碼成 UTF-8
         array_walk($row, function(&$value) {
             $value = mb_convert_encoding($value, 'UTF-8', 'auto');
@@ -430,12 +430,12 @@ function outputCSV($data, $selectedOption_machine_number, $startDateTime, $endDa
 function executeQuery($conn, $table, $fields, $start, $end) {
     $sql = "SELECT $fields FROM $table WHERE [LogTimeStamp] > ? AND [LogTimeStamp] < ? ORDER BY [LogTimeStamp] DESC;";
     $params = [$start, $end];
-    $stmt = sqlsrv_prepare($conn, $sql, $params);
+    $stmt = \Config\SqlBridge\prepare($conn, $sql, $params);
     
     if ($stmt) {
-        if (sqlsrv_execute($stmt)) {
+        if (\Config\SqlBridge\execute($stmt)) {
             $data_table = [];
-            while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
                 $data_table[] = $row;
             }
             return json_encode($data_table);
@@ -449,7 +449,7 @@ function executeQuery($conn, $table, $fields, $start, $end) {
 }
 //====================錯誤處理函式： handleErrors()===================
 function handleErrors() {
-    if (($errors = sqlsrv_errors()) != null) {
+    if (($errors = \Config\SqlBridge\errors()) != null) {
         foreach ($errors as $error) {
             // 記錄錯誤信息，這裡可以使用日誌系統
             error_log("SQLSTATE: " . $error['SQLSTATE']);

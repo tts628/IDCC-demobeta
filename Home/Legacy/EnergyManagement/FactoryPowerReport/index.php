@@ -179,14 +179,14 @@ ELSE [Field]
 END
 ";
 $piechart_sql = [$dateselect];
-$stmt = sqlsrv_query($conn, $sql, $piechart_sql);
+$stmt = \Config\SqlBridge\query($conn, $sql, $piechart_sql);
 
 if ($stmt === false) {
     echo '<div style="color: white; text-align: center; border: 1px solid #ffffff;">
             <h1>No Data / Error</h1>
         </div>
         <script>
-            console.log(' . json_encode(sqlsrv_errors(), true) . ')
+            console.log(' . json_encode(\Config\SqlBridge\errors(), true) . ')
         </script>';
     die();
     // die(print_r(sqlsrv_errors(), true));
@@ -194,7 +194,7 @@ if ($stmt === false) {
 
 $data_piechart = array();
 $data_barchart = array();
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     //$data_piechart[] = array("name"=>$row['區域別'], "num"=>$row['total']); // 将查询结果保存到数组中
 
@@ -309,10 +309,10 @@ order by '日期' ";
 // GROUP BY FORMAT(CONVERT(datetime, [Time]), 'MM/dd') 
 // ORDER BY FORMAT(CONVERT(datetime, [Time]), 'MM/dd')
 // ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $data_date = array();
@@ -321,7 +321,7 @@ $data_none = array();
 $data_total_power_consumption_linechart = array();
 // $datadeadsum = 0;
 // $datahurtsum = 0;
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     //$data_piechart[] = array("name"=>$row['區域別'], "num"=>$row['total']); // 将查询结果保存到数组中
     $data_date[] = array($row['日期']);
@@ -357,13 +357,13 @@ AND TRY_CONVERT(datetime, [Time]) IS NOT NULL
 
 ";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     //$data_piechart[] = array("name"=>$row['區域別'], "num"=>$row['total']); // 将查询结果保存到数组中
 
@@ -375,8 +375,8 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $today = $row['最新時間'];
 }
 
-sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
+\Config\SqlBridge\free_stmt($stmt);
+\Config\SqlBridge\close($conn);
 
 // 生成 JSON 数据
 $jsonData_piechart = json_encode($data_piechart);

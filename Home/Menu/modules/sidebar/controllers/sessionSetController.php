@@ -1,5 +1,5 @@
 <?php
-session_start();
+\Config\SqlBridge\start_session();
 
 class SessionSetController
 {

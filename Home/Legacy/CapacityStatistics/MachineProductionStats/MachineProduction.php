@@ -4,7 +4,7 @@ function format_number($var)
     $formatted_number = str_replace(",", "", number_format($var, 2));
     return $formatted_number;
 }
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
@@ -73,23 +73,23 @@ ORDER BY Machine
 OFFSET 18 ROWS FETCH NEXT 18 ROWS ONLY";
 
 $params = array($this_month, $today, $yesterday, $today);
-$stmt_1 = sqlsrv_prepare($link, $sql_1, $params);
+$stmt_1 = \Config\SqlBridge\prepare($link, $sql_1, $params);
 if (!$stmt_1) {
-    var_dump(sqlsrv_errors());
+    var_dump(\Config\SqlBridge\errors());
     die();
 }
-if (!sqlsrv_execute($stmt_1)) {
-    var_dump(sqlsrv_errors());
+if (!\Config\SqlBridge\execute($stmt_1)) {
+    var_dump(\Config\SqlBridge\errors());
     die();
 }
 
-$stmt_2 = sqlsrv_prepare($link, $sql_2, $params);
+$stmt_2 = \Config\SqlBridge\prepare($link, $sql_2, $params);
 if (!$stmt_2) {
-    var_dump(sqlsrv_errors());
+    var_dump(\Config\SqlBridge\errors());
     die();
 }
-if (!sqlsrv_execute($stmt_2)) {
-    var_dump(sqlsrv_errors());
+if (!\Config\SqlBridge\execute($stmt_2)) {
+    var_dump(\Config\SqlBridge\errors());
     die();
 }
 ?>
@@ -142,8 +142,8 @@ if (!sqlsrv_execute($stmt_2)) {
                         <div class="col-12 d-flex align-items-center justify-content-center count"
                             style="height:5vh;font-size:1.5vw;background-color:#00bcd4" data-value="
                                 <?php
-                                $stmt_month = sqlsrv_query($link, $sql_month, array($this_month));
-                                while (($rows = sqlsrv_fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
+                                $stmt_month = \Config\SqlBridge\query($link, $sql_month, array($this_month));
+                                while (($rows = \Config\SqlBridge\fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
                                     echo format_number($rows["Summed_Weight"]);
                                 }
                                 ?>
@@ -160,8 +160,8 @@ if (!sqlsrv_execute($stmt_2)) {
                         <div class="col-12 d-flex align-items-center justify-content-center count"
                             style="height:5vh;font-size:1.5vw;background-color:#00d45a" data-value="
                                 <?php
-                                $stmt_today = sqlsrv_query($link, $sql_today, array($today));
-                                while (($rows = sqlsrv_fetch_array($stmt_today, SQLSRV_FETCH_ASSOC))) {
+                                $stmt_today = \Config\SqlBridge\query($link, $sql_today, array($today));
+                                while (($rows = \Config\SqlBridge\fetch_array($stmt_today, SQLSRV_FETCH_ASSOC))) {
                                     echo format_number($rows["Summed_Weight"]);
                                 }
                                 ?>
@@ -178,8 +178,8 @@ if (!sqlsrv_execute($stmt_2)) {
                         <div class="col-12 d-flex align-items-center justify-content-center count"
                             style="height:5vh;font-size:1.5vw;background-color:#ffc107" data-value="
                                 <?php
-                                $stmt_yesterday = sqlsrv_query($link, $sql_yesterday, array(&$yesterday, &$today));
-                                while (($rows = sqlsrv_fetch_array($stmt_yesterday, SQLSRV_FETCH_ASSOC))) {
+                                $stmt_yesterday = \Config\SqlBridge\query($link, $sql_yesterday, array(&$yesterday, &$today));
+                                while (($rows = \Config\SqlBridge\fetch_array($stmt_yesterday, SQLSRV_FETCH_ASSOC))) {
                                     echo format_number($rows["Summed_Weight"]);
                                 }
                                 ?>
@@ -217,7 +217,7 @@ if (!sqlsrv_execute($stmt_2)) {
                                                 </thead>
                                                 <tbody>
                                                     <?php
-                                                    while ($rows = sqlsrv_fetch_array($stmt_1, SQLSRV_FETCH_ASSOC)) {
+                                                    while ($rows = \Config\SqlBridge\fetch_array($stmt_1, SQLSRV_FETCH_ASSOC)) {
                                                         echo "
                                                                 <tr>
                                                                     <td>" . $rows["Machine"] . "</td>
@@ -244,7 +244,7 @@ if (!sqlsrv_execute($stmt_2)) {
                                                 </thead>
                                                 <tbody>
                                                     <?php
-                                                    while ($rows = sqlsrv_fetch_array($stmt_2, SQLSRV_FETCH_ASSOC)) {
+                                                    while ($rows = \Config\SqlBridge\fetch_array($stmt_2, SQLSRV_FETCH_ASSOC)) {
                                                         echo "
                                                                 <tr>
                                                                     <td>" . $rows["Machine"] . "</td>

@@ -43,8 +43,8 @@ for ($i = 0; $i < 24; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$hour1' AND StartTime<='$hour2'";
     }
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_hour += $row['PowerUsage'];
         $SteamUsage_hour += $row['SteamUsage'];
         $WaterUsage_hour += $row['WaterUsage'];
@@ -87,8 +87,8 @@ for ($i = 1; $i <= 7; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$day1' AND StartTime<='$day2'";
     }
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_day += $row['PowerUsage'];
         $SteamUsage_day += $row['SteamUsage'];
         $WaterUsage_day += $row['WaterUsage'];
@@ -137,8 +137,8 @@ for ($i = 1; $i <= $end_date; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$week1' AND StartTime<='$week2'";
     }
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_week += $row['PowerUsage'];
         $SteamUsage_week += $row['SteamUsage'];
         $WaterUsage_week += $row['WaterUsage'];
@@ -205,8 +205,8 @@ for ($i = 1; $i < 13; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$month1' AND StartTime<='$month2'";
     }
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_month += $row['PowerUsage'];
         $SteamUsage_month += $row['SteamUsage'];
         $WaterUsage_month += $row['WaterUsage'];

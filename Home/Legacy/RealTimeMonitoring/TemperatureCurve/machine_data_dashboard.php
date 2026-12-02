@@ -74,13 +74,13 @@ strlen($post_machine_num) > 15){
 if($machines=='DyeMachines'){
 $machine_num = (4*$post_machine_num-4);    
 $sql = "SELECT * FROM DyeMachines order by ID offset $machine_num row fetch next 4 rows only ";
-$result = sqlsrv_query($link, $sql);
-while ($all_machine = sqlsrv_fetch_array($result)) {
+$result = \Config\SqlBridge\query($link, $sql);
+while ($all_machine = \Config\SqlBridge\fetch_array($result)) {
 $all_name=$all_machine['Name'];    
 
     $sql777 = "SELECT * FROM DyeMachines WHERE Name='$all_name' ORDER BY DyelotStartTime DESC";
-    $result777 = sqlsrv_query($link, $sql777);
-    while ($all_data = sqlsrv_fetch_array($result777)) {
+    $result777 = \Config\SqlBridge\query($link, $sql777);
+    while ($all_data = \Config\SqlBridge\fetch_array($result777)) {
         $program = $all_data['Program'];
         $faname = $all_data['FabricName'];
         $totalw = $all_data['TotalWeight'];
@@ -257,8 +257,8 @@ $all_name=$all_machine['Name'];
     }
 
     $sql888 = "SELECT TOP 1 * FROM DyeStepVisits WHERE Machine='$all_name' ORDER BY StartTime DESC";
-    $result888 = sqlsrv_query($link, $sql888);
-    $data = sqlsrv_fetch_array($result888);
+    $result888 = \Config\SqlBridge\query($link, $sql888);
+    $data = \Config\SqlBridge\fetch_array($result888);
     // while ($data = sqlsrv_fetch_array($result888)){
         //echo $data['Machine'];
         $t10 = $data['StartTemperature'];
@@ -270,8 +270,8 @@ $all_name=$all_machine['Name'];
     $t1=0;
     $time1=0;
     $sql999 = "SELECT TOP 1440 * FROM DyeStepVisits WHERE Machine='$all_name' ORDER BY StartTime DESC";
-    $result999 = sqlsrv_query($link, $sql999);
-    while ($data1 = sqlsrv_fetch_array($result999)){
+    $result999 = \Config\SqlBridge\query($link, $sql999);
+    while ($data1 = \Config\SqlBridge\fetch_array($result999)){
         // $dye=$data1['Dyelot'];
         // $note= $data1['Note'];
         $t5 = $data1['StartTemperature']/10;
@@ -312,13 +312,13 @@ $all_name=$all_machine['Name'];
 if($machines=='FinishMachines'){
 $machine_num = (4*$post_machine_num-4);
 $sql = "SELECT * FROM FinishMachines order by ID offset $machine_num row fetch next 4 rows only ";
-$result = sqlsrv_query($link, $sql);
-while ($all_machine = sqlsrv_fetch_array($result)) {
+$result = \Config\SqlBridge\query($link, $sql);
+while ($all_machine = \Config\SqlBridge\fetch_array($result)) {
 $all_name=$all_machine['Name'];  
 
     $sql777 = "SELECT * FROM FinishMachines WHERE Name='$all_name' ORDER BY JobStartTime DESC";
-    $result777 = sqlsrv_query($link, $sql777);
-    while ($all_data = sqlsrv_fetch_array($result777)) {
+    $result777 = \Config\SqlBridge\query($link, $sql777);
+    while ($all_data = \Config\SqlBridge\fetch_array($result777)) {
         $program = $all_data['Program'];
         $faname = $all_data['FabricName'];
         $totall = $all_data['TotalLength'];
@@ -352,8 +352,8 @@ $all_name=$all_machine['Name'];
     $lobt1=0;
     $time3=0;
     $sql888 = "SELECT TOP 80 * FROM FinishStepVisits WHERE Machine='$all_name' AND Job='$job' ORDER BY StartTime DESC";
-    $result888 = sqlsrv_query($link, $sql888);
-    while ($data5 = sqlsrv_fetch_array($result888)) {
+    $result888 = \Config\SqlBridge\query($link, $sql888);
+    while ($data5 = \Config\SqlBridge\fetch_array($result888)) {
         $job11=$data5['Job'];
         $note1= $data5['Note'];
         $t11=$data5['StartTemperature1'];
@@ -378,8 +378,8 @@ $all_name=$all_machine['Name'];
     $lobt5_array5[]=array("name" => 'Temperature5', "data" => array_reverse($lobt5_array));
     $lobt6_array6[]=array("name" => 'Temperature6', "data" => array_reverse($lobt6_array));
     $sql999 = "SELECT * FROM FinishProduction WHERE Machine='$all_name' AND Job='$job' ORDER BY StartTime DESC";
-    $result999 = sqlsrv_query($link, $sql999);
-    while ($data7 = sqlsrv_fetch_array($result999)) {
+    $result999 = \Config\SqlBridge\query($link, $sql999);
+    while ($data7 = \Config\SqlBridge\fetch_array($result999)) {
         $speed3 = $data7['OverFeed'];
     }
     $show_data[] = array(
@@ -410,8 +410,8 @@ $all_name=$all_machine['Name'];
 if($machines=='DispenserMachines') {
 $machine_num = ($post_machine_num);    
 $sql = "SELECT * FROM DispenserMachines order by ID offset $machine_num row fetch next 1 rows only ";
-$result = sqlsrv_query($link, $sql);
-while ($all_machine = sqlsrv_fetch_array($result)) {
+$result = \Config\SqlBridge\query($link, $sql);
+while ($all_machine = \Config\SqlBridge\fetch_array($result)) {
 $all_name=$all_machine['Name'];
 
         if($all_name=='LA-201'){
@@ -427,8 +427,8 @@ $all_name=$all_machine['Name'];
         $img='./img/LA-302FECO.png';
     }
     $sql777 = "SELECT * FROM DispenserMachines WHERE Name='$all_name' ORDER BY DyelotStartTime DESC";
-    $result777 = sqlsrv_query($link, $sql777);
-    while ($all_data = sqlsrv_fetch_array($result777)) {
+    $result777 = \Config\SqlBridge\query($link, $sql777);
+    while ($all_data = \Config\SqlBridge\fetch_array($result777)) {
         $step = $all_data['Step'];
         $dyelot = $all_data['Dyelot'];
         $state = $all_data['State'];
@@ -442,8 +442,8 @@ $all_name=$all_machine['Name'];
 //    $tgrams = 0;
 //    $dgrams = 0;
     $sql888 = "SELECT TOP 6 * FROM DispenserProduction WHERE Dyelot='$dyelot' ORDER BY StartTime DESC";//AND StepNumber ='$step'
-    $result888 = sqlsrv_query($link, $sql888);
-    while ($data3 = sqlsrv_fetch_array($result888)) {
+    $result888 = \Config\SqlBridge\query($link, $sql888);
+    while ($data3 = \Config\SqlBridge\fetch_array($result888)) {
 //        array_push($result_array, $data3);
 //        $abc='123';
         $product[] = $data3['ProductCode'];
@@ -454,8 +454,8 @@ $all_name=$all_machine['Name'];
 //        $product_array[]=array("name"=> "data"=>$product);
     }
     $sql999 = "SELECT TOP 15 * FROM DispenserProduction WHERE Dispenser LIKE '%$all_name%' AND (DispenseSeconds > 0) ORDER BY StartTime DESC";
-    $result999 = sqlsrv_query($link, $sql999);
-    while ($data4 = sqlsrv_fetch_array($result999)) {
+    $result999 = \Config\SqlBridge\query($link, $sql999);
+    while ($data4 = \Config\SqlBridge\fetch_array($result999)) {
 //        array_push($result_array, $data3);
         $product1[] = $data4['ProductCode'];
         $pname[] = $data4['ProductName'];
@@ -475,8 +475,8 @@ $all_name=$all_machine['Name'];
     for($i=0;$i<24;$i++){
         $hour = 0;
         $sql00 = "SELECT TOP 1 * FROM DispenserProduction WHERE (DispenseSeconds > 0) ORDER BY StartTime DESC";
-        $result00 = sqlsrv_query($link, $sql00);
-        while ($data8 = sqlsrv_fetch_array($result00)) {
+        $result00 = \Config\SqlBridge\query($link, $sql00);
+        while ($data8 = \Config\SqlBridge\fetch_array($result00)) {
             $day1=$data8['StartTime']->format('U');
             $day=date("Y-m-d",$day1);
         }
@@ -488,8 +488,8 @@ $all_name=$all_machine['Name'];
             $hour2=$day.' '.$i.':59:59.999';
         }
         $sql0="select * from DispenserProduction WHERE Dispenser LIKE '%$all_name%' AND (DispenseSeconds > 0) AND StartTime>='$hour1' AND StartTime<='$hour2'";
-        $result0=sqlsrv_query($link,$sql0, array(), array("Scrollable" => 'static'))or die("sql error".sqlsrv_errors());
-        $data7=sqlsrv_num_rows($result0);
+        $result0=\Config\SqlBridge\query($link,$sql0, array(), array("Scrollable" => 'static'))or die("sql error".\Config\SqlBridge\errors());
+        $data7=\Config\SqlBridge\num_rows($result0);
         $hour += $data7;
         $hour3=date('H',strtotime('+1 hour', strtotime($hour1)));
         $hour_array[]=array("name"=>$hour3,"y"=>$hour);

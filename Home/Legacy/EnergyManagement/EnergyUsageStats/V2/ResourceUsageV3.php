@@ -59,8 +59,8 @@ $sql_month = "SELECT
     COALESCE(SUM(PowerUsage),0) as Total_Power
     FROM DyeEnergyUsage 
     WHERE StartTime >= ?";
-$stmt_month = sqlsrv_query($link, $sql_month, array($this_month));
-$month_data = sqlsrv_fetch_array($stmt_month, SQLSRV_FETCH_ASSOC);
+$stmt_month = \Config\SqlBridge\query($link, $sql_month, array($this_month));
+$month_data = \Config\SqlBridge\fetch_array($stmt_month, SQLSRV_FETCH_ASSOC);
 
 // Get day data
 $sql_day = "SELECT 
@@ -70,8 +70,8 @@ $sql_day = "SELECT
     FROM DyeEnergyUsage 
     WHERE StartTime >= ? AND StartTime < ?";
 $params_day = array($yesterdayStartTime, $todayStartTime);
-$stmt_day = sqlsrv_query($link, $sql_day, $params_day);
-$day_data = sqlsrv_fetch_array($stmt_day, SQLSRV_FETCH_ASSOC);
+$stmt_day = \Config\SqlBridge\query($link, $sql_day, $params_day);
+$day_data = \Config\SqlBridge\fetch_array($stmt_day, SQLSRV_FETCH_ASSOC);
 
 // Get machines resource usage from yesterday 8:00 AM to today 8:00 AM
 $sql = "SELECT 
@@ -84,14 +84,14 @@ $sql = "SELECT
     GROUP BY Machine
     ORDER BY Machine";
 $params = array($yesterdayStartTime, $todayStartTime);
-$stmt = sqlsrv_query($link, $sql, $params);
+$stmt = \Config\SqlBridge\query($link, $sql, $params);
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $usage_data = [];
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $usage_data[$row['Machine']] = $row;
 }
 ?>

@@ -32,7 +32,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 檢查連接是否成功
 if (!$conn) {
-  die (print_r(sqlsrv_errors(), true));
+  die (print_r(\Config\SqlBridge\errors(), true));
 }
 
 
@@ -60,7 +60,7 @@ ORDER BY 總用量 DESC
 "; // 替換成你的實際 SQL 查詢
 
 // 執行 SQL 查詢
-$result = sqlsrv_query($conn, $sql);
+$result = \Config\SqlBridge\query($conn, $sql);
 // $stmt = sqlsrv_query($conn, $sql);
 
 // while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
@@ -80,20 +80,20 @@ ob_clean();
 fwrite($output, "\xEF\xBB\xBF");
 
 // 寫入 CSV 表頭
-$column_names = sqlsrv_field_metadata($result);
+$column_names = \Config\SqlBridge\field_metadata($result);
 $column_names = array_map(function ($column) {
   return $column['Name'];
 }, $column_names);
 fputcsv($output, $column_names);
 
 // 寫入 CSV 數據
-while ($row = sqlsrv_fetch_array($result, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($result, SQLSRV_FETCH_ASSOC)) {
 
   fputcsv($output, $row);
 }
 
 // 關閉資料庫連接
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 // 關閉 CSV 文件流
 fclose($output);

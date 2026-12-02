@@ -168,7 +168,7 @@ function Save-Database {
         if($filled -gt 0 -and $filled -lt 4){throw "$slot 請填完整四個欄位，或全部留空稍後設定。"}
         $values[$slot+'_DB_TRUST_SERVER_CERTIFICATE']=([string]$script:trust[$slot].Checked).ToLowerInvariant()
     }
-    if(!$demo.Checked){$r=[Windows.Forms.MessageBox]::Show('PostgreSQL 目前為空庫，舊頁面的查詢尚未移植。確定關閉 Demo？','切換模式',[Windows.Forms.MessageBoxButtons]::YesNo);if($r -ne 'Yes'){return $false}}
+    if(!$demo.Checked){$r=[Windows.Forms.MessageBox]::Show('關閉 Demo 後會使用正式 PostgreSQL；尚無資料的模組會顯示空資料。請確認已重新執行安裝，確定切換？','切換模式',[Windows.Forms.MessageBoxButtons]::YesNo);if($r -ne 'Yes'){return $false}}
     Write-Settings $values
     Initialize-IdccConnectionProfiles $script:root
     Refresh-PrimaryConnection

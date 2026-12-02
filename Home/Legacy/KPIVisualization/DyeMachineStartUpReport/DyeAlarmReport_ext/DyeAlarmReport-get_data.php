@@ -34,8 +34,8 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 $sql = "SELECT * FROM dbo.DyeMachines ORDER BY Name ASC";
-$stmt = sqlsrv_query( $link, $sql );
-while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+$stmt = \Config\SqlBridge\query( $link, $sql );
+while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     $data[] = array(
         $rows["Name"],
         $rows["Dyelot"],

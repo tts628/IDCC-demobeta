@@ -211,13 +211,13 @@ function quoteAndJoinArray($array) {
 }
 
 // var_dump(quoteAndJoinArray($_POST['depart']));
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 
 
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
@@ -245,7 +245,7 @@ $FabricName = array();
 $WorkNo = array();
 // $Total_KG = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     // 抓工單最後一站的總量
     if($row['WO_Order']=='1' )
@@ -371,8 +371,8 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 // $lastTemperature5 = end($data_Temperature5);
 
 
-sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
+\Config\SqlBridge\free_stmt($stmt);
+\Config\SqlBridge\close($conn);
 
 // $jsonData_Temperature1 = json_encode($lastTemperature1);
 // $jsonData_Temperature2 = json_encode($lastTemperature2);

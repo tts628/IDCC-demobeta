@@ -86,10 +86,10 @@ ORDER BY [new_end_hour_plus_one_hour] DESC
 ";
 
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
@@ -111,7 +111,7 @@ $data_today_start = array();
 $data_today_end = array();
 
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
 
@@ -178,8 +178,8 @@ for ($i = 0; $i < count($data_today_start); $i++) {
 // }
 
 
-sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
+\Config\SqlBridge\free_stmt($stmt);
+\Config\SqlBridge\close($conn);
 
 // $jsonData_Temperature1 = json_encode($lastTemperature1);
 // $jsonData_Temperature2 = json_encode($lastTemperature2);

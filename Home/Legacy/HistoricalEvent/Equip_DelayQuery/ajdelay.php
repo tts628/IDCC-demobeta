@@ -70,13 +70,13 @@ if ($machine_name == 'Allmachine') {
 } else {
     $sql = "select Top 10 Description ,count(*) as count from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$today1_H' AND CreateDate<='$today2_H' group by Description order by count DESC";
 }
-$result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
+$result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
 
 
 //echo $machine_name ;
 //echo $factory;
 //echo $sql ;
-while ($row = sqlsrv_fetch_array($result)) {
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     $delay_hour = ($row['count']);
     $delay_type = $row['Description'];
 
@@ -96,8 +96,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$today1_D' AND CreateDate<='$today2_D' group by Description order by count DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)){
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)){
     $delay_day = $row['count'];
     $delay_type = $row['Description'];
     $delay_day_array[]=array("name"=>$delay_type,"y"=>$delay_day);
@@ -116,8 +116,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count, sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$week1' AND CreateDate<='$week2' group by Description order by count DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)){
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)){
     $delay_week = $row['count'];
     $delay_type = $row['Description'];
     $delay_week_array[]=array("name"=>$delay_type,"y"=>$delay_week);
@@ -134,8 +134,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count , sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$month1' AND CreateDate<='$month2' group by Description order by count DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)) {
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)) {
     $delay_month = $row['count'];
     $delay_type = $row['Description'];
     $delay_month_array[] = array("name" => $delay_type, "y" => $delay_month);

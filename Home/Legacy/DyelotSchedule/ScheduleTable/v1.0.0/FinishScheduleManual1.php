@@ -1,5 +1,5 @@
 <?php
-session_start();
+\Config\SqlBridge\start_session();
 $rootPath = $_SERVER['DOCUMENT_ROOT'];
 $clientRoot = explode('/', $_SERVER["REQUEST_URI"])[1];
 require_once realpath($rootPath . "/common/language/language.php");

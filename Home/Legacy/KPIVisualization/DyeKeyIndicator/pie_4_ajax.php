@@ -534,12 +534,12 @@ ORDER BY Y1.Name ASC";
 //$sql_machine = "select * from DyeMachines ORDER BY ID ASC";
 // var_dump($sql_machine);
 
-$result_machine = sqlsrv_query($link, $sql_machine) or die("sql error" . sqlsrv_errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
 
 $activation=0;
 $machine_num=0;
 //抓取所有機台資料
-while ($row_machine = sqlsrv_fetch_array($result_machine)) {
+while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     $name_array[] = array($row_machine['Name']);
     $work_array[] = array((float)$row_machine['run_time']);
     $stop_array[] = array(24-(float)$row_machine['run_time']-(float)$row_machine['fix']-(float)$row_machine['alarm']);

@@ -68,16 +68,16 @@ if ($cachedCreationTime === null || !is_numeric($cachedCreationTime)) {
         ORDER BY
             CreationTime DESC";
 
-    $allDyelotStmt = sqlsrv_prepare($conn, $allDyelotSql, $machines);
+    $allDyelotStmt = \Config\SqlBridge\prepare($conn, $allDyelotSql, $machines);
 
     // Execute the statement
-    if (!sqlsrv_execute($allDyelotStmt)) {
+    if (!\Config\SqlBridge\execute($allDyelotStmt)) {
         // Handle invalid sql execution
-        var_dump(sqlsrv_errors());
+        var_dump(\Config\SqlBridge\errors());
         throw new Exception('Query error on allDyelotStmt');
     }
 
-    while ($row = sqlsrv_fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
         $lastCreationTime = $row["CreationTime"]->format("Ymd His");
     }
     $lastTimeStamp = strtotime($lastCreationTime);

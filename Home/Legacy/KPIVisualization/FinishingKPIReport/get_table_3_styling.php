@@ -20,11 +20,11 @@ FROM (
 ) AS LatestRecords
 WHERE RowNumber = 1";
 
-$result = sqlsrv_query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+$result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
 
 
 //抓今天有運作的資料
-while ($row = sqlsrv_fetch_array($result)) {
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     // for ($i = 1; $i < 10; $i++) {
     //     $temperature[$i] = $row['TempChamber0'.$i]; // 从 $row 数组中获取值并存储到 $tension 数组中
     //     $width[$i] = $row['WidthSpindle0'.$i]; // 从 $row 数组中获取值并存储到 $tension 数组中
@@ -218,12 +218,12 @@ where Dyelot  IN (
 //$sql_machine = "select * from DyeMachines ORDER BY ID ASC";
 
 // var_dump($sql_machine);
-$result_machine = sqlsrv_query($link, $sql_machine) or die("sql error" . sqlsrv_errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
 
 $activation=0;
 $machine_num=0;
 //抓取所有機台資料
-while ($row_machine = sqlsrv_fetch_array($result_machine)) {
+while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     // $name_array[] = array($row_machine['Name']);
     // $work_array[] = array((float)$row_machine['run_time']);
     // $stop_array[] = array(24-(float)$row_machine['run_time']-(float)$row_machine['fix']-(float)$row_machine['alarm']);
@@ -237,7 +237,7 @@ while ($row_machine = sqlsrv_fetch_array($result_machine)) {
 
 }
 // var_dump($machine_activation);
-sqlsrv_close($link);
+\Config\SqlBridge\close($link);
 
 ?>
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">

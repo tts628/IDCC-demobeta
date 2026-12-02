@@ -227,7 +227,7 @@ function SQLQuery($selectedOption, $table_name, $selectedOption_machine_number, 
 }
 function writeToCSV($stmt, $output)
 {
-    while ($row_machine = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row_machine = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $date = $row_machine['FormattedUploadTime'];
         $run_time = (float) $row_machine['run_time'];
 
@@ -256,7 +256,7 @@ function writeToCSV_V2($stmt, $selectedOption_machine_number, $startDateTime, $e
     fputcsv($output, ['日期', '實際運作時間_小時', '稼動率%']);
 
     $daily_runtimes = [];
-    while ($row_machine = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row_machine = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $date = $row_machine['FormattedUploadTime'];
         $run_time = (float) $row_machine['run_time'];
 
@@ -281,7 +281,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 处理数据库连接错误
 if ($conn === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 //GET數據
@@ -312,13 +312,13 @@ $sqlquery = SQLQuery($selectedOption, $table_name, $selectedOption_machine_numbe
 
 
 // sql查詢
-$stmt = sqlsrv_query($conn, $sqlquery);
+$stmt = \Config\SqlBridge\query($conn, $sqlquery);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 //var_dump($sqlquery);
 
 //====================執行下載CSV========================
 writeToCSV_V2($stmt, $selectedOption_machine_number, $startDateTime, $endDateTime);
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 ?>

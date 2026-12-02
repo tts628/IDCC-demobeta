@@ -40,16 +40,16 @@ for ($i = 0; $i < 24; $i++) {
         $hour2 = $day . ':59:59.999';
     }
     $sql = "select PowerUsage,SteamUsage,WaterUsage from DyeEnergyUsage WHERE StartTime>='$hour1' AND StartTime<='$hour2'";
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Dye_PowerUsage_hour += $row['PowerUsage'];
         $Dye_SteamUsage_hour += $row['SteamUsage'];
         $Dye_WaterUsage_hour += $row['WaterUsage'];
     }
 
     $sql1 = "select PowerUsage,SteamUsage,WaterUsage from FinishEnergyUsage WHERE StartTime>='$hour1' AND StartTime<='$hour2'";
-    $result1 = sqlsrv_query($link, $sql1) or die("sql error" . sqlsrv_errors());
-    while ($row1 = sqlsrv_fetch_array($result1)) {
+    $result1 = \Config\SqlBridge\query($link, $sql1) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row1 = \Config\SqlBridge\fetch_array($result1)) {
         $Finish_PowerUsage_hour += $row1['PowerUsage'];
         $Finish_SteamUsage_hour += $row1['SteamUsage'];
         $Finish_WaterUsage_hour += $row1['WaterUsage'];

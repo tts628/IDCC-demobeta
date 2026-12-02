@@ -12,8 +12,8 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 $sql1="SELECT * from DyeMachines";
-$result_mach=sqlsrv_query($link,$sql1)or die("sql error:".sqlsrv_errors()); 
-while ($row_mach=sqlsrv_fetch_array($result_mach)) {
+$result_mach=\Config\SqlBridge\query($link,$sql1)or die("sql error:".\Config\SqlBridge\errors()); 
+while ($row_mach=\Config\SqlBridge\fetch_array($result_mach)) {
 $data[]=
         array(
             "id" => "$row_mach[Name]",
@@ -72,8 +72,8 @@ $sql="SELECT  [ID]
 ,[B]
 ,[State]
 ,[DeliveryTime] from DyeProduction WHERE StartTime BETWEEN '$start_date' AND '$end_date'";
-$result=sqlsrv_query($link,$sql)or die("sql error:".sqlsrv_errors()); 
-   while ($row=sqlsrv_fetch_array($result)) {
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors()); 
+   while ($row=\Config\SqlBridge\fetch_array($result)) {
     $Date_List_1=date_format($row['StartTime'],"Y-m-d H:i:s");
     $Date_List_2=date_format($row['EndTime'],"Y-m-d H:i:s");
     $hour=floor((strtotime($Date_List_2)-strtotime($Date_List_1))%86400/3600);

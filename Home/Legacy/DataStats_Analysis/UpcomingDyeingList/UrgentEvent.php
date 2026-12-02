@@ -18,7 +18,7 @@ function Readcsv($filename)
 
 $timeSetting = (Readcsv("./UrgentEvent/timeSetting.csv"))[0][0] * 1000;
 
-date_default_timezone_set('UTC+7');
+date_default_timezone_set('Asia/Bangkok');
 $date = new DateTime();
 $date->modify('-24 hours');
 $quarterDayBefore = $date->format('Y-m-d H:i:s');
@@ -31,8 +31,8 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 $sql_count = "SELECT COUNT(Job) AS Count FROM JobEvent WHERE What IS NOT NULL";
-$stmt_count = sqlsrv_query($link, $sql_count, array($quarterDayBefore));
-while (($rows = sqlsrv_fetch_array($stmt_count, SQLSRV_FETCH_ASSOC))) {
+$stmt_count = \Config\SqlBridge\query($link, $sql_count);
+while (($rows = \Config\SqlBridge\fetch_array($stmt_count, SQLSRV_FETCH_ASSOC))) {
     $count = $rows["Count"];
 }
 ?>

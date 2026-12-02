@@ -95,16 +95,16 @@ class MaintenanceUpdateModel
                 ];
             }
 
-            $maintenanceUpdateStmt = sqlsrv_prepare($conn, $maintenanceUpdateSql, $params);
+            $maintenanceUpdateStmt = \Config\SqlBridge\prepare($conn, $maintenanceUpdateSql, $params);
 
             if ($maintenanceUpdateStmt) {
-                if (sqlsrv_execute($maintenanceUpdateStmt)) {
+                if (\Config\SqlBridge\execute($maintenanceUpdateStmt)) {
                     return json_encode("success");
                 } else {
-                    throw new Exception("Error executing statement: " . print_r(sqlsrv_errors(), true));
+                    throw new Exception("Error executing statement: " . print_r(\Config\SqlBridge\errors(), true));
                 }
             } else {
-                throw new Exception("Error preparing statement: " . print_r(sqlsrv_errors(), true));
+                throw new Exception("Error preparing statement: " . print_r(\Config\SqlBridge\errors(), true));
             }
         } catch (Exception $e) {
             // Handle errors appropriately

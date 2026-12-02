@@ -1,5 +1,6 @@
 <?php
-require_once ('../common/database.php');
+require_once realpath($_SERVER['DOCUMENT_ROOT'].'/common/autoload.php');
+$link=(new \Config\DbMapper())->getLink(['IDCC']);
 $user = $_POST["user"];
 $pw = $_POST['pw'];
 $pw1 = $_POST['pw1'];
@@ -119,12 +120,12 @@ strlen($email) > 15){
 $sql = "select * from member where [user] ='$user' and email='$email'";//查詢整個表單
 $params = array();
 $options =  array( "Scrollable" => SQLSRV_CURSOR_KEYSET );
-$result = sqlsrv_query($link ,$sql, $params, $options)or die("sql error".sqlsrv_errors());
-$num=sqlsrv_num_rows($result);
+$result = \Config\SqlBridge\query($link ,$sql, $params, $options)or die("sql error".\Config\SqlBridge\errors());
+$num=\Config\SqlBridge\num_rows($result);
 
 if($num==1){
     $sql1 = "UPDATE member set pw='$pw_en',pw1='$pw1_en' where [user] ='$user' and email='$email' and status= '1'";
-    $query=sqlsrv_query($link,$sql1)or die("sql error".sqlsrv_errors());
+    $query=\Config\SqlBridge\query($link,$sql1)or die("sql error".\Config\SqlBridge\errors());
     echo "success";
 }
 if($num!=1){

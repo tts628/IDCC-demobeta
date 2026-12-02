@@ -12,7 +12,7 @@ DemoIDCC 是連線設定的名稱，不會把原 SQL Server 資料庫改名，�
 
 新安裝預設 `IDCC_DEMO_MODE=true`。開啟時，網站的 IDCC 頁面只使用 DemoIDCC SQL Server；關閉時只選用正式 IDCC PostgreSQL。連線失敗不會偷偷改用另一個連線。SPC 頁面在兩種模式下都繼續使用自己的 SPC SQL Server。
 
-**PostgreSQL 目前是空的業務資料庫，舊頁面仍有 SQLSRV／T-SQL，關閉 Demo 前必須先移植資料表與查詢。** 容器安裝成功不代表業務頁面已完成移植。
+**IDCC 頁面已加入 PostgreSQL 相容層。** 更新後須先重跑安裝，重建包含查詢轉換器的映像並建立缺少的業務表與 View，再關閉 Demo。尚無資料的模組顯示空資料，詳見 [全頁面相容說明](POSTGRES-COMPATIBILITY.md)。
 
 ## Windows 與 Ubuntu 操作
 

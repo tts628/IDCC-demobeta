@@ -33,15 +33,15 @@ order by TIME desc
 ";
 
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temperature = array();
 $rpm = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     // $machine[]= $row["IoData"];
     $M2 = $row["D7100"];
     $M3 = $row["D7102"];
@@ -119,7 +119,7 @@ foreach ($dataArray2 as $item) {
 // var_dump( $resultArray2);
 
 */
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 function getValueOrDefault($defaultValue)
 {
     return isset($defaultValue) ? $defaultValue : '&nbsp;';

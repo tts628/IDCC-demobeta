@@ -62,7 +62,6 @@
     else{$view.Title='三個資料庫皆可正常連線';$view.State='Success';$view.Progress=100}
     return $view
 }
-
 function Get-SetupTaskView {
     [CmdletBinding()]
     param([ValidateSet('Install','Plan','Apply','Diagnose','Reset','SyncCheck','SyncEnable','SyncDisable','SyncInspect')][string]$Action,[string]$Text='',[int]$ExitCode=-99999)
@@ -109,7 +108,8 @@ function Get-SetupTaskView {
         $view.Title=if($Action -eq 'Diagnose'){'連線測試尚未通過'}else{'操作尚未完成'}
         $view.State='Error'
         $view.Detail='請確認環境已安裝、Docker 正在執行，再重新操作。若仍失敗，請提供這個畫面的訊息。'
-        if($Text -match 'TLS_CERTIFICATE'){$view.Detail='資料庫憑證驗證未通過。請使用有效憑證，或在受信任的測試環境確認「信任伺服器憑證」設定。'}
+        if($Text -match 'Application schema setup failed'){$view.Title='資料表初始化尚未完成';$view.Detail='PostgreSQL 已啟動，但應用資料表或 View 未完成。請確認同步作業已結束及資料庫帳號權限，再重試安裝。'}
+        elseif($Text -match 'TLS_CERTIFICATE'){$view.Detail='資料庫憑證驗證未通過。請使用有效憑證，或在受信任的測試環境確認「信任伺服器憑證」設定。'}
         elseif($Text -match 'LOGIN_FAILED|18456'){$view.Detail='資料庫拒絕登入。請檢查帳號及密碼，儲存並套用後再測試。'}
         elseif($Text -match 'DATABASE_UNAVAILABLE_OR_DENIED|4060'){$view.Detail='找不到指定資料庫或帳號沒有存取權限。請檢查資料庫名稱及權限。'}
         elseif($Text -match 'TABLE_OR_SCHEMA_NOT_FOUND|208'){$view.Detail='已連上資料庫，但找不到部分資料表。請確認選對資料庫，並檢查所需資料表。'}
@@ -131,7 +131,6 @@ function Get-SetupTaskView {
             $view.Title='安裝方式檢查完成'
             $view.Detail=if($Text -match 'WSL 2 \+ Ubuntu'){'這台電腦會使用 WSL 2、Ubuntu 與 Docker Engine。此操作沒有安裝或更動環境。'}else{'這台電腦會沿用既有 Docker 環境。此操作沒有安裝或更動環境。'}
         }
-
     }
     if($view.State -eq 'Success' -or ($view.State -eq 'Warning' -and $view.Title -ne '連線測試結果不完整')){$view.Progress=100}
     return $view

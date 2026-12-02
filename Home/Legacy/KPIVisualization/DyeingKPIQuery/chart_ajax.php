@@ -102,8 +102,8 @@ for ($i = 1; $i <= 7; $i++) {
 
     $sql = "select * from DyeProduction WHERE Machine = '$machine_name' AND StartTime < '$day2' AND EndTime > '$day1' order by StartTime asc";
 
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $data_work = 0;
 
         //  機器名稱
@@ -223,14 +223,14 @@ for ($i = 1; $i <= 7; $i++) {
         //                -----alarm start------
         $sql_alarm = "select * from DyeEvent where Machine ='$machine_name' and CreateDate < '$day2' and FinishDate > '$day1' and IdccEventType in ('5','1','2') ";
 
-        $result_alarm = sqlsrv_query($link, $sql_alarm, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+        $result_alarm = \Config\SqlBridge\query($link, $sql_alarm, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
 
-        $num_alarm = sqlsrv_num_rows($result_alarm);
+        $num_alarm = \Config\SqlBridge\num_rows($result_alarm);
 
         if ($num_alarm > 0) {
 //            echo '有故障';
 //            echo '<br>';
-            while ($row_alarm = sqlsrv_fetch_array($result_alarm)) {
+            while ($row_alarm = \Config\SqlBridge\fetch_array($result_alarm)) {
 //                    從之前到中間
                 if ($row_alarm['CreateDate'] <= $day1 && $row_alarm['FinishDate'] < $day2) {
 //                        $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
@@ -290,14 +290,14 @@ for ($i = 1; $i <= 7; $i++) {
 
         $sql_fix = "select * from DyeEvent where Machine ='$machine_name' and CreateDate < '$day2' and FinishDate > '$day1' and EventType = '6' ";
 
-        $result_fix = sqlsrv_query($link, $sql_fix, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+        $result_fix = \Config\SqlBridge\query($link, $sql_fix, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
 
-        $num_fix = sqlsrv_num_rows($result_fix);
+        $num_fix = \Config\SqlBridge\num_rows($result_fix);
 
         if ($num_fix > 0) {
 //            echo '有故障';
 //            echo '<br>';
-            while ($row_fix = sqlsrv_fetch_array($result_fix)) {
+            while ($row_fix = \Config\SqlBridge\fetch_array($result_fix)) {
 //                    從之前到中間
                 if ($row_fix['CreateDate'] <= $day1 && $row_fix['FinishDate'] < $day2) {
 //                        $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));

@@ -28,15 +28,15 @@ $sql = "SELECT *
 FROM [FinishMachines]
 where [Name]=$machineid
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temperature = array();
 $rpm = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 $machine[]= $row["IoData"];
 
 }
@@ -72,7 +72,7 @@ function getValueOrDefault($defaultValue) {
     return isset($defaultValue) ? $defaultValue : '&nbsp;';
 }
 //var_dump($resultArray);
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 ?>
 
 <style>

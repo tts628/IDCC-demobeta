@@ -67,10 +67,10 @@ strlen($machine_name_text) > 15){
 }
 // echo $factory_name;
 $sql="select Name from $factory_name";
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
 // $res = '';
 $res = '<option value="Allmachine">'.$machine_name_text.'</option>';//翻譯
-while($row=sqlsrv_fetch_array($result)){
+while($row=\Config\SqlBridge\fetch_array($result)){
     $res .= "<option value='{$row['Name']}'>{$row['Name']}</option>";//將對應的型號項目遞迴列出
 };
 echo $res

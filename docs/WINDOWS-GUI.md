@@ -14,7 +14,7 @@
 
 「只儲存」不改正在執行的容器；「儲存並套用」重建容器使環境變數生效；請先完成環境安裝。「測試已儲存的連線」測試容器目前設定，逐一測試 PostgreSQL 與已填寫的 IDCC/SPC SQL Server 是否能連線（SQL Server 會測 SQLSRV 與 PDO），留空的 SQL Server 會略過。不要把診斷中的略過當成已連線成功。
 
-Demo 預設勾選，使用既有 SQL Server。取消勾選會切到空的 PostgreSQL；仍需自己完成業務資料表及 SQL 移植，舊頁面不能直接運作。
+Demo 預設勾選，使用既有 SQL Server。取消勾選後使用正式 PostgreSQL；先重跑安裝建立缺少的空業務表與 View，舊頁面由共用相容層查詢。尚無資料的模組會顯示空資料。
 
 ## 選擇左側頁面
 

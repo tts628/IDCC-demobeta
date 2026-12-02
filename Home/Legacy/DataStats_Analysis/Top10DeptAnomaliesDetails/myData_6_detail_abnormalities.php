@@ -184,19 +184,19 @@ ORDER BY  ROUND(SUM(TRY_CAST(REPLACE([數量], ',', '') AS FLOAT)),2) DESC
 
 
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 $data_gate = array();
 $data_piechart = array();
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     //$data_piechart[] = array("name"=>$row['區域別'], "num"=>$row['total']); // 将查询结果保存到数组中
     $data_gate[] = ($row['列標籤']);
     $data_piechart[] = array("name" => $row['列標籤'], "y" => $row['加總-數量']); // 将查询结果保存到数组中
 
 }
-// var_dump($data_gate[0]);
+// var_dump(($data_gate[0] ?? ''));
 // var_dump($data_piechart);
 
 $jsonData_piechart = json_encode($data_piechart);
@@ -213,14 +213,14 @@ $jsonData_piechart = json_encode($data_piechart);
     <div style="display: flex; flex-wrap: wrap; margin-top: 10px;">
         <div style="height: 100%; width: 50% ">
             <?php for ($i = 0; $i < 10; $i += 2) {
-                echo '<h1>No. ' . ($i + 1) . ' ' . $data_gate[$i] . '</h1>';
+                echo '<h1>No. ' . ($i + 1) . ' ' . ($data_gate[$i] ?? '') . '</h1>';
                 echo '<div id="myGrid' . $i . '" class="ag-theme-alpine"  style="height: 250px;  "></div>';
             }
             ?>
         </div>
         <div style="height: 100%; width: 50% ">
             <?php for ($i = 1; $i < 10; $i += 2) {
-                echo '<h1>No. ' . ($i + 1) . ' ' . $data_gate[$i] . '</h1>';
+                echo '<h1>No. ' . ($i + 1) . ' ' . ($data_gate[$i] ?? '') . '</h1>';
                 echo '<div id="myGrid' . $i . '" class="ag-theme-alpine"  style="height: 250px;  "></div>';
             }
             ?>
@@ -241,7 +241,7 @@ $jsonData_piechart = json_encode($data_piechart);
 
                 columnDefs: [
                     // cellStyle: { "display": "none" },
-                    { field: "<?php echo $datatitle[0]; ?>".replace(/^\uFEFF/, ''), hide: true, headerName: "<?php echo ($i + 1) . "  " . $data_gate[$i]; ?>", flex: 1.5, },
+                    { field: "<?php echo $datatitle[0]; ?>".replace(/^\uFEFF/, ''), hide: true, headerName: "<?php echo ($i + 1) . "  " . ($data_gate[$i] ?? ''); ?>", flex: 1.5, },
                     { field: "<?php echo $datatitle[1]; ?>".replace(/^\uFEFF/, ''), flex: 1.5, cellStyle: { "text-align": "left" } },
                     { field: "<?php echo $datatitle[2]; ?>".replace(/^\uFEFF/, ''), flex: 1, cellRenderer: function (params) { return params.value !== "NULL" && params.value !== undefined ? Number(params.value).toLocaleString() : ''; } },
                     { field: "<?php echo $datatitle[3]; ?>".replace(/^\uFEFF/, ''), flex: 1 },
@@ -286,7 +286,7 @@ $jsonData_piechart = json_encode($data_piechart);
                             if (key !== "列標籤") {
                                 var value = 0;
 
-                                if (<?php echo 'row["列標籤"]=="' . "$data_gate[$i]" . '"'; ?>) {
+                                if (<?php echo 'row["列標籤"]=="' . ($data_gate[$i] ?? '') . '"'; ?>) {
                                     value = parseFloat(row[key]);
                                 }
 
@@ -315,15 +315,15 @@ $jsonData_piechart = json_encode($data_piechart);
                     const filteredData<?php echo $i; ?> = jsonData<?php echo $i; ?>.filter(row => <?php
                            // echo "console.log(".var_dump($data_gate).")";
                            // foreach ($data_gate as $key => $gate) {
-                           echo 'row["列標籤"]===("' . "$data_gate[$i]" . '")';
+                           echo 'row["列標籤"]===("' . ($data_gate[$i] ?? '') . '")';
                            // if ($key != count($data_gate) -1 ) {
                            // echo " || ";
                            // }
                            // }
                            echo '|| row["列標籤"]===("總計")'
                                ?>);
-                    // row["部門異常"].includes("<?php echo $data_gate[0]; ?>") || 
-                    // row["部門異常"].includes("<?php echo $data_gate[1]; ?>"));
+                    // row["部門異常"].includes("<?php echo ($data_gate[0] ?? ''); ?>") || 
+                    // row["部門異常"].includes("<?php echo ($data_gate[1] ?? ''); ?>"));
 
                     // gridOptions<?php //echo $i; ?>.api.setRowData(filteredData<?php //echo $i; ?>);
                     gridOptions<?php echo $i; ?>.api.setGridOption("rowData", filteredData<?php echo $i; ?>)

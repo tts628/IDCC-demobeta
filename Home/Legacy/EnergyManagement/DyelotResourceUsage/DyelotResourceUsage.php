@@ -25,7 +25,7 @@ $sql_month = "SELECT
     FROM DyeEnergyUsage 
     WHERE StartTime >= ?
     AND StartTime <= '$currentDate'";
-$stmt_month = sqlsrv_query($link, $sql_month, array($this_month));
+$stmt_month = \Config\SqlBridge\query($link, $sql_month, array($this_month));
 
 //get date data
 $this_day = array(date("Y-m-d"));
@@ -35,7 +35,7 @@ $sql_day = "SELECT
     COALESCE(SUM(PowerUsage),0) as Total_Power
     FROM DyeEnergyUsage 
     WHERE StartTime >= ?";
-$stmt_day = sqlsrv_query($link, $sql_month, $this_day);
+$stmt_day = \Config\SqlBridge\query($link, $sql_month, $this_day);
 
 //get machines resource usage
 $sql = "SELECT TOP 60
@@ -53,8 +53,8 @@ $sql = "SELECT TOP 60
     GROUP BY Dyelot
     ORDER BY Dyelot;
     ";
-$stmt = sqlsrv_query($link, $sql);
-while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+$stmt = \Config\SqlBridge\query($link, $sql);
+while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
     $dyelotData[] = $rows;
 }
 if (!empty($dyelotData)) {
@@ -129,7 +129,7 @@ if (!empty($dyelotData)) {
                                         本月
                                     </div>
                                     <?php
-                                    while (($rows = sqlsrv_fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
+                                    while (($rows = \Config\SqlBridge\fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
                                         ?>
                                         <div class="row mx-5">
                                             <div class="col-12 d-flex align-items-center justify-content-center"
@@ -187,7 +187,7 @@ if (!empty($dyelotData)) {
                                         本日
                                     </div>
                                     <?php
-                                    while (($rows = sqlsrv_fetch_array($stmt_day, SQLSRV_FETCH_ASSOC))) {
+                                    while (($rows = \Config\SqlBridge\fetch_array($stmt_day, SQLSRV_FETCH_ASSOC))) {
                                         ?>
                                         <div class="row mx-5">
                                             <div class="col-12 d-flex align-items-center justify-content-center"

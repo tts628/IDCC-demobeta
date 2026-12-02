@@ -37,7 +37,7 @@ class FileMapperFetcher
         try {
             // SQL query to fetch mapper data
             $sql = "SELECT
-                        [FileName], ExcelSheet, [Identity], DBTable, Header
+                        umsh.[FileName], umsh.ExcelSheet, ums.[Identity], ums.DBTable, umsh.Header
                     FROM UploadMappingSheetHeader umsh
                     LEFT JOIN UploadMappingSheet ums ON ums.ID = umsh.UploadMappingSheet_FK";
 

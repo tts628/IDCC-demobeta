@@ -85,14 +85,14 @@ FROM
        AND LogTimeStamp < '$today_end' and LogTimeStamp > '$today_start'
        group by Machine";
 //   var_dump( $sql);
-$result = sqlsrv_query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+$result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
 
 
 $T01_speed='無紀錄';
 $T03_speed='無紀錄';
 $T05_speed='無紀錄';
 //抓今天有運作的資料
-while ($row = sqlsrv_fetch_array($result)) {
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     if($row['Machine']=='MON1'){
         $T01_speed=$row['MachineSpeed']/10.0;
     }

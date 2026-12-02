@@ -1,5 +1,5 @@
 <?php
-session_start();
+\Config\SqlBridge\start_session();
 $_SESSION['user'] = 'test';
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/language/language.php");
@@ -9,7 +9,7 @@ $lang = new Language();
 $lang->load("header");
 $lang->load("menu");
 
-if ($_GET["lang"] == 'en-US') {
+if (($_GET["lang"] ?? 'zh-TW') == 'en-US') {
     $name["Machine_Type"] = 'Machine Type';
     $name["Machine_Number"] = 'Machine Number';
     $name["Machine_Report"] = 'Machine Report';
@@ -33,7 +33,7 @@ if ($_GET["lang"] == 'en-US') {
 function createMachineOptions($options, $id)
 {
     echo "<select id='$id'>";
-    foreach ($options as $option) {
+    foreach (($options ?? []) as $option) {
         echo "<option value='$option'>$option</option>";
     }
     echo "</select>";

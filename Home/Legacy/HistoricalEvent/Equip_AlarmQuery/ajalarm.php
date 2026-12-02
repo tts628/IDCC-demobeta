@@ -134,8 +134,8 @@ $today2_D=$today_D . ' 23:59:59.999';
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$today1_D' AND CreateDate<='$today2_D' group by Description order by time DESC";
     }
-    $result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-    while($row=sqlsrv_fetch_array($result)){
+    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_day = $row['time'];
         $alarm_type = $row['Description'];
         $alarm_day_array[]=array("name"=>$alarm_type,"y"=>$alarm_day);
@@ -164,8 +164,8 @@ $alarm_week = 0;
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$week1' AND CreateDate<='$week2' group by Description order by time DESC";
     }
-    $result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-    while($row=sqlsrv_fetch_array($result)){
+    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_week = $row['time'];
         $alarm_type = $row['Description'];
         $alarm_week_array[]=array("name"=>$alarm_type,"y"=>$alarm_week);
@@ -197,8 +197,8 @@ $month2=$month.'-12-31 23:59:59.999';
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$month1' AND CreateDate<='$month2' group by Description order by time DESC";
     }
-    $result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-    while($row=sqlsrv_fetch_array($result)){
+    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_month = $row['time'];
         $alarm_type = $row['Description'];
         $alarm_month_array[]=array("name"=>$alarm_type,"y"=>$alarm_month);

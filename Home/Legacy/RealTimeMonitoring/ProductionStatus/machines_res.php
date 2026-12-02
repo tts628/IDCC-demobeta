@@ -21,9 +21,9 @@ if($machines=='DispenserMachines'){
     $sql = "SELECT * FROM DispenserMachines";
 }
 //$sql = "SELECT * FROM '$machines'";
-$result = sqlsrv_query($link, $sql);
+$result = \Config\SqlBridge\query($link, $sql);
 $res = "";
-while($rows=sqlsrv_fetch_array($result)){
+while($rows=\Config\SqlBridge\fetch_array($result)){
     // $res1="<option value=''>{$lang->line('manufacture.manufacture_select')}</option>";
     $res .= "<option value='{$rows['Name']}'>{$rows['Name']}</option>";
     $res2=$res1.$res;

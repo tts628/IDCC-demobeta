@@ -40,15 +40,15 @@ $sql = "SELECT top 1 *
 ";
 
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temperature = array();
 $rpm = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     // $machine[]= $row["IoData"];
     $row_data=$row;
 }
@@ -108,7 +108,7 @@ foreach ($dataArray2 as $item) {
 // var_dump( $resultArray2);
 
 
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 function getValueOrDefault($defaultValue)
 {
     return isset($defaultValue) ? round($defaultValue, 1) : '&nbsp;';

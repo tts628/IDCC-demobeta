@@ -139,16 +139,16 @@ class AllDyelotModel
 
             $erpAvailable = false;
             $remoteSrvCheckSql = "EXEC sp_linkedservers;";
-            $remoteSrvCheckStmt = sqlsrv_prepare($conn, $remoteSrvCheckSql);
+            $remoteSrvCheckStmt = \Config\SqlBridge\prepare($conn, $remoteSrvCheckSql);
 
             // Execute the statement
-            if (!sqlsrv_execute($remoteSrvCheckStmt)) {
+            if (!\Config\SqlBridge\execute($remoteSrvCheckStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
+                var_dump(\Config\SqlBridge\errors());
                 throw new Exception('Query error on remoteSrvCheckStmt');
             }
 
-            while ($row = sqlsrv_fetch_array($remoteSrvCheckStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($remoteSrvCheckStmt, SQLSRV_FETCH_ASSOC)) {
                 // Check if the ERP_DB server has been configured correctly and can be connected to.
                 if ($row["SRV_NAME"] === "ERP_DB") {
                     $erpAvailable = true;
@@ -264,12 +264,12 @@ class AllDyelotModel
                 ORDER BY
                     D.SheetNo, StartTime";
 
-            $allDyelotStmt = sqlsrv_prepare($conn, $allDyelotSql, $params);
+            $allDyelotStmt = \Config\SqlBridge\prepare($conn, $allDyelotSql, $params);
 
             // Execute the statement
-            if (!sqlsrv_execute($allDyelotStmt)) {
+            if (!\Config\SqlBridge\execute($allDyelotStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
+                var_dump(\Config\SqlBridge\errors());
                 throw new Exception('Query error on allDyelotStmt');
             }
 
@@ -284,7 +284,7 @@ class AllDyelotModel
             $normalMaxCount = 0;
             $invalidRowFlag = true;
             // Fetch results
-            while ($row = sqlsrv_fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
                 // Compare SheetNo of current row with previous row
                 // Grouped if same and continue if not
 

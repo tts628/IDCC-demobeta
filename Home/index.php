@@ -6,7 +6,7 @@ $clientRoot = explode('/', $_SERVER["REQUEST_URI"])[1];
 // Login validation, adjust according to login modules
 $isLogin = true;
 
-session_start();
+\Config\SqlBridge\start_session();
 if (!isset($_SESSION["user"])) {
     // $isLogin = false;
 }

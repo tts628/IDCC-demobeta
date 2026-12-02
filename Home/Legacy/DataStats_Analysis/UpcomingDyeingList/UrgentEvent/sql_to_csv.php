@@ -34,7 +34,7 @@ if (isset($_POST["time"])) {
     echo $time;
 } else {
     echo "Uncaught error, using auto-assign value<br>";
-    date_default_timezone_set('UTC+8');
+    date_default_timezone_set('Asia/Taipei');
     $date = new DateTime();
     $date->modify('-48 hours');
     $quarterDayBefore = $date->format('Y-m-d H:i:s');
@@ -48,8 +48,8 @@ $link = $dbMapper->getLink(['IDCC']);
 $pdo = $dbMapper->getPdo(['IDCC']);
 
 $sql_count = "SELECT COUNT(Job) AS Count FROM JobEvent";
-$stmt_count = sqlsrv_query($link, $sql_count);
-while (($rows = sqlsrv_fetch_array($stmt_count, SQLSRV_FETCH_ASSOC))) {
+$stmt_count = \Config\SqlBridge\query($link, $sql_count);
+while (($rows = \Config\SqlBridge\fetch_array($stmt_count, SQLSRV_FETCH_ASSOC))) {
     $count = $rows["Count"];
 }
 
@@ -58,8 +58,8 @@ $sql = "SELECT What,Job
     WHERE What IS NOT NULL
     ORDER BY [When] DESC";
 
-$stmt = sqlsrv_query($link, $sql);
-while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+$stmt = \Config\SqlBridge\query($link, $sql);
+while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
     $data[] = [
         $rows["Job"],
         $rows["What"]

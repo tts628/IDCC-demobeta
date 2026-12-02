@@ -1,0 +1,8403 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "name": "ALLTruck_NoList",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/Empty_LoomUsageAnalysis/get_Bleaching_data_ajax.php"
+      ]
+    },
+    {
+      "name": "BleachingDyelots",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "DaysUntilEnd",
+          "type": "text"
+        },
+        {
+          "name": "times",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/BleachingDyeVat/get_Bleaching_data_ajax.php"
+      ]
+    },
+    {
+      "name": "BoilerMachine_Steam",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Time",
+          "type": "text"
+        },
+        {
+          "name": "FurnaceTemp",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/BoilerOperatingStatus/get_data.php"
+      ]
+    },
+    {
+      "name": "Consumption",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Time",
+          "type": "text"
+        },
+        {
+          "name": "Field",
+          "type": "text"
+        },
+        {
+          "name": "Consumption",
+          "type": "text"
+        },
+        {
+          "name": "Active(Imp)(kWh)Total",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/EnergyManagement/ElectricityDemo/index.php",
+        "Home/Legacy/EnergyManagement/FactoryPowerReport/index.php"
+      ]
+    },
+    {
+      "name": "D02",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "單號",
+          "type": "text"
+        },
+        {
+          "name": "序號",
+          "type": "text"
+        },
+        {
+          "name": "日期",
+          "type": "text"
+        },
+        {
+          "name": "染助劑代碼",
+          "type": "text"
+        },
+        {
+          "name": "染助劑名稱",
+          "type": "text"
+        },
+        {
+          "name": "數量",
+          "type": "text"
+        },
+        {
+          "name": "單位",
+          "type": "text"
+        },
+        {
+          "name": "倉位代碼",
+          "type": "text"
+        },
+        {
+          "name": "倉位名稱",
+          "type": "text"
+        },
+        {
+          "name": "類別",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DyeAuxWarehouseStats/D02_Analysis_download_1_ajax.php",
+        "Home/Legacy/KPIVisualization/DyeAuxWarehouseStats/D02_Analysis_enquiry_1_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_ERPAuto_RFID",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "WO",
+          "type": "text"
+        },
+        {
+          "name": "Operation",
+          "type": "text"
+        },
+        {
+          "name": "OperationName",
+          "type": "text"
+        },
+        {
+          "name": "NextOperation",
+          "type": "text"
+        },
+        {
+          "name": "NextOperationName",
+          "type": "text"
+        },
+        {
+          "name": "ItemDescription",
+          "type": "text"
+        },
+        {
+          "name": "GoodsTransferOut",
+          "type": "text"
+        },
+        {
+          "name": "TransferOutRework",
+          "type": "text"
+        },
+        {
+          "name": "Cart",
+          "type": "text"
+        },
+        {
+          "name": "ReportDate",
+          "type": "text"
+        },
+        {
+          "name": "ReportTime",
+          "type": "text"
+        },
+        {
+          "name": "Report_time",
+          "type": "text"
+        },
+        {
+          "name": "NextOperation_ch",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/Empty_LoomUsageAnalysis/get_Bleaching_data_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_Laboratory",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/ClientDropletResultsStats/Laboratory_Analysis_find_machine_option_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_aimr106",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Quantity",
+          "type": "numeric"
+        },
+        {
+          "name": "Product_Name",
+          "type": "text"
+        },
+        {
+          "name": "Warehouse",
+          "type": "text"
+        },
+        {
+          "name": "Part_Number",
+          "type": "text"
+        },
+        {
+          "name": "Upload_yearMonth",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "KG",
+          "type": "text"
+        },
+        {
+          "name": "Material_No",
+          "type": "text"
+        },
+        {
+          "name": "Warehouse_Storage_Lot",
+          "type": "text"
+        },
+        {
+          "name": "DXXX",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseInventory/WMS_Analysis_enquiry.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseInventory/WMS_Analysis_enquiry_4_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_asfr623",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Incoming_Quantity",
+          "type": "numeric"
+        },
+        {
+          "name": "Product_Name",
+          "type": "text"
+        },
+        {
+          "name": "Warehouse_Storage_Lot",
+          "type": "text"
+        },
+        {
+          "name": "Material_No",
+          "type": "text"
+        },
+        {
+          "name": "Upload_yearMonth",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "KG",
+          "type": "text"
+        },
+        {
+          "name": "DXXX",
+          "type": "text"
+        },
+        {
+          "name": "組別",
+          "type": "text"
+        },
+        {
+          "name": "A組",
+          "type": "text"
+        },
+        {
+          "name": "D組",
+          "type": "text"
+        },
+        {
+          "name": "E組",
+          "type": "text"
+        },
+        {
+          "name": "台中",
+          "type": "text"
+        },
+        {
+          "name": "五綸",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/WO_Analysis_enquiry_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/WO_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/WO_Analysis_enquiry_3_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/WO_Analysis_enquiry_4_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_axmr610",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Unit",
+          "type": "text"
+        },
+        {
+          "name": "Upload_yearMonth",
+          "type": "text"
+        },
+        {
+          "name": "Shipment_Quantity",
+          "type": "numeric"
+        },
+        {
+          "name": "Product_Name",
+          "type": "text"
+        },
+        {
+          "name": "Product_No_Substitute_Material_No",
+          "type": "text"
+        },
+        {
+          "name": "Unit_Remarks",
+          "type": "text"
+        },
+        {
+          "name": "Number_of_Customer_Complaints",
+          "type": "text"
+        },
+        {
+          "name": "kg_YARD",
+          "type": "text"
+        },
+        {
+          "name": "Product_Code",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "KG",
+          "type": "text"
+        },
+        {
+          "name": "Material_No",
+          "type": "text"
+        },
+        {
+          "name": "組別",
+          "type": "text"
+        },
+        {
+          "name": "A組",
+          "type": "text"
+        },
+        {
+          "name": "D組",
+          "type": "text"
+        },
+        {
+          "name": "E組",
+          "type": "text"
+        },
+        {
+          "name": "台中",
+          "type": "text"
+        },
+        {
+          "name": "五綸",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_3_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_axmr710",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Product_Name",
+          "type": "text"
+        },
+        {
+          "name": "Specification",
+          "type": "text"
+        },
+        {
+          "name": "Reason_for_Return",
+          "type": "text"
+        },
+        {
+          "name": "Product_Code",
+          "type": "text"
+        },
+        {
+          "name": "Upload_yearMonth",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "MONEY",
+          "type": "text"
+        },
+        {
+          "name": "KG",
+          "type": "text"
+        },
+        {
+          "name": "Material_No",
+          "type": "text"
+        },
+        {
+          "name": "組別",
+          "type": "text"
+        },
+        {
+          "name": "A組",
+          "type": "text"
+        },
+        {
+          "name": "D組",
+          "type": "text"
+        },
+        {
+          "name": "E組",
+          "type": "text"
+        },
+        {
+          "name": "台中",
+          "type": "text"
+        },
+        {
+          "name": "五綸",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/WR_Analysis_enquiry_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/WR_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/WR_Analysis_enquiry_3_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_cqcr900",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Warehouse",
+          "type": "text"
+        },
+        {
+          "name": "Responsible_unit",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/WO_Analysis_enquiry.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseInventory/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/WR_Analysis_enquiry.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry.php"
+      ]
+    },
+    {
+      "name": "Daluen_cqcr901",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Responsible_unit",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseIncoming/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseInventory/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseReturns/NG_Analysis_find_option_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/NG_Analysis_find_option_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_kpi_unit",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "brand_name",
+          "type": "text"
+        },
+        {
+          "name": "kg_YARD",
+          "type": "text"
+        },
+        {
+          "name": "Number_of_Customer_Complaints",
+          "type": "text"
+        },
+        {
+          "name": "Unit",
+          "type": "text"
+        },
+        {
+          "name": "Product_Name",
+          "type": "text"
+        },
+        {
+          "name": "Product_Code",
+          "type": "text"
+        },
+        {
+          "name": "Upload_yearMonth",
+          "type": "text"
+        },
+        {
+          "name": "Unit_Remarks",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "KG",
+          "type": "text"
+        },
+        {
+          "name": "Material_No",
+          "type": "text"
+        },
+        {
+          "name": "組別",
+          "type": "text"
+        },
+        {
+          "name": "A組",
+          "type": "text"
+        },
+        {
+          "name": "D組",
+          "type": "text"
+        },
+        {
+          "name": "E組",
+          "type": "text"
+        },
+        {
+          "name": "台中",
+          "type": "text"
+        },
+        {
+          "name": "五綸",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/DataStats_Analysis/WarehouseShipping/WG_Analysis_enquiry_3_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_mds_report",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "年",
+          "type": "text"
+        },
+        {
+          "name": "月份",
+          "type": "text"
+        },
+        {
+          "name": "生產數量",
+          "type": "text"
+        },
+        {
+          "name": "品牌",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/AnnualBacklogSizeAnalysis/no9.php",
+        "Home/Legacy/DataStats_Analysis/AnnualTrendChart/Chart_of_each_year.php",
+        "Home/Legacy/DataStats_Analysis/AnnualTrendChart/Chart_of_each_year_ajax.php",
+        "Home/Legacy/DataStats_Analysis/BrandBacklogAnalysis/no5_ajax.php",
+        "Home/Legacy/DataStats_Analysis/OrderBacklogAnalysis/no1-1_ajax.php"
+      ]
+    },
+    {
+      "name": "Daluen_quality_audit",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "數量",
+          "type": "text"
+        },
+        {
+          "name": "責任單位",
+          "type": "text"
+        },
+        {
+          "name": "疋數",
+          "type": "text"
+        },
+        {
+          "name": "異常原因",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/Top10DefectAnomalies/myData_2_defective_abnormalities.php",
+        "Home/Legacy/DataStats_Analysis/Top10DeptAnomaliesDetails/myData_6_detail_abnormalities.php",
+        "Home/Legacy/DataStats_Analysis/Top10ProductAnomalies/myData_4_name_abnormalities.php"
+      ]
+    },
+    {
+      "name": "Daluen_quality_color_NG",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "異常數量",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "客戶色名",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/Top20ColorNG_ProductCustomerDetails/no5_ajax.php"
+      ]
+    },
+    {
+      "name": "DateTimeLookup",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeValue",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/features/DataUpload/Models/DatabaseOperations/DataInserter.php"
+      ]
+    },
+    {
+      "name": "DispenserMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/Homepage/get_table_2.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/get_table_2.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_2_ajax.php",
+        "Home/Legacy/RealTimeMonitoring/ProductionStatus/machine_data.php",
+        "Home/Legacy/RealTimeMonitoring/TemperatureCurve/machine_data_dashboard.php",
+        "contract:machines"
+      ]
+    },
+    {
+      "name": "Dispenser_LA302F_RealtimeFlie",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "DyeCapacityReport",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "Day",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Destination",
+          "type": "text"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text"
+        },
+        {
+          "name": "ProductName",
+          "type": "text"
+        },
+        {
+          "name": "ProductType",
+          "type": "text"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Process",
+          "type": "text"
+        },
+        {
+          "name": "StepNumber",
+          "type": "bigint"
+        },
+        {
+          "name": "DispenseSeconds",
+          "type": "text"
+        },
+        {
+          "name": "DispenseError",
+          "type": "text"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "ProcessTime",
+          "type": "numeric"
+        },
+        {
+          "name": "StandardTime",
+          "type": "numeric"
+        },
+        {
+          "name": "OverRunTime",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "CreationTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "SheetNo",
+          "type": "text"
+        },
+        {
+          "name": "CustomerName",
+          "type": "text"
+        },
+        {
+          "name": "CUSTOMER_CODE",
+          "type": "text"
+        },
+        {
+          "name": "GRAMS_YARD",
+          "type": "numeric"
+        },
+        {
+          "name": "FABRIC_CODE",
+          "type": "text"
+        },
+        {
+          "name": "Shade",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/SectionCapacityReport/DyeCapacityReport_Analysis_find_machine_option_ajax.php",
+        "contract:production"
+      ]
+    },
+    {
+      "name": "DyeWaterUsage",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Water1Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water2Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water3Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water4Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/EnergyManagement/WaterConsumptionQuery/ajwater.php"
+      ]
+    },
+    {
+      "name": "ERP_Production",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "重量",
+          "type": "text"
+        },
+        {
+          "name": "機台代號",
+          "type": "text"
+        },
+        {
+          "name": "完成時間",
+          "type": "text"
+        },
+        {
+          "name": "製程",
+          "type": "text"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "Destination",
+          "type": "text"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text"
+        },
+        {
+          "name": "ProductName",
+          "type": "text"
+        },
+        {
+          "name": "ProductType",
+          "type": "text"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Process",
+          "type": "text"
+        },
+        {
+          "name": "StepNumber",
+          "type": "bigint"
+        },
+        {
+          "name": "DispenseSeconds",
+          "type": "text"
+        },
+        {
+          "name": "DispenseError",
+          "type": "text"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "ProcessTime",
+          "type": "numeric"
+        },
+        {
+          "name": "StandardTime",
+          "type": "numeric"
+        },
+        {
+          "name": "OverRunTime",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "CreationTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "SheetNo",
+          "type": "text"
+        },
+        {
+          "name": "CustomerName",
+          "type": "text"
+        },
+        {
+          "name": "CUSTOMER_CODE",
+          "type": "text"
+        },
+        {
+          "name": "GRAMS_YARD",
+          "type": "numeric"
+        },
+        {
+          "name": "FABRIC_CODE",
+          "type": "text"
+        },
+        {
+          "name": "Shade",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/get_data_4.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_data_4.php",
+        "contract:production"
+      ]
+    },
+    {
+      "name": "FinishEnergyUsage",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Water1Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water2Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water3Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "Water4Usage",
+          "type": "numeric"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "PowerUsage",
+          "type": "numeric"
+        },
+        {
+          "name": "SteamUsage",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterUsage",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/EnergyManagement/EnergyConsumptionQuery/ajenergy.php",
+        "Home/Legacy/EnergyManagement/WaterConsumptionQuery/ajwater.php",
+        "Home/Legacy/Homepage/ajin_engry.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/ajin_engry.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/ajin_engry.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/ajin_engry.php",
+        "contract:energy"
+      ]
+    },
+    {
+      "name": "FinishEvent",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Description",
+          "type": "text"
+        },
+        {
+          "name": "IdccEventType",
+          "type": "text"
+        },
+        {
+          "name": "CreateDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "FinishDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "EventType",
+          "type": "text"
+        },
+        {
+          "name": "EventID",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Description_BIG",
+          "type": "text"
+        },
+        {
+          "name": "Description_Local",
+          "type": "text"
+        },
+        {
+          "name": "Description_GB",
+          "type": "text"
+        },
+        {
+          "name": "ConfirmDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "Duration",
+          "type": "numeric"
+        },
+        {
+          "name": "UserAccount",
+          "type": "numeric"
+        },
+        {
+          "name": "Code",
+          "type": "text"
+        },
+        {
+          "name": "Shift",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/HistoricalEvent/Equip_AlarmQuery/ajalarm.php",
+        "Home/Legacy/HistoricalEvent/Equip_DelayQuery/ajdelay.php",
+        "Home/Legacy/HistoricalEvent/Equip_IdleQuery/ajshotdown.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIQuery/chart_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIQuery/get_table.php",
+        "contract:event"
+      ]
+    },
+    {
+      "name": "FinishMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "JobStartTime",
+          "type": "text"
+        },
+        {
+          "name": "MainSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "Width",
+          "type": "text"
+        },
+        {
+          "name": "OverFeed",
+          "type": "text"
+        },
+        {
+          "name": "Job1",
+          "type": "text"
+        },
+        {
+          "name": "Job2",
+          "type": "text"
+        },
+        {
+          "name": "Temperature1",
+          "type": "numeric"
+        },
+        {
+          "name": "Temperature2",
+          "type": "numeric"
+        },
+        {
+          "name": "Temperature3",
+          "type": "numeric"
+        },
+        {
+          "name": "Temperature4",
+          "type": "numeric"
+        },
+        {
+          "name": "Temperature5",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/FinishingKPIQuery/get_table.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIQuery/index.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Brushing_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Fabric_Dropper_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Grinding_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Shearing_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Steamer_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/information_Washers_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Brushing_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Fabric_Dropper_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Grinding_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Shearing_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Steamer_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/information_Washers_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/ProductionStatus/get_data_ajax.php",
+        "Home/Legacy/RealTimeMonitoring/ProductionStatus/machine_data.php",
+        "Home/Legacy/RealTimeMonitoring/TemperatureCurve/machine_data_dashboard.php",
+        "contract:machines"
+      ]
+    },
+    {
+      "name": "FinishMachines_Alignment_Cutting_D_RS1",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Burning_Machine_D_SG1",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Burning_Machine_D_SG2",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Softening_Machine_D_CP1",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/get_data_3.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_data_3.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_table_3.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_table_3_styling.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_data_3.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/styling_information_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/styling_information_ajax_v2.php"
+      ]
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_DefaultT01",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_DefaultT03",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_DefaultT05",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_T01",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/bar_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_table_3_styling.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/pie_3_ajax.php"
+      ]
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_T03",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/bar_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_table_3_styling.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/pie_3_ajax.php"
+      ]
+    },
+    {
+      "name": "FinishMachines_Stenter_Machine_T05",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/bar_3_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/get_table_3_styling.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIReport/pie_3_ajax.php"
+      ]
+    },
+    {
+      "name": "FinishMachines_Untwisting_Machine_D_RC1",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishMachines_Untwisting_Machine_D_RC2",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "CoolingSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "CoolingSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "CosinusPhi",
+          "type": "text"
+        },
+        {
+          "name": "DeliveryOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumption",
+          "type": "text"
+        },
+        {
+          "name": "ElConsumptionNow",
+          "type": "text"
+        },
+        {
+          "name": "ExhaustSpeed01",
+          "type": "numeric"
+        },
+        {
+          "name": "ExhaustSpeed02",
+          "type": "numeric"
+        },
+        {
+          "name": "FlowRate",
+          "type": "text"
+        },
+        {
+          "name": "FrequencySprayerHz",
+          "type": "text"
+        },
+        {
+          "name": "GuidanceOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed01",
+          "type": "text"
+        },
+        {
+          "name": "InfeedOverfeed02",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "LeftShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "LogTimeStamp",
+          "type": "text"
+        },
+        {
+          "name": "LogType_ID",
+          "type": "text"
+        },
+        {
+          "name": "LowerFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "LowerFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MachineSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "MetercounterKM",
+          "type": "numeric"
+        },
+        {
+          "name": "Metercounterm",
+          "type": "numeric"
+        },
+        {
+          "name": "OilConsumption",
+          "type": "text"
+        },
+        {
+          "name": "PadderRollersPressureMiddle",
+          "type": "numeric"
+        },
+        {
+          "name": "PlaiterLength1",
+          "type": "text"
+        },
+        {
+          "name": "PlaiterOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "RightShrinkingTorque",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "SprayAmount",
+          "type": "numeric"
+        },
+        {
+          "name": "StretchingPadderSpeed",
+          "type": "numeric"
+        },
+        {
+          "name": "SupportRopeOverfeed",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber01",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber02",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber03",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber04",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber05",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber06",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber07",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber08",
+          "type": "text"
+        },
+        {
+          "name": "TempChamber09",
+          "type": "text"
+        },
+        {
+          "name": "TempForerun",
+          "type": "text"
+        },
+        {
+          "name": "TempReverse",
+          "type": "text"
+        },
+        {
+          "name": "TractiveForcePadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughLevelpadder",
+          "type": "text"
+        },
+        {
+          "name": "TroughTempPadder",
+          "type": "text"
+        },
+        {
+          "name": "UpperFanSpeed0102",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0304",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0506",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed0708",
+          "type": "numeric"
+        },
+        {
+          "name": "UpperFanSpeed09",
+          "type": "numeric"
+        },
+        {
+          "name": "WaterConsumption",
+          "type": "numeric"
+        },
+        {
+          "name": "WidthSpindle01",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle02",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle03",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle04",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle05",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle06",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle07",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle08",
+          "type": "text"
+        },
+        {
+          "name": "WidthSpindle09",
+          "type": "text"
+        },
+        {
+          "name": "YotalOperatingHoursCounter",
+          "type": "numeric"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "FinishProduction",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "Job",
+          "type": "text"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Destination",
+          "type": "text"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text"
+        },
+        {
+          "name": "ProductName",
+          "type": "text"
+        },
+        {
+          "name": "ProductType",
+          "type": "text"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "Process",
+          "type": "text"
+        },
+        {
+          "name": "StepNumber",
+          "type": "bigint"
+        },
+        {
+          "name": "DispenseSeconds",
+          "type": "text"
+        },
+        {
+          "name": "DispenseError",
+          "type": "text"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "ProcessTime",
+          "type": "numeric"
+        },
+        {
+          "name": "StandardTime",
+          "type": "numeric"
+        },
+        {
+          "name": "OverRunTime",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "CreationTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "SheetNo",
+          "type": "text"
+        },
+        {
+          "name": "CustomerName",
+          "type": "text"
+        },
+        {
+          "name": "CUSTOMER_CODE",
+          "type": "text"
+        },
+        {
+          "name": "GRAMS_YARD",
+          "type": "numeric"
+        },
+        {
+          "name": "FABRIC_CODE",
+          "type": "text"
+        },
+        {
+          "name": "Shade",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/CapacityStatistics/MachineProductionQuery/ajcapacity.php",
+        "Home/Legacy/DyelotSchedule/ScheduleTable/v1.0.0/FinishFinishExcelData_ajax.php",
+        "Home/Legacy/DyelotSchedule/ScheduleTable/v1.0.0/FinishScheduleExcelData_ajax.php",
+        "Home/Legacy/DyelotSchedule/ScheduleTable/v1.0.0/FinishSchedulePage1_ajax.php",
+        "Home/Legacy/KPIVisualization/FinishingKPIQuery/chart_ajax.php",
+        "Home/Legacy/RealTimeMonitoring/ProductionStatus/machine_data.php",
+        "Home/Legacy/RealTimeMonitoring/TemperatureCurve/machine_data_dashboard.php",
+        "contract:production"
+      ]
+    },
+    {
+      "name": "FinishStepVisits",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "Job",
+          "type": "text"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/ProductionStatus/machine_data.php",
+        "Home/Legacy/RealTimeMonitoring/TemperatureCurve/machine_data_dashboard.php"
+      ]
+    },
+    {
+      "name": "JobEvent",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Job",
+          "type": "text"
+        },
+        {
+          "name": "What",
+          "type": "text"
+        },
+        {
+          "name": "When",
+          "type": "text"
+        },
+        {
+          "name": "EventID",
+          "type": "text"
+        },
+        {
+          "name": "EventType",
+          "type": "text"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Description",
+          "type": "text"
+        },
+        {
+          "name": "Description_BIG",
+          "type": "text"
+        },
+        {
+          "name": "Description_Local",
+          "type": "text"
+        },
+        {
+          "name": "Description_GB",
+          "type": "text"
+        },
+        {
+          "name": "CreateDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "ConfirmDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "FinishDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "Duration",
+          "type": "numeric"
+        },
+        {
+          "name": "IdccEventType",
+          "type": "text"
+        },
+        {
+          "name": "UserAccount",
+          "type": "numeric"
+        },
+        {
+          "name": "Code",
+          "type": "text"
+        },
+        {
+          "name": "Shift",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/DataStats_Analysis/UpcomingDyeingList/UrgentEvent.php",
+        "Home/Legacy/DataStats_Analysis/UpcomingDyeingList/UrgentEvent/sql_to_csv.php",
+        "contract:event"
+      ]
+    },
+    {
+      "name": "LabEvent",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Description",
+          "type": "text"
+        },
+        {
+          "name": "IdccEventType",
+          "type": "text"
+        },
+        {
+          "name": "CreateDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "FinishDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "EventType",
+          "type": "text"
+        },
+        {
+          "name": "Dispenser",
+          "type": "text"
+        },
+        {
+          "name": "End",
+          "type": "text"
+        },
+        {
+          "name": "Start",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "alarm",
+          "type": "text"
+        },
+        {
+          "name": "fix",
+          "type": "text"
+        },
+        {
+          "name": "EventID",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Description_BIG",
+          "type": "text"
+        },
+        {
+          "name": "Description_Local",
+          "type": "text"
+        },
+        {
+          "name": "Description_GB",
+          "type": "text"
+        },
+        {
+          "name": "ConfirmDate",
+          "type": "timestamp"
+        },
+        {
+          "name": "Duration",
+          "type": "numeric"
+        },
+        {
+          "name": "UserAccount",
+          "type": "numeric"
+        },
+        {
+          "name": "Code",
+          "type": "text"
+        },
+        {
+          "name": "Shift",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/HistoricalEvent/Equip_AlarmQuery/ajalarm.php",
+        "Home/Legacy/HistoricalEvent/Equip_DelayQuery/ajdelay.php",
+        "Home/Legacy/HistoricalEvent/Equip_IdleQuery/ajshotdown.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_1_ajax.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/bar_1_ajax.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_table_1.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/pie_1_ajax.php",
+        "contract:event"
+      ]
+    },
+    {
+      "name": "LabProduction",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "ActualWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TargetWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "滴液成功率",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "ProductCode",
+          "type": "text"
+        },
+        {
+          "name": "BatchCode",
+          "type": "text"
+        },
+        {
+          "name": "End",
+          "type": "text"
+        },
+        {
+          "name": "Start",
+          "type": "text"
+        },
+        {
+          "name": "run_time",
+          "type": "numeric"
+        },
+        {
+          "name": "alarm",
+          "type": "text"
+        },
+        {
+          "name": "fix",
+          "type": "text"
+        },
+        {
+          "name": "ExportCode",
+          "type": "text"
+        },
+        {
+          "name": "ShotNo",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Destination",
+          "type": "text"
+        },
+        {
+          "name": "ProductName",
+          "type": "text"
+        },
+        {
+          "name": "ProductType",
+          "type": "text"
+        },
+        {
+          "name": "TargetGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "DispenseGrams",
+          "type": "numeric"
+        },
+        {
+          "name": "Process",
+          "type": "text"
+        },
+        {
+          "name": "StepNumber",
+          "type": "bigint"
+        },
+        {
+          "name": "DispenseSeconds",
+          "type": "text"
+        },
+        {
+          "name": "DispenseError",
+          "type": "text"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "ProcessTime",
+          "type": "numeric"
+        },
+        {
+          "name": "StandardTime",
+          "type": "numeric"
+        },
+        {
+          "name": "OverRunTime",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "CreationTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "SheetNo",
+          "type": "text"
+        },
+        {
+          "name": "CustomerName",
+          "type": "text"
+        },
+        {
+          "name": "CUSTOMER_CODE",
+          "type": "text"
+        },
+        {
+          "name": "GRAMS_YARD",
+          "type": "numeric"
+        },
+        {
+          "name": "FABRIC_CODE",
+          "type": "text"
+        },
+        {
+          "name": "Shade",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/CapacityStatistics/MachineProductionQuery/ajcapacity.php",
+        "Home/Legacy/DataStats_Analysis/LabDropletAnalysis/Pipetting_Success_Rate_Analysis_download_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/LabDropletAnalysis/Pipetting_Success_Rate_Analysis_enquiry_1_ajax.php",
+        "Home/Legacy/DataStats_Analysis/LabDropletAnalysis/Pipetting_Success_Rate_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/get_data_1.php",
+        "Home/Legacy/KPIVisualization/DispenserKPIReport/pie_1_ajax.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/bar_1_ajax.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_data_1.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_table_1.php",
+        "Home/Legacy/KPIVisualization/LabKPIReports/pie_1_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_download_2_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_download_3_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_download_4_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_download_5_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_enquiry_2_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_enquiry_3_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_enquiry_4_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_enquiry_5_ajax.php",
+        "Home/Legacy/KPIVisualization/LabUtilizationStats/Laboratory_Analysis_enquiry_6_ajax.php",
+        "contract:production"
+      ]
+    },
+    {
+      "name": "Machine_List",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "ReferenceId",
+          "type": "bigint"
+        },
+        {
+          "name": "ReferenceTable",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "Time",
+          "type": "text"
+        },
+        {
+          "name": "CustodianUnit",
+          "type": "text"
+        },
+        {
+          "name": "CustodianPersonnel",
+          "type": "text"
+        },
+        {
+          "name": "ActivationDate",
+          "type": "text"
+        },
+        {
+          "name": "DeactivationDate",
+          "type": "text"
+        },
+        {
+          "name": "CreatedDate",
+          "type": "text"
+        },
+        {
+          "name": "Picture",
+          "type": "text"
+        },
+        {
+          "name": "UpdatedTime",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/AllMachineList/models/MachineListUpdateModel.php",
+        "Home/Records/modules/AllMachineList/models/MachineTypeModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListMaxIdModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php"
+      ]
+    },
+    {
+      "name": "Maintenance_DyeMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_FinishMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_LabMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_OthersMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_PackagingMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_PrintingMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_Records",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "MaintenanceType",
+          "type": "text"
+        },
+        {
+          "name": "Repair",
+          "type": "text"
+        },
+        {
+          "name": "Reason",
+          "type": "text"
+        },
+        {
+          "name": "Description",
+          "type": "text"
+        },
+        {
+          "name": "Photo",
+          "type": "bytea"
+        },
+        {
+          "name": "TechnicianName",
+          "type": "text"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "EndTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "MachineType",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "ReferenceId",
+          "type": "bigint"
+        },
+        {
+          "name": "Picture",
+          "type": "text"
+        },
+        {
+          "name": "MaintenanceNo",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/MaintenanceForm - Backup01/models/MaintenanceFormModel.php",
+        "Home/Records/modules/MaintenanceForm - Backup01/models/MaintenanceUpdateModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceUpdateModel.php"
+      ]
+    },
+    {
+      "name": "Maintenance_SingeingMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_StenterMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "Maintenance_WashingDryerMachines",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "MachineActualName",
+          "type": "text"
+        },
+        {
+          "name": "SerialNumber",
+          "type": "text"
+        },
+        {
+          "name": "MachineName",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "Redye",
+          "type": "bigint"
+        },
+        {
+          "name": "Batch",
+          "type": "text"
+        },
+        {
+          "name": "Color",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight",
+          "type": "numeric"
+        },
+        {
+          "name": "TotalVolume",
+          "type": "numeric"
+        },
+        {
+          "name": "Capacity",
+          "type": "text"
+        },
+        {
+          "name": "FabricName",
+          "type": "text"
+        },
+        {
+          "name": "ColorName",
+          "type": "text"
+        },
+        {
+          "name": "MainTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Step",
+          "type": "text"
+        },
+        {
+          "name": "ActiveAlarms",
+          "type": "text"
+        },
+        {
+          "name": "DyelotStartTime",
+          "type": "text"
+        },
+        {
+          "name": "DyelotEndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1",
+          "type": "text"
+        },
+        {
+          "name": "Redye1",
+          "type": "text"
+        },
+        {
+          "name": "Color1",
+          "type": "text"
+        },
+        {
+          "name": "FabricName1",
+          "type": "text"
+        },
+        {
+          "name": "ColorName1",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight1",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot1StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot1EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2",
+          "type": "text"
+        },
+        {
+          "name": "Redye2",
+          "type": "text"
+        },
+        {
+          "name": "Color2",
+          "type": "text"
+        },
+        {
+          "name": "FabricName2",
+          "type": "text"
+        },
+        {
+          "name": "ColorName2",
+          "type": "text"
+        },
+        {
+          "name": "TotalWeight2",
+          "type": "numeric"
+        },
+        {
+          "name": "Dyelot2StartTime",
+          "type": "text"
+        },
+        {
+          "name": "Dyelot2EndTime",
+          "type": "text"
+        },
+        {
+          "name": "Note",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Model",
+          "type": "text"
+        },
+        {
+          "name": "Manufacturer",
+          "type": "text"
+        },
+        {
+          "name": "PurchaseDate",
+          "type": "text"
+        },
+        {
+          "name": "InstallationDate",
+          "type": "text"
+        },
+        {
+          "name": "Power",
+          "type": "numeric"
+        },
+        {
+          "name": "Remark",
+          "type": "text"
+        },
+        {
+          "name": "Deleted",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Records/modules/AllMachineList/models/AllMachineListModel.php",
+        "Home/Records/modules/MaintenanceForm/models/IntegrityCheckModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MachineListDataModel.php",
+        "Home/Records/modules/MaintenanceForm/models/MaintenanceFormModel.php",
+        "contract:machines",
+        "contract:maintenance"
+      ]
+    },
+    {
+      "name": "ProgramsUsed",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Dyelot",
+          "type": "text"
+        },
+        {
+          "name": "ReDye",
+          "type": "bigint"
+        },
+        {
+          "name": "Program",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "Steps",
+          "type": "text"
+        },
+        {
+          "name": "StepsNoBpCrc",
+          "type": "text"
+        },
+        {
+          "name": "ComputedTime",
+          "type": "text"
+        },
+        {
+          "name": "MaxTemperature",
+          "type": "numeric"
+        },
+        {
+          "name": "Machine",
+          "type": "text"
+        },
+        {
+          "name": "StartTime",
+          "type": "timestamp"
+        },
+        {
+          "name": "ColorNo",
+          "type": "text"
+        },
+        {
+          "name": "程序",
+          "type": "text"
+        },
+        {
+          "name": "執行次數",
+          "type": "text"
+        },
+        {
+          "name": "一次成功判斷",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/KPIVisualization/LabKPIReports/get_data_4.php"
+      ]
+    },
+    {
+      "name": "UploadMappingSheet",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "Identity",
+          "type": "text"
+        },
+        {
+          "name": "DBTable",
+          "type": "text"
+        },
+        {
+          "name": "FileName",
+          "type": "text"
+        },
+        {
+          "name": "ExcelSheet",
+          "type": "text"
+        },
+        {
+          "name": "Header",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/features/DataUpload/Models/DatabaseOperations/FileMapperFetcher.php",
+        "Home/features/DataUpload/Models/DatabaseOperations/IdentitySelector.php"
+      ]
+    },
+    {
+      "name": "UploadMappingSheetHeader",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "FileName",
+          "type": "text"
+        },
+        {
+          "name": "ExcelSheet",
+          "type": "text"
+        },
+        {
+          "name": "Identity",
+          "type": "text"
+        },
+        {
+          "name": "DBTable",
+          "type": "text"
+        },
+        {
+          "name": "Header",
+          "type": "text"
+        },
+        {
+          "name": "UploadMappingSheet_FK",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/features/DataUpload/Models/DatabaseOperations/FileMapperFetcher.php"
+      ]
+    },
+    {
+      "name": "allseven_alm",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": []
+    },
+    {
+      "name": "allseven_power",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "時間",
+          "type": "text"
+        },
+        {
+          "name": "累計流量(水)",
+          "type": "text"
+        },
+        {
+          "name": "累計流量(葯)",
+          "type": "text"
+        },
+        {
+          "name": "累計蒸氣量",
+          "type": "text"
+        },
+        {
+          "name": "總有效功率",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/contraction_information_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/contraction_information_ajax_v2.php"
+      ]
+    },
+    {
+      "name": "allseven_temp",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "時間",
+          "type": "text"
+        },
+        {
+          "name": "#A tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "#B tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "#1 tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "#2 tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "#3 tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "#4 tmp(0.1 degree)",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/contraction_information_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/contraction_information_ajax_v2.php"
+      ]
+    },
+    {
+      "name": "allseven_tension",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "時間",
+          "type": "text"
+        },
+        {
+          "name": "M2張力%",
+          "type": "text"
+        },
+        {
+          "name": "M3張力%",
+          "type": "text"
+        },
+        {
+          "name": "M4張力%",
+          "type": "text"
+        },
+        {
+          "name": "M5張力%",
+          "type": "text"
+        },
+        {
+          "name": "M6張力%",
+          "type": "text"
+        },
+        {
+          "name": "M7張力%",
+          "type": "text"
+        },
+        {
+          "name": "M8張力%",
+          "type": "text"
+        },
+        {
+          "name": "M10張力%",
+          "type": "text"
+        },
+        {
+          "name": "M11張力%",
+          "type": "text"
+        },
+        {
+          "name": "M12張力%",
+          "type": "text"
+        },
+        {
+          "name": "M13張力%",
+          "type": "text"
+        },
+        {
+          "name": "M14張力%",
+          "type": "text"
+        },
+        {
+          "name": "M15張力%",
+          "type": "text"
+        },
+        {
+          "name": "M17張力%",
+          "type": "text"
+        },
+        {
+          "name": "M18張力%",
+          "type": "text"
+        },
+        {
+          "name": "M19張力%",
+          "type": "text"
+        },
+        {
+          "name": "M20張力%",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/EquipmentMonitoring/API/contraction_information_ajax_v2.php",
+        "Home/Legacy/RealTimeMonitoring/EquipmentStats_History/API/contraction_information_ajax_v2.php"
+      ]
+    },
+    {
+      "name": "temporary_asfr717",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "工單編號",
+          "type": "text"
+        },
+        {
+          "name": "作業編號",
+          "type": "text"
+        },
+        {
+          "name": "作業名稱",
+          "type": "text"
+        },
+        {
+          "name": "品名",
+          "type": "text"
+        },
+        {
+          "name": "良品轉入",
+          "type": "text"
+        },
+        {
+          "name": "重工轉入",
+          "type": "text"
+        },
+        {
+          "name": "車號",
+          "type": "text"
+        },
+        {
+          "name": "報工日期",
+          "type": "text"
+        },
+        {
+          "name": "Cart",
+          "type": "text"
+        },
+        {
+          "name": "Report_time",
+          "type": "text"
+        },
+        {
+          "name": "WO",
+          "type": "text"
+        },
+        {
+          "name": "NextOperation",
+          "type": "text"
+        },
+        {
+          "name": "Operation",
+          "type": "text"
+        },
+        {
+          "name": "NextOperationName",
+          "type": "text"
+        },
+        {
+          "name": "NextOperation_ch",
+          "type": "text"
+        },
+        {
+          "name": "Name",
+          "type": "text"
+        },
+        {
+          "name": "DatetimeFK",
+          "type": "bigint"
+        }
+      ],
+      "sources": [
+        "Home/Legacy/RealTimeMonitoring/Empty_LoomUsageAnalysis/get_Bleaching_data_ajax.php"
+      ]
+    },
+    {
+      "name": "member",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "user",
+          "type": "text"
+        },
+        {
+          "name": "pw",
+          "type": "text"
+        },
+        {
+          "name": "pw1",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "type": "text"
+        },
+        {
+          "name": "number",
+          "type": "text"
+        },
+        {
+          "name": "position",
+          "type": "text"
+        },
+        {
+          "name": "pos_num",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        "Login/login_db/actionlogin.php",
+        "Login/login_db/register_db.php",
+        "Login/login_db/update_pw.php"
+      ]
+    },
+    {
+      "name": "login",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "bigint"
+        },
+        {
+          "name": "account",
+          "type": "text"
+        },
+        {
+          "name": "login_status",
+          "type": "text"
+        },
+        {
+          "name": "insertime",
+          "type": "timestamp",
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ],
+      "sources": [
+        "Login/login_db/actionlogin.php"
+      ]
+    }
+  ]
+}

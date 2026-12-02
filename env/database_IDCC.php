@@ -1,5 +1,5 @@
 <?php
-// Default to the existing SQL Server connection until migration is complete.
+// Choose Demo SQL Server or primary PostgreSQL using the saved Demo flag.
 require_once __DIR__ . '/idcc-mode.php';
 if (idccDemoMode()) {
     require __DIR__ . '/database_IDCC_DEMO.php';

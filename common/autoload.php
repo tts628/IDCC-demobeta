@@ -9,3 +9,5 @@ spl_autoload_register(static function (string $class): void {
         require_once $file;
     }
 });
+
+require_once __DIR__.'/Config/SqlBridge.php';

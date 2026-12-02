@@ -110,7 +110,7 @@ php DataExchange/tests/test.php
 php DataExchange/tests/test-target.php
 ```
 
-它們用模擬來源／目標驗證全量替換、空來源、重跑不追加、失敗回復、精度與保護條件，不能取代真實 SQL Server／PostgreSQL 整合測試。正式交換前請先執行 --check。資料寫入完成也不代表原網站已完成 PostgreSQL SQL 移植，工具不會自動關閉 Demo。
+它們用模擬來源／目標驗證全量替換、空來源、重跑不追加、失敗回復、精度與保護條件，不能取代真實 SQL Server／PostgreSQL 整合測試。正式交換前請先執行 --check。網站已加入 PostgreSQL 查詢相容層；更新後仍須重建映像與初始化業務表，工具不會自動關閉 Demo。
 
 技術依據：[Microsoft SQLSRV 欄位 metadata](https://learn.microsoft.com/en-us/sql/connect/php/sqlsrv-field-metadata)、[ODBC 日期時間型別](https://learn.microsoft.com/en-us/sql/relational-databases/native-client-odbc-date-time/data-type-support-for-odbc-date-and-time-improvements)。
 

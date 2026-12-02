@@ -1,6 +1,6 @@
 <?php
 
-if ($_GET["lang"] == 'en-US') {
+if (($_GET["lang"] ?? 'zh-TW') == 'en-US') {
     $name["title"] = 'Top 20 Overtime Work Orders of the Day';
     $name["Working_Card_Number"] = 'Working Card';
     $name["Estimated_Time"] = 'Estimated';
@@ -25,7 +25,7 @@ if ($_GET["lang"] == 'en-US') {
     $name["minute"] = ' 小時';
 
 }
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 // include_once("../common/database_central.php");
 
@@ -51,7 +51,7 @@ $sql = "SELECT　Dyelot,Color,StandardTime,ProcessTime as 'RunTime',StartTime,Ma
     -- AND State = 3
     ORDER BY (ProcessTime - StandardTime) DESC";
 
-$stmt = sqlsrv_query($link, $sql, $params);
+$stmt = \Config\SqlBridge\query($link, $sql, $params);
 ?>
 <html>
 
@@ -144,9 +144,9 @@ $stmt = sqlsrv_query($link, $sql, $params);
                         </thead>
                         <tbody class="table-bordered table-dark">
                             <?php
-                            $rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
+                            $rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC);
                             print_r($rows);
-                            while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+                            while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
                                 //converting colors from 24-bit to hex
                                 $color = "#" . str_pad(dechex($rows["Color"]), 6, "0", STR_PAD_LEFT);
 

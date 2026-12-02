@@ -7,7 +7,7 @@ $clientRoot = explode('/', $_SERVER["REQUEST_URI"])[1];
 
 require_once realpath($rootPath . '/common/Config/DbMapper.php');
 
-session_start();
+\Config\SqlBridge\start_session();
 $_SESSION = [];
 if (!isset($_SESSION["user"])) {
     $loginToken = true;

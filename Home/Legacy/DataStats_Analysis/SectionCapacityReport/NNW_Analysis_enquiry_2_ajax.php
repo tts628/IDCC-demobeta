@@ -216,9 +216,9 @@ ORDER BY DATEDIFF(SECOND, [DispenseStartTime], [DispenseEndTime]) DESC
   
 ";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die (print_r(sqlsrv_errors(), true));
+  die (print_r(\Config\SqlBridge\errors(), true));
 }
 
 $data_table = array();
@@ -227,7 +227,7 @@ $data_table_value = array();
 
 $i = 0;
 $data_tabletitle_temp = [];
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
   for ($j = 0; $j <= count($data_tabletitle); $j++) {
@@ -299,7 +299,7 @@ $jsonData_totalData2 = json_encode($totalData2);
 // var_dump($data_table[2]);
 
 // var_dump($jsonData_table_value[0]);
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 

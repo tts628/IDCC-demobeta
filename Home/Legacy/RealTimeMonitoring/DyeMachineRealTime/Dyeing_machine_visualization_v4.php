@@ -1098,8 +1098,8 @@ function Flash_section_section(section,command) {
 <!-- 用網址GET機台 -->
 
 <?php
-$machine1 = $_GET['machine1'];
-$machine2 = $_GET['machine2'];
+$machine1 = ($_GET['machine1'] ?? '');
+$machine2 = ($_GET['machine2'] ?? '');
 // $machine3 = $_GET['machine3'];
 // $machine4 = $_GET['machine4'];
 // var_dump($machine1); // 输出 "value1"
@@ -1454,8 +1454,8 @@ $machine2 = $_GET['machine2'];
 
 // $machine1 = "下載";
 // $machine2 = "下載";
-$machine1 = $_GET['machine1'];
-$machine2 = $_GET['machine2'];
+$machine1 = ($_GET['machine1'] ?? '');
+$machine2 = ($_GET['machine2'] ?? '');
 
 // C:/LA/LA838LiveScreen/H01.jpg
 

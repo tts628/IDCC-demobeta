@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__).'/common/Config/SqlBridge.php';
 require_once __DIR__ . '/idcc-demo-values.php';
 $serverName = idccDemoValue('HOST');
 $Database = idccDemoValue('NAME');

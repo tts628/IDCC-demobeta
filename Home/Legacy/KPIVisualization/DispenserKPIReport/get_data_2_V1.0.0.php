@@ -29,13 +29,13 @@ $today_end_minus = strtotime($today_end);//今天結束
 
 $sql = "select DispenseSeconds,DispenseGrams from DispenserProduction where  EndTime < '$today_end' and EndTime > '$today_start' and DispenseSeconds > '0' and DispenseSeconds !=''";
 
-$result = sqlsrv_query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
-$num = sqlsrv_num_rows($result);//輸送次數
+$result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => SQLSRV_CURSOR_KEYSET));
+$num = \Config\SqlBridge\num_rows($result);//輸送次數
 
 $time_all = 0;
 $quantity_all = 0;
 //抓今天有運作的資料
-while ($row = sqlsrv_fetch_array($result)) {
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     $time = $row['DispenseSeconds'];
     $time_all = $time_all + $time;
 

@@ -95,6 +95,8 @@ Invoke-Docker -Arguments @('compose','--file',$composeFile,'exec','-T','postgres
 Initialize-IdccConnectionProfiles $projectRoot -UseInstalledDatabase
 Write-Host 'Building Apache/PHP and starting the app. The first build can take several minutes...'
 Invoke-Docker -Arguments @('compose','--file',$composeFile,'up','--detach','--build','--wait','--wait-timeout','180')
+Write-Host 'Initializing PostgreSQL application tables and views...'
+Invoke-Docker -Arguments @('compose','--file',$composeFile,'exec','-T','web','php','docker/initialize-application.php')
 if($schedulerWasRunning){Invoke-Docker -Arguments @('compose','--file',$composeFile,'--profile','data-exchange','up','--detach','--no-build','data-exchange')}
 Invoke-Docker -Arguments @('compose','--file',$composeFile,'ps')
 Write-Host "Docker environment verified. Open http://127.0.0.1:$Port/DemoBeta/Home/" -ForegroundColor Green

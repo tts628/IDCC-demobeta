@@ -95,10 +95,10 @@ class DyelotDataQueryModel
 
     private function prepareStatement(string $sql, array $params)
     {
-        $stmt = sqlsrv_prepare($this->conn, $sql, $params);
+        $stmt = \Config\SqlBridge\prepare($this->conn, $sql, $params);
 
         if (!$stmt) {
-            throw new \Exception('SQLSRV statement preparation failed: ' . print_r(sqlsrv_errors(), true));
+            throw new \Exception('SQLSRV statement preparation failed: ' . print_r(\Config\SqlBridge\errors(), true));
         }
 
         return $stmt;
@@ -106,16 +106,16 @@ class DyelotDataQueryModel
 
     private function executeAndFetch($stmt): array
     {
-        if (!sqlsrv_execute($stmt)) {
-            throw new \Exception('SQLSRV execution failed: ' . print_r(sqlsrv_errors(), true));
+        if (!\Config\SqlBridge\execute($stmt)) {
+            throw new \Exception('SQLSRV execution failed: ' . print_r(\Config\SqlBridge\errors(), true));
         }
 
         $data = [];
-        while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+        while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
             $data[] = $row;
         }
 
-        sqlsrv_free_stmt($stmt);
+        \Config\SqlBridge\free_stmt($stmt);
 
         return $data;
     }
@@ -141,7 +141,7 @@ class DyelotDataQueryModel
     private function closeConnection(): void
     {
         if ($this->conn) {
-            sqlsrv_close($this->conn);
+            \Config\SqlBridge\close($this->conn);
         }
     }
 }

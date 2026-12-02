@@ -8,8 +8,8 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 $sql = "SELECT TOP (1) * FROM BoilerMachine_Steam ORDER BY Time DESC";
-$stmt = sqlsrv_query($link, $sql);
-while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+$stmt = \Config\SqlBridge\query($link, $sql);
+while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
     $data[] = $rows["Time"]->format('Y-m-d H:i:s');
     $waterFlag = $rows["WaterLevelLow"];
     $temperature = $rows["FurnaceTemp"];
@@ -43,15 +43,15 @@ FROM [BoilerMachine_Steam]
 WHERE [Time] >= DATEADD(hour, -1, GETDATE())
 ORDER BY [HourMinute]";
 
-$stmt = sqlsrv_query($link, $sql);
+$stmt = \Config\SqlBridge\query($link, $sql);
 $oil_line_x = array();
 $oil_line_y = array();
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     $oil_line_x[] = array($row['HourMinute']);
     $oil_line_y[] = array($row['FurnaceTemp']);

@@ -8,7 +8,7 @@ $lang = new Language();
 $lang->load("header");
 $lang->load("menu");
 
-if (isset($_GET["lang"]) && $_GET["lang"] == 'en-US') {
+if (isset($_GET["lang"]) && ($_GET["lang"] ?? 'zh-TW') == 'en-US') {
     $name["Machine_Type"] = 'Machine Type';
     $name["Machine_Number"] = 'Machine Number';
     $name["Machine_Report"] = 'Machine Report';
@@ -31,7 +31,7 @@ if (isset($_GET["lang"]) && $_GET["lang"] == 'en-US') {
 function createMachineOptions($options, $id)
 {
     echo "<select id='$id'>";
-    foreach ($options as $option) {
+    foreach (($options ?? []) as $option) {
         echo "<option value='$option'>$option</option>";
     }
     echo "</select>";

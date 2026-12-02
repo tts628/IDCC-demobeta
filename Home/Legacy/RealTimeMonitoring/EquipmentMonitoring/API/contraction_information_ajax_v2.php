@@ -171,12 +171,12 @@ $sql = "SELECT TOP (1) [時間]
 FROM [allseven_power]
 order by [時間] desc
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $water = $row['累計流量(水)'];
     $medicine = $row['累計流量(葯)'];
     $steam = $row['累計蒸氣量'];
@@ -196,14 +196,14 @@ $sql = "SELECT TOP 1 [時間]
 FROM [allseven_temp]
 order by [時間] desc
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temp = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $temp[1] = $row['#A tmp(0.1 degree)'];
     $temp[2] = $row['#B tmp(0.1 degree)'];
     $temp[3] = $row['#1 tmp(0.1 degree)'];
@@ -237,13 +237,13 @@ $sql = "SELECT TOP (1) [時間]
   FROM [allseven_tension]
       order by [時間] desc
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 $tension = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     // $tension[2] = $row['M2張力%'];
     // $tension[3] = $row['M3張力%'];
     // $tension[4] = $row['M4張力%'];
@@ -253,7 +253,7 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     }
 
 }
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 // console.log("<?php echo $tension[0] ;?>")

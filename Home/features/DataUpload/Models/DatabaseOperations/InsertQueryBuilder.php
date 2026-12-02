@@ -32,6 +32,7 @@ class InsertQueryBuilder
         $columnsAndTypes = $this->columnRetriever->getColumnsAndTypes($tableName);
         $columns = array_column($columnsAndTypes, 'COLUMN_NAME');
         $numColumns = count($columns);
+        if ($numColumns === 0) { throw new Exception('尚未設定可匯入的資料欄位，請先完成欄位對應。'); }
 
         // Determine how many rows fit within the 2000 parameter limit
         $rowsPerQuery = intdiv($this->maxParams, $numColumns); // Maximum rows per query

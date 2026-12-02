@@ -94,13 +94,13 @@ class MachineListModel
             ORDER BY
                 ML.ReferenceTable, ML.ReferenceId";
 
-            $machineListStmt = sqlsrv_prepare($conn, $machineListSql);
+            $machineListStmt = \Config\SqlBridge\prepare($conn, $machineListSql);
 
             // Execute the statement
-            if (!sqlsrv_execute($machineListStmt)) {
+            if (!\Config\SqlBridge\execute($machineListStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
-                sqlsrv_close($conn);
+                var_dump(\Config\SqlBridge\errors());
+                \Config\SqlBridge\close($conn);
                 throw new Exception("Error executing statement: machineListStmt");
             }
 
@@ -119,7 +119,7 @@ class MachineListModel
 
             // Fetch results
             $rowData = [];
-            while ($row = sqlsrv_fetch_array($machineListStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($machineListStmt, SQLSRV_FETCH_ASSOC)) {
                 foreach ($row as $key => $value) {
                     if (is_object($value)) {
                         $row[$key] = $value->format("Y-m-d H:i:s");

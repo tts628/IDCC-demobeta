@@ -31,7 +31,8 @@ class ColumnRetriever
 
         $columnsAndTypes = $stmt->fetchAll(PDO::FETCH_ASSOC); // Fetch both column name and data type
 
-        array_shift($columnsAndTypes);
+        $columnsAndTypes = array_values(array_filter($columnsAndTypes, static fn($column) => strcasecmp($column['COLUMN_NAME'], 'ID') !== 0));
+        usort($columnsAndTypes, static fn($a, $b) => (strcasecmp($a['COLUMN_NAME'], 'DatetimeFK') === 0) <=> (strcasecmp($b['COLUMN_NAME'], 'DatetimeFK') === 0));
         return $columnsAndTypes;
     }
 }

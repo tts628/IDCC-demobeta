@@ -1,5 +1,5 @@
 <?php
-session_start();
+\Config\SqlBridge\start_session();
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/language/language.php");
 $lang = new Language();
@@ -274,18 +274,18 @@ $lang->load("menu");
  where Warehouse like 'D%'
  order by Warehouse
 ";
-            $stmt = sqlsrv_query($conn, $sql);
+            $stmt = \Config\SqlBridge\query($conn, $sql);
             if ($stmt === false) {
-                die(print_r(sqlsrv_errors(), true));
+                die(print_r(\Config\SqlBridge\errors(), true));
             }
-            while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
                 $options[] = $row['Warehouse'];
             }
 
-            sqlsrv_close($conn);
+            \Config\SqlBridge\close($conn);
             ?>
 
-            options = <?php echo json_encode($options); ?>;
+            options = <?php echo json_encode($options ?? []); ?>;
             options.unshift("D1202+D1204");
 
             // console.log(optionsID);
@@ -333,7 +333,7 @@ $lang->load("menu");
                     },
                     success: function (response) {
 
-                        // options=<?php echo json_encode($options); ?>;
+                        // options=<?php echo json_encode($options ?? []); ?>;
                         // options.unshift("D1202+D1204");
 
                         options = JSON.parse(response);

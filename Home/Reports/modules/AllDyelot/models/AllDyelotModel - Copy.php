@@ -210,12 +210,12 @@ class AllDyelotModel
                 ORDER BY
                     SheetNo, StartTime";
 
-            $allDyelotStmt = sqlsrv_prepare($conn, $allDyelotSql, $params);
+            $allDyelotStmt = \Config\SqlBridge\prepare($conn, $allDyelotSql, $params);
 
             // Execute the statement
-            if (!sqlsrv_execute($allDyelotStmt)) {
+            if (!\Config\SqlBridge\execute($allDyelotStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
+                var_dump(\Config\SqlBridge\errors());
                 throw new Exception('Query error');
             }
 
@@ -224,7 +224,7 @@ class AllDyelotModel
             $groupFlag = false;
             $tempRow = [];
             // Fetch results
-            while ($row = sqlsrv_fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
                 // Compare SheetNo of current row with previous row
                 // Grouped if same and continue if not
 

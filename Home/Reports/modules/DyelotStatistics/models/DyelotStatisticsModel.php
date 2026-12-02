@@ -53,18 +53,18 @@ class DyelotStatisticsModel
             ORDER BY
                 Machine";
 
-            $dyelotStatisticsStmt = sqlsrv_prepare($conn, $dyelotStatisticsSql, $params);
+            $dyelotStatisticsStmt = \Config\SqlBridge\prepare($conn, $dyelotStatisticsSql, $params);
 
             // Execute the statement
-            if (!sqlsrv_execute($dyelotStatisticsStmt)) {
+            if (!\Config\SqlBridge\execute($dyelotStatisticsStmt)) {
                 // Handle invalid sql execution
-                sqlsrv_close($conn);
-                throw new Exception('Invalid machine format in settings: ' . sqlsrv_errors());
+                \Config\SqlBridge\close($conn);
+                throw new Exception('Invalid machine format in settings: ' . \Config\SqlBridge\errors());
             }
 
             $data[] = ["Machine" => "Machine", "Dyelots" => "Dyelots"];
             // Fetch results
-            while ($row = sqlsrv_fetch_array($dyelotStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($dyelotStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
                 $data[] = $row;
             }
 

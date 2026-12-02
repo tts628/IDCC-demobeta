@@ -4,7 +4,7 @@ $lang = new Language();
 $lang->load("general");
 
 
-// if ($_GET["lang"] == 'en-US') {
+// if (($_GET["lang"] ?? 'zh-TW') == 'en-US') {
 
 //     $name["Alarm_Machines"] = 'Top 10 Alarm Machines of the Month';
 //     $name["Alarm_Reasons"] = 'Top 10 Alarm Reasons of the Month';

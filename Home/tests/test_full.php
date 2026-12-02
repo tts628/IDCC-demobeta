@@ -7,7 +7,7 @@ function format_number($var)
     $formatted_number = str_replace(",", "", number_format($var, 2));
     return $formatted_number;
 }
-//date_default_timezone_set('UTC+8');
+//date_default_timezone_set('Asia/Taipei');
 date_default_timezone_set('Asia/Taipei'); // 修正時區名稱
 
 // $dsn = sprintf("dblib:host=%s;dbname=%s", getenv("HOST"), getenv("DEMO_IDCC_DB"));

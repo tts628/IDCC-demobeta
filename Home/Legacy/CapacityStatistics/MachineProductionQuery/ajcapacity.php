@@ -38,12 +38,12 @@ for ($i = 1; $i <= 7; $i++) {
     } else {
         $sql = "select TotalWeight from $factory WHERE Machine='$machine_name' AND StartTime>='$day1' AND StartTime<='$day2'";
     }
-    $result = sqlsrv_query($link, $sql);
+    $result = \Config\SqlBridge\query($link, $sql);
     if ($result === false) {
-        die("SQL error: " . print_r(sqlsrv_errors(), true));
+        die("SQL error: " . print_r(\Config\SqlBridge\errors(), true));
     }
 
-    while ($row = sqlsrv_fetch_array($result)) {
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $TotalWeight_day += $row['TotalWeight'];
     }
     $dayy = date('m-d', strtotime($day));//加一天
@@ -68,8 +68,8 @@ for ($i = 1; $i <= $end_date; $i++) {
     } else {
         $sql = "select TotalWeight from $factory WHERE Machine='$machine_name' AND StartTime>='$week1' AND StartTime<='$week2'";
     }
-    $result = sqlsrv_query($link, $sql) or die(json_encode(sqlsrv_errors()));
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die(json_encode(\Config\SqlBridge\errors()));
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $TotalWeight_week += $row['TotalWeight'];
     }
     if ($ff['wday'] == 6) {
@@ -104,8 +104,8 @@ for ($i = 1; $i < 13; $i++) {
     } else {
         $sql = "select TotalWeight from $factory WHERE Machine='$machine_name' AND StartTime>='$month1' AND StartTime<='$month2'";
     }
-    $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-    while ($row = sqlsrv_fetch_array($result)) {
+    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $TotalWeight_month += $row['TotalWeight'];
     }
     //    $month3=date("Y-m",strtotime($month2));

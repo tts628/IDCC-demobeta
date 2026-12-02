@@ -7,7 +7,7 @@ $lang = new Language();
 $lang->load("header");
 $lang->load("menu");
 
-if ($_GET["lang"] == 'en-US') {
+if (($_GET["lang"] ?? 'zh-TW') == 'en-US') {
     $name["Report"] = 'Report';
     $name["Query_Date"] = 'Query Date';
     $name["Find"] = 'Find';
@@ -166,7 +166,7 @@ ajaxCall(selectedOptions)
                     selectedOption: selectedOption,
                     startDateTime: startDateTime,
                     endDateTime: endDateTime,
-                    lang: '<?php echo $_GET["lang"]; ?>'
+                    lang: '<?php echo ($_GET["lang"] ?? 'zh-TW'); ?>'
 
                 },
                 success: function (response) {

@@ -33,8 +33,8 @@ function Readcsv($filename){
 }
 
 $sql = "SELECT * FROM dbo.DyeMachines ORDER BY Name";
-$stmt = sqlsrv_query( $link, $sql );
-while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+$stmt = \Config\SqlBridge\query( $link, $sql );
+while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     if($rows["Dyelot"] == ""){
         $data[] = [
             $rows["Name"],

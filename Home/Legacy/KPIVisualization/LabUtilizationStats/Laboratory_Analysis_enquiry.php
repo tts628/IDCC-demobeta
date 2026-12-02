@@ -1,7 +1,7 @@
 <?php
 // error_reporting(E_ALL);
 // ini_set('display_errors', '1');
-session_start();
+\Config\SqlBridge\start_session();
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/language/language.php");
 $lang = new Language();

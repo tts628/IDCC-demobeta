@@ -68,8 +68,8 @@ RowNumber = 1
 ORDER BY
 Machine";
 
-$result_machine = sqlsrv_query($link, $sql_machine) or die ("sql error" . sqlsrv_errors());
-while ($row_machine = sqlsrv_fetch_array($result_machine)) {
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die ("sql error" . \Config\SqlBridge\errors());
+while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     if ($row_machine['MachineSpeed'] >= 10)
         $state = 4;
     else

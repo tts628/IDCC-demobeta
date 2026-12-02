@@ -155,15 +155,15 @@ when Machine='MON3'then 'T05'
 else '' end ='$machine'
 order by LogTimeStamp desc
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 $temperature = array();
 $rpm = array();
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     for ($i = 1; $i < 10; $i++) {
         $TemperatureName = 'TempChamber0'.$i; // 构建列名
         $temperature[$i] = $row[$TemperatureName]; // 从 $row 数组中获取值并存储到 $tension 数组中
@@ -284,12 +284,12 @@ $machine.
 order by LogTimeStamp desc
 -- else '' end ='$machine'
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     for ($i = 1; $i < 10; $i++) {
         // $TemperatureName = ; // 构建列名
         // $temperature[$i] = $row[$TemperatureName]; // 从 $row 数组中获取值并存储到 $tension 数组中
@@ -302,7 +302,7 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $width_default[$i] = $row['WidthSpindle0'.$i.'_S']/100; // 从 $row 数组中获取值并存储到 $tension 数组中
     }
 }
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 

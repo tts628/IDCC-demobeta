@@ -77,14 +77,14 @@ error_reporting(E_ALL);
                                 $link = $dbMapper->getLink(['IDCC']);
 
                                 $sql_top = "select TOP 1 Name from FinishMachines  order by Name ASC ";
-                                $result_top = sqlsrv_query($link, $sql_top) or die("sql error" . sqlsrv_errors());
-                                $row_top = sqlsrv_fetch_array($result_top);
-                                $first_machine = $row_top['Name'];
+                                $result_top = \Config\SqlBridge\query($link, $sql_top) or die("sql error" . \Config\SqlBridge\errors());
+                                $row_top = \Config\SqlBridge\fetch_array($result_top);
+                                $first_machine = $row_top['Name'] ?? '';
                                 echo ' <option value=' . $first_machine . '>' . $first_machine . '</option>';
 
                                 $sql = "select Name from FinishMachines where Name !='$first_machine' order by Name ASC ";
-                                $result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-                                while ($row = sqlsrv_fetch_array($result)) {
+                                $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+                                while ($row = \Config\SqlBridge\fetch_array($result)) {
                                     echo "<option value=" . $row["Name"] . ">" . $row["Name"] . "</option>";
                                 }
                                 ?>

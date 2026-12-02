@@ -1,5 +1,5 @@
 <?php
-    if(!isset($_SESSION)){ session_start(); } //檢查SESSION是否啟動
+    if(!isset($_SESSION)){ \Config\SqlBridge\start_session(); } //檢查SESSION是否啟動
         $_SESSION['check_word'] = ''; //設置存放檢查碼的SESSION
 
     //設置定義為圖片

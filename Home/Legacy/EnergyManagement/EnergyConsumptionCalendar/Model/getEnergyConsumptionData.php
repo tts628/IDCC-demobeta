@@ -88,16 +88,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         FORMAT(DayDate, 'yyyy-MM-dd')
     ";
     
-    $query = sqlsrv_query($link, $sql);
+    $query = \Config\SqlBridge\query($link, $sql);
     
     if ($query === false) {
-        var_dump(sqlsrv_errors());
-        die("Error executing the query: " . sqlsrv_errors());
+        var_dump(\Config\SqlBridge\errors());
+        die("Error executing the query: " . \Config\SqlBridge\errors());
     }
     
     $data = $monthlyData = array();
     $month = "";
-    while ($row = sqlsrv_fetch_array($query, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($query, SQLSRV_FETCH_ASSOC)) {
         if (empty($month)) {
             $month = $row["Month"];
         }
@@ -111,7 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ];
     }
     
-    sqlsrv_close($link);
+    \Config\SqlBridge\close($link);
     
     header("Content-Type: application/json");
     echo json_encode($data);

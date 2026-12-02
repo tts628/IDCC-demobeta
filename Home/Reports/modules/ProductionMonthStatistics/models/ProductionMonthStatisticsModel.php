@@ -36,19 +36,19 @@ class ProductionMonthStatisticsModel
             ORDER BY
                 Min(EndTime)";
 
-            $productionStatisticsStmt = sqlsrv_prepare($conn, $productionStatisticsSql, $params);
+            $productionStatisticsStmt = \Config\SqlBridge\prepare($conn, $productionStatisticsSql, $params);
 
             // Execute the statement
-            if (!sqlsrv_execute($productionStatisticsStmt)) {
+            if (!\Config\SqlBridge\execute($productionStatisticsStmt)) {
                 // Handle invalid sql execution
-                sqlsrv_close($conn);
-                var_dump(sqlsrv_errors());
+                \Config\SqlBridge\close($conn);
+                var_dump(\Config\SqlBridge\errors());
                 throw new Exception('SQL SRV ERROR');
             }
 
             $data[] = ["Month" => "Month", "總產量" => "總產量"];
             // Fetch results
-            while ($row = sqlsrv_fetch_array($productionStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($productionStatisticsStmt, SQLSRV_FETCH_ASSOC)) {
                 $data[] = $row;
             }
 

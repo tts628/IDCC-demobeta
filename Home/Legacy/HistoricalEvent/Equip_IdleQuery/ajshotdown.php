@@ -66,8 +66,8 @@ if ($machine_name == 'Allmachine') {
 } else {
     $sql = "select Top 10 Description ,count(*) as count from $factory WHERE IdccEventType=3 AND Machine='$machine_name' AND CreateDate>='$today1_H' AND CreateDate<='$today2_H' group by Description order by count DESC";
 }
-$result = sqlsrv_query($link, $sql) or die("sql error" . sqlsrv_errors());
-while ($row = sqlsrv_fetch_array($result)) {
+$result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+while ($row = \Config\SqlBridge\fetch_array($result)) {
     $shotdown_hour = ($row['count']);
     $shotdown_type = $row['Description'];
 
@@ -85,8 +85,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count , sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=3 AND Machine='$machine_name' AND CreateDate>='$today1_D' AND CreateDate<='$today2_D' group by Description order by time DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)){
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)){
     $shotdown_day = $row['count'];
     $shotdown_type = $row['Description'];
     $shotdown_day_array[]=array("name"=>$shotdown_type,"y"=>$shotdown_day);
@@ -105,8 +105,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count , sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=3 AND Machine='$machine_name' AND CreateDate>='$week1' AND CreateDate<='$week2' group by Description order by time DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)){
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)){
     $shotdown_week = $row['count'];
     $shotdown_type = $row['Description'];
     $shotdown_week_array[]=array("name"=>$shotdown_type,"y"=>$shotdown_week);
@@ -123,8 +123,8 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count , sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=3 AND Machine='$machine_name' AND CreateDate>='$month1' AND CreateDate<='$month2' group by Description order by time DESC";
 }
-$result=sqlsrv_query($link,$sql)or die("sql error".sqlsrv_errors());
-while($row=sqlsrv_fetch_array($result)) {
+$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+while($row=\Config\SqlBridge\fetch_array($result)) {
     $shotdown_month = $row['count'];
     $shotdown_type = $row['Description'];
     $shotdown_month_array[] = array("name" => $shotdown_type, "y" => $shotdown_month);

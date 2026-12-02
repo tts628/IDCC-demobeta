@@ -170,6 +170,8 @@ docker_call "${compose[@]}" exec -T postgres psql -w -U idcc -d postgres -v ON_E
 # Change the application profile only after database provisioning succeeds.
 python3 "$project_root/ubuntu/setup_tui.py" --prepare-connections --installed-database
 docker_call "${compose[@]}" up --detach --build --wait --wait-timeout 180
+log 'Initializing PostgreSQL application tables and views...'
+docker_call "${compose[@]}" exec -T web php docker/initialize-application.php
 if $scheduler_was_running; then
   docker_call "${compose[@]}" --profile data-exchange up --detach --no-build data-exchange
 fi

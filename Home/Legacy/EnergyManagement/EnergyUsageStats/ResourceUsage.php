@@ -1,5 +1,5 @@
 <?php
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
@@ -18,7 +18,7 @@ $sql_month = "SELECT
     COALESCE(SUM(PowerUsage),0) as Total_Power
     FROM DyeEnergyUsage 
     WHERE StartTime >= ?";
-$stmt_month = sqlsrv_query($link, $sql_month, array($this_month));
+$stmt_month = \Config\SqlBridge\query($link, $sql_month, array($this_month));
 
 //get date data
 $this_day = array(date("Y-m-d"));
@@ -28,7 +28,7 @@ $sql_day = "SELECT
     COALESCE(SUM(PowerUsage),0) as Total_Power
     FROM DyeEnergyUsage 
     WHERE StartTime >= ?";
-$stmt_day = sqlsrv_query($link, $sql_month, $this_day);
+$stmt_day = \Config\SqlBridge\query($link, $sql_month, $this_day);
 
 //get machines resource usage
 $sql = "SELECT 
@@ -48,7 +48,7 @@ $sql = "SELECT
     WHERE Machine >= 'M01' AND Machine <= 'M38' AND LEN(Machine) < 4
     GROUP BY Machine
     ORDER BY Machine";
-$stmt = sqlsrv_query($link, $sql);
+$stmt = \Config\SqlBridge\query($link, $sql);
 ?>
 <html>
 
@@ -114,7 +114,7 @@ $stmt = sqlsrv_query($link, $sql);
                                         本月
                                     </div>
                                     <?php
-                                    while (($rows = sqlsrv_fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
+                                    while (($rows = \Config\SqlBridge\fetch_array($stmt_month, SQLSRV_FETCH_ASSOC))) {
                                         ?>
                                         <div class="row mx-5">
                                             <div class="col-12 d-flex align-items-center justify-content-center"
@@ -172,7 +172,7 @@ $stmt = sqlsrv_query($link, $sql);
                                         本日
                                     </div>
                                     <?php
-                                    while (($rows = sqlsrv_fetch_array($stmt_day, SQLSRV_FETCH_ASSOC))) {
+                                    while (($rows = \Config\SqlBridge\fetch_array($stmt_day, SQLSRV_FETCH_ASSOC))) {
                                         ?>
                                         <div class="row mx-5">
                                             <div class="col-12 d-flex align-items-center justify-content-center"
@@ -244,7 +244,7 @@ $stmt = sqlsrv_query($link, $sql);
                                                 <tbody>
                                                     <?php
                                                     $i = 0;
-                                                    while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+                                                    while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
                                                         if ($i < 18) {
                                                             $i++;
                                                             echo "
@@ -273,9 +273,9 @@ $stmt = sqlsrv_query($link, $sql);
                                                 </thead>
                                                 <tbody>
                                                     <?php
-                                                    $stmt = sqlsrv_query($link, $sql);
+                                                    $stmt = \Config\SqlBridge\query($link, $sql);
                                                     $i = 0;
-                                                    while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+                                                    while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
                                                         $i++;
                                                         if ($i > 18) {
                                                             echo "

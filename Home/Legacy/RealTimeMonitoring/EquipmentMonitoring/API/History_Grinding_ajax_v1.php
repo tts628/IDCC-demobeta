@@ -45,7 +45,7 @@ $dbMapper = new DbMapper();
 $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 if ($conn === false) {
-  die(print_r(sqlsrv_errors(), true));
+  die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
@@ -69,12 +69,12 @@ $queryConfig = [
 function executeQuery($conn, $table, $fields, $start, $end) {
   $sql = "SELECT  $fields FROM $table WHERE [UploadTime] > ? AND [UploadTime] < ? ORDER BY [UploadTime] DESC;";
   $params = [$start, $end];
-  $stmt = sqlsrv_prepare($conn, $sql, $params);
+  $stmt = \Config\SqlBridge\prepare($conn, $sql, $params);
   
   if ($stmt) {
-      if (sqlsrv_execute($stmt)) {
+      if (\Config\SqlBridge\execute($stmt)) {
           $data_table = [];
-          while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+          while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
               $data_table[] = $row;
           }
           return json_encode($data_table);
@@ -112,7 +112,7 @@ if ($_POST['selectedOption_History'] == "歷史報表" || $_POST['selectedOption
 }
 // 錯誤處理
 function handleErrors() {
-  $errors = sqlsrv_errors();
+  $errors = \Config\SqlBridge\errors();
   foreach ($errors as $error) {
       echo "SQLSTATE: " . $error['SQLSTATE'] . "<br />";
       echo "Code: " . $error['code'] . "<br />";
@@ -219,7 +219,7 @@ function parseDataString($dataString) {
   return $resultArray;
 }
 //var_dump($jsonData_table);
-sqlsrv_close($conn);
+\Config\SqlBridge\close($conn);
 
 ?>
 

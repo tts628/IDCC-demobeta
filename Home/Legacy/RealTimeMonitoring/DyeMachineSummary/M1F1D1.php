@@ -286,6 +286,12 @@
 
 <script>
 
+  function summaryMessage(message) {
+    let element = document.getElementById('machine-summary-message');
+    if (!element) { element = document.createElement('div'); element.id = 'machine-summary-message'; element.setAttribute('role', 'status'); element.style.cssText = 'padding:12px;margin:10px;background:#fff4cf;color:#493700'; document.body.prepend(element); }
+    element.textContent = message; element.style.display = message ? 'block' : 'none';
+  }
+  function summaryText(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   let currentPage = 0; // 當前頁數
   function autoRefresh() {
     // console.log("function called");
@@ -293,13 +299,17 @@
     const queryString = window.location.search;
     $.ajax({
       type: 'POST',
+      dataType: 'json',
       url: "./get_data_ajax.php" + queryString,
       data: {
 
       },
       success: function (result) {
         // $('#demo').html(result);
-        let data = JSON.parse(result);
+        const data = typeof result === 'string' ? JSON.parse(result) : result;
+        if (data.ok === false) { summaryMessage(data.message || '無法讀取機台資料'); return; }
+        if (!data.machine_num) { document.getElementById('container').textContent = ''; document.getElementById('pagination').textContent = ''; currentPage = 0; summaryMessage('目前尚無機台資料，請先執行資料同步。'); return; }
+        summaryMessage('');
         // $('#data_MainSpeed').html(data.data_MainSpeed);
         // console.log(data.lastTemperature3);
         // $('#data_Width').html(data.data_Width);
@@ -322,7 +332,7 @@
 
 
         for (var i = 0; i < data.machine_num; i++) {
-          var str = JSON.stringify(data.Step[i]);
+          var str = String((data.Step[i] || [''])[0] || '');
           str = str.replace(/[\[\"\]]/g, "");
           var delimiter = " ";
           var paragraphs = str.split(delimiter);
@@ -336,7 +346,7 @@
           group[5] = paragraphs.slice(11, 13).join(" ");
 
           // console.log("group  "+group[3])
-          // console.log(JSON.stringify(data.Step[i]));
+          // console.log(String((data.Step[i] || [''])[0] || ''));
           step1[i] = group[0];
           step2[i] = group[1];
           step3[i] = group[2];
@@ -367,23 +377,23 @@
           box.classList.add("box");
           box.id = "H" + id;
           // box.innerHTML ="<br><span class='machine'>"+ box.id +"</span>";
-          box.innerHTML = "<br><span class='machine'>" + data.Name[id] + "</span>";
+          box.innerHTML = "<br><span class='machine'>" + summaryText((data.Name[id] || [''])[0]) + "</span>";
           if (data.Dyelot[id] == "") {
             box.innerHTML += "<br><br><span class='label1' style='background-color: " + data.Color[id] + ";'>" + "" + "</span>"
           }
           else {
             if (data.Color[id] != '#ffffff') {
-              box.innerHTML += "<br><br><span class='label1'  style='color: " + data.textcolor[id] + ";  background-color: " + data.Color[id] + ";'>&nbsp;" + data.Dyelot[id] + "&nbsp;</span>"
+              box.innerHTML += "<br><br><span class='label1'  style='color: " + data.textcolor[id] + ";  background-color: " + data.Color[id] + ";'>&nbsp;" + summaryText((data.Dyelot[id] || [''])[0]) + "&nbsp;</span>"
             }
             else {
-              box.innerHTML += "<br><br><span class='label1'  style='color: white;  background-color: " + data.Color[id] + ";'>&nbsp;" + data.Dyelot[id] + "&nbsp;</span>"
+              box.innerHTML += "<br><br><span class='label1'  style='color: black;  background-color: " + data.Color[id] + ";'>&nbsp;" + summaryText((data.Dyelot[id] || [''])[0]) + "&nbsp;</span>"
             }
           }
 
 
 
 
-          if (data.Dyelot[id] == "" && data.Step[id] == "") {
+          if ((data.status && data.status[id] === "unknown") || (data.Dyelot[id] == "" && data.Step[id] == "")) {
             box.innerHTML += "<img id='icon-" + id + "' class='icon' src='./images/gray-light.png'><br><br><br>"
           }
           else if (data.ActiveAlarms[id] != "") {
@@ -394,12 +404,12 @@
           }
 
           // box.innerHTML +="<div class='label2'>溫度:0°C<br>B水位:0%<br>步驟:溫度調節</div>";
-          box.innerHTML += "<div class='label2'>" + step1[id] + "</div>";
-          box.innerHTML += "<div class='label2'>" + step2[id] + "</div>";
-          box.innerHTML += "<div class='label2'>" + step3[id] + "</div>";
-          box.innerHTML += "<div class='label2'>" + step4[id] + "</div>";
-          box.innerHTML += "<div class='label2'>" + step5[id] + "</div>";
-          box.innerHTML += "<div class='label2'>" + step6[id] + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step1[id]) + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step2[id]) + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step3[id]) + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step4[id]) + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step5[id]) + "</div>";
+          box.innerHTML += "<div class='label2'>" + summaryText(step6[id]) + "</div>";
 
 
           container.appendChild(box);
@@ -413,7 +423,7 @@
 
         // function trab(i){
         //   console.log(data.Step[i]);
-        //   var str = JSON.stringify(data.Step[i]);
+        //   var str = String((data.Step[i] || [''])[0] || '');
         // var delimiter = " ";
         // var paragraphs = str.split(delimiter);
         // var group = [];
@@ -534,7 +544,6 @@
 
         // 初始化頁面
         createPagination();
-        showPage();
         nextPage();
 
         // 燈
@@ -572,7 +581,8 @@
 
 
 
-      }
+      },
+      error: function () { summaryMessage('機台資料更新失敗，請檢查連線或同步狀態。'); }
     });
     setTimeout(function () {
       autoRefresh();

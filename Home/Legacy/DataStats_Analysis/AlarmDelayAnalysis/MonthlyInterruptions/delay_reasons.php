@@ -1,5 +1,5 @@
 <?php
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 $today = new DateTime();
 $interval = new DateInterval('P30D');
@@ -22,8 +22,8 @@ $sql = "SELECT TOP 10 Name,SUM(Duration) as Total_Duration
     GROUP BY Name
     ORDER BY Total_Duration DESC";
 
-$stmt = sqlsrv_query($link, $sql, $params);
-while (($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
+$stmt = \Config\SqlBridge\query($link, $sql, $params);
+while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
     $data[] = [
         $rows["Name"],
         $rows["Total_Duration"] * 1440

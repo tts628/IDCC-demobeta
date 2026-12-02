@@ -10,7 +10,7 @@ class SessionCheckController
             exit;
         }
 
-        session_start();
+        \Config\SqlBridge\start_session();
 
         if (empty($_SESSION["lang"])) {
             $_SESSION["lang"] = "zh-tw";

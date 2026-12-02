@@ -75,13 +75,13 @@ END
 
 ";
 
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $options[] = $row["Machine"];
 
     if ($row["Machine"] == '定型-T05') {
@@ -91,7 +91,7 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 
 
-sqlsrv_close($conn);
-echo json_encode($options);
+\Config\SqlBridge\close($conn);
+echo json_encode($options ?? []);
 
 ?>

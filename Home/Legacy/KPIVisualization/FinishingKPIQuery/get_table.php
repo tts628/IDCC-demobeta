@@ -40,8 +40,8 @@ if (
 //$machine_name = 'A01';
 
 $sql_machine = "select * from FinishMachines where Name='$machine_name' ORDER BY ID ASC";
-$result_machine = sqlsrv_query($link, $sql_machine) or die("sql error" . sqlsrv_errors());
-while ($row_machine = sqlsrv_fetch_array($result_machine)) {
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
+while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
 
     $note = $row_machine['Note'];
     if ($note == '') {
@@ -49,14 +49,14 @@ while ($row_machine = sqlsrv_fetch_array($result_machine)) {
     }
 
     $sql = "select TOP 10 * from FinishEvent where Machine ='$machine_name' order by CreateDate desc";
-    $result = sqlsrv_query($link, $sql, array(), array("Scrollable" => 'static'));
+    $result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => 'static'));
 
-    $num = sqlsrv_num_rows($result);
+    $num = \Config\SqlBridge\num_rows($result);
     //    echo json_encode($num);
 
     //    echo $num;
 
-    while ($row = sqlsrv_fetch_array($result)) {
+    while ($row = \Config\SqlBridge\fetch_array($result)) {
         $description = $row['Description'];
         $create_date = ($row['CreateDate']->format('Y-m-d H:i:s'));
         $state = $row['IdccEventType'];

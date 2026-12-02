@@ -16,19 +16,19 @@ class MachineTypeModel
             WHERE
                 Deleted = 0";
 
-            $machineTypeStmt = sqlsrv_prepare($conn, $machineTypeSql);
+            $machineTypeStmt = \Config\SqlBridge\prepare($conn, $machineTypeSql);
 
             // Execute the statement
-            if (!sqlsrv_execute($machineTypeStmt)) {
+            if (!\Config\SqlBridge\execute($machineTypeStmt)) {
                 // Handle invalid sql execution
-                var_dump(sqlsrv_errors());
-                sqlsrv_close($conn);
+                var_dump(\Config\SqlBridge\errors());
+                \Config\SqlBridge\close($conn);
                 throw new Exception("Error executing statement: machineTypeStmt");
             }
 
             // Fetch results
             $data = [];
-            while ($row = sqlsrv_fetch_array($machineTypeStmt, SQLSRV_FETCH_ASSOC)) {
+            while ($row = \Config\SqlBridge\fetch_array($machineTypeStmt, SQLSRV_FETCH_ASSOC)) {
                 $data[] = $row["ReferenceTable"];
             }
 

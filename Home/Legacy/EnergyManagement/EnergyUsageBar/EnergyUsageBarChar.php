@@ -1,5 +1,5 @@
 <?php
-date_default_timezone_set('UTC+8');
+date_default_timezone_set('Asia/Taipei');
 
 $_GET["client"] = "AllSeven";
 
@@ -33,14 +33,14 @@ WHERE Machine IN ('" . implode("','", $machines) . "') AND StartTime >= ? AND St
 GROUP BY Machine
 ORDER BY Machine";
 $params = array($yesterdayStartTime, $todayStartTime);
-$stmt = sqlsrv_query($link, $sql, $params);
+$stmt = \Config\SqlBridge\query($link, $sql, $params);
 
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 // 将查询结果填充到固定的能耗数据中
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $index = array_search($row['Machine'], $machines);
     if ($index !== false) {
         $waterUsage[$index] = $row['Total_Water'];

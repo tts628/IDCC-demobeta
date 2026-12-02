@@ -43,8 +43,8 @@ FROM dbo.DispenserProduction
 WHERE DispenseGrams > '0' 
 AND EndTime > '$today'  
 ORDER BY StartTime DESC";
-$stmt = sqlsrv_query( $link, $sql );
-while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+$stmt = \Config\SqlBridge\query( $link, $sql );
+while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     if($rows["StartTime"] == NULL){
         $StartTime = $rows["EndTime"] -> format("Y-m-d H:i:s");
     }
@@ -71,8 +71,8 @@ if($i < 30){
     WHERE DispenseGrams > '0' 
     AND EndTime < '$today' 
     ORDER BY StartTime DESC";
-    $stmt = sqlsrv_query( $link, $sql );
-    while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+    $stmt = \Config\SqlBridge\query( $link, $sql );
+    while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         if($rows["StartTime"] -> format("Y-m-d H:i:s") == "NULL"){
             $StartTime = $rows["EndTime"] -> format("Y-m-d H:i:s");
         }
@@ -183,8 +183,8 @@ if(($lastDate[0])[0] <= $today){
     ORDER BY StartTime DESC";
     // var_dump($yesterday);
     // var_dump($today);
-    $stmt = sqlsrv_query( $link, $sql );
-    while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+    $stmt = \Config\SqlBridge\query( $link, $sql );
+    while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         $Ydata[] = [
             $rows["TargetGrams"],
             abs($rows["DispenseError"]),

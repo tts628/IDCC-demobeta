@@ -74,8 +74,8 @@ $execTime += $time1 - $time_start;
 //get valid alarm data from database
 foreach($Machines as $Machine){
     $sql = "SELECT TOP (1) * FROM dbo.DyeEvent WHERE Machine = '$Machine' AND IdccEventType = '1' OR IdccEventType = '2' ORDER BY FinishDate DESC";
-    $stmt = sqlsrv_query( $link, $sql );
-    while(($rows = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
+    $stmt = \Config\SqlBridge\query( $link, $sql );
+    while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         $AlarmDatas[] = [
             $rows["Machine"],
             $rows["Description"],

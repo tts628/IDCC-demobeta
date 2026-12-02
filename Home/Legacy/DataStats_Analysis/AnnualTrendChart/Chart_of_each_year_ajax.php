@@ -157,13 +157,13 @@ $sql = "   SELECT DISTINCT [年]
   FROM Daluen_mds_report
   ORDER BY [年] DESC
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $data_title[] = $row['年'];
 }
 $data_tabletitle = [
@@ -242,9 +242,9 @@ END
 
 
 ";
-$stmt = sqlsrv_query($conn, $sql);
+$stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(sqlsrv_errors(), true));
+    die(print_r(\Config\SqlBridge\errors(), true));
 }
 // $data_gate = array();
 // $data_piechart= array();
@@ -268,7 +268,7 @@ function compared_to_this_year_percent($compared_year, $this_year)
 
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
     // $data_table[] = array(
     //   $data_tabletitle[0] => $row[$data_tabletitle[0]],

@@ -49,28 +49,28 @@ $lang->load("general");
   FROM Daluen_mds_report
   ORDER BY [年] DESC
 ";
-    $stmt = sqlsrv_query($conn, $sql);
+    $stmt = \Config\SqlBridge\query($conn, $sql);
     if ($stmt === false) {
-        die(print_r(sqlsrv_errors(), true));
+        die(print_r(\Config\SqlBridge\errors(), true));
     }
 
 
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $data_title[] = $row['年'];
     }
 
 
     ?>
     <!-- <div><a href="../index.php" style=" position:absolute; left: 95%;">首頁</a> -->
-    &nbsp;<?php echo $data_title[4]; ?>：<input type="text" id="myInput1" style="width:70px"
+    &nbsp;<?php echo ($data_title[4] ?? ''); ?>：<input type="text" id="myInput1" style="width:70px"
         oninput="restrictToNumbers(event)" />
-    &nbsp;<?php echo $data_title[3]; ?>：<input type="text" id="myInput2" style="width:70px"
+    &nbsp;<?php echo ($data_title[3] ?? ''); ?>：<input type="text" id="myInput2" style="width:70px"
         oninput="restrictToNumbers(event)" />
-    &nbsp;<?php echo $data_title[2]; ?>：<input type="text" id="myInput3" style="width:70px"
+    &nbsp;<?php echo ($data_title[2] ?? ''); ?>：<input type="text" id="myInput3" style="width:70px"
         oninput="restrictToNumbers(event)" />
-    &nbsp;<?php echo $data_title[1]; ?>：<input type="text" id="myInput4" style="width:70px"
+    &nbsp;<?php echo ($data_title[1] ?? ''); ?>：<input type="text" id="myInput4" style="width:70px"
         oninput="restrictToNumbers(event)" />
-    &nbsp;<?php echo $data_title[0]; ?>：<input type="text" id="myInput5" style="width:70px"
+    &nbsp;<?php echo ($data_title[0] ?? ''); ?>：<input type="text" id="myInput5" style="width:70px"
         oninput="restrictToNumbers(event)" />
     &nbsp;<?php echo $lang->line("general.Pre_staining_Plan"); ?>：<input type="text" id="myInput6" style="width:70px"
         oninput="restrictToNumbers(event)" />

@@ -1,3 +1,5 @@
+> IDCC 舊頁面已加入 PostgreSQL 相容層；關閉 Demo 後可使用正式庫。更新後須重新執行安裝以重建映像、初始化缺少的業務表與 View，詳見 [全頁面相容說明](docs/POSTGRES-COMPATIBILITY.md)。
+
 > 全量交換工具已放在 [DataExchange](DataExchange/README.md)：SPC SQL Server → 正式 IDCC PostgreSQL，同步八份 SQL 所用的七張來源實體表，包含所有欄位與資料列，原始資料存入 spc，並在 public 建立不帶 vw_ 的八個 View；缺少欄位暫為 NULL，來源欄位出現後於下次同步接上。先執行只檢查模式，確認後才全量替換七張原始表並更新 View；不更動 SPC 或 DemoIDCC。
 
 > 資料庫設定已分成三組：正式 **IDCC Server（PostgreSQL，安裝自動填入）**、**DemoIDCC Server（SQL Server）**、獨立 **SPC Server**。新安裝預設 Demo 開啟，網站 IDCC 使用 DemoIDCC；SPC 不隨開關改變。舊設定會在重跑安裝或儲存並套用時轉換，詳見 [資料庫設定](docs/DATABASE-SETUP.md)。
@@ -14,7 +16,7 @@ Windows 執行 `windows/reset.cmd`；Ubuntu 執行 `bash ubuntu/reset.sh`。輸�
 
 ## IDCC PostgreSQL 與 Demo 模式
 
-預設 Demo 模式沿用現有 SQL Server；Docker 安裝同時建立空的 PostgreSQL，密碼自動產生且保存在本機 `.env.postgres`。請依 [切換與驗證說明](docs/POSTGRES-DEMO.md) 操作。關閉 Demo 前仍需完成資料表與 SQL 查詢移植。
+預設 Demo 模式沿用現有 SQL Server；Docker 安裝同時建立空的 PostgreSQL，密碼自動產生且保存在本機 `.env.postgres`。請依 [切換與驗證說明](docs/POSTGRES-DEMO.md) 操作。更新後先重跑安裝初始化業務表與查詢相容環境，再關閉 Demo；無資料的模組會顯示空資料。
 
 # IDCC DemoBeta
 
