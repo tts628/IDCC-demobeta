@@ -212,7 +212,7 @@ $savePages=New-Button $pageButtons '儲存頁面選擇' {
 }
 # Optional scheduler; opening setup never enables data exchange.
 $exchangeLayout=New-Object Windows.Forms.TableLayoutPanel;$exchangeLayout.Dock='Fill';$exchangeLayout.ColumnCount=1;$exchangeLayout.RowCount=4
-foreach($height in @(90,48,78)){[void]$exchangeLayout.RowStyles.Add((New-Object Windows.Forms.RowStyle('Absolute',$height)))}
+foreach($height in @(90,86,78)){[void]$exchangeLayout.RowStyles.Add((New-Object Windows.Forms.RowStyle('Absolute',$height)))}
 [void]$exchangeLayout.RowStyles.Add((New-Object Windows.Forms.RowStyle('Percent',100)));$exchangeTab.Controls.Add($exchangeLayout)
 $exchangeLayout.Controls.Add((New-Label "選用流程：先安裝環境，並在資料庫設定儲存、套用 SPC 連線。`n啟用後立即執行，再每 10 分鐘將 SPC 來源實體表全欄位替換至正式 IDCC PostgreSQL 的七張表。`n同步後更新 public 的八個 View，原始表保存在 spc，缺欄位暫為 NULL。`n不受 Demo 開關影響；來源零筆也會清空目標。上一輪未完成時不重複執行。"),0,0)
 $exchangeButtons=New-Object Windows.Forms.FlowLayoutPanel;$exchangeButtons.Dock='Fill';$exchangeLayout.Controls.Add($exchangeButtons,0,1)
@@ -222,6 +222,7 @@ $exchangeEnable=New-Button $exchangeButtons '啟用每 10 分鐘同步' {
     if($answer -eq 'Yes'){Start-Task SyncEnable}
 }
 $exchangeDisable=New-Button $exchangeButtons '停用同步' {Start-Task SyncDisable}
+$viewInspect=New-Button $exchangeButtons '檢查 View 狀態與缺少欄位' {Start-Task ViewInspect}
 $exchangeRefresh=New-Button $exchangeButtons '重新整理狀態與紀錄' {Start-ExchangeMonitor}
 $exchangeStatus=New-Object Windows.Forms.TableLayoutPanel;$exchangeStatus.Dock='Fill';$exchangeStatus.ColumnCount=1;$exchangeStatus.RowCount=2
 [void]$exchangeStatus.RowStyles.Add((New-Object Windows.Forms.RowStyle('Absolute',36)));[void]$exchangeStatus.RowStyles.Add((New-Object Windows.Forms.RowStyle('Absolute',34)));$exchangeLayout.Controls.Add($exchangeStatus,0,2)
@@ -266,6 +267,12 @@ function Show-TaskView($View,[int]$Tab=$script:activeTaskTab){
     $note=if($View.Complete){"流程步驟進度：$($entry.Bar.Value)%"}else{"流程步驟進度：$($entry.Bar.Value)%（不是下載百分比；此階段完成後才會前進）。"}
     $entry.Detail.Text=$View.Detail+"`r`n"+$note
 }
+function Show-ViewStatusDialog($Result){
+    $dialog=New-Object Windows.Forms.Form;$dialog.Text='View 建立狀態與欄位檢查';$dialog.Size=New-Object Drawing.Size(900,650);$dialog.MinimumSize=New-Object Drawing.Size(650,420);$dialog.StartPosition='CenterParent'
+    $box=New-Object Windows.Forms.TextBox;$box.Multiline=$true;$box.ReadOnly=$true;$box.ScrollBars='Vertical';$box.WordWrap=$true;$box.Dock='Fill';$box.Font=New-Object Drawing.Font($form.Font.FontFamily,11);$box.Text=$Result.Title+"`r`n`r`n"+$Result.Detail
+    $dialog.Controls.Add($box)
+    try{[void]$dialog.ShowDialog($form)}finally{$dialog.Dispose()}
+}
 function Set-TaskTime([string]$Text,[int]$Tab=$script:activeTaskTab){$script:tabProgress[$Tab].Time.Text=$Text}
 function Show-LocalResult([int]$Tab,[string]$Title,[string]$Detail,[switch]$Failed){
     $script:tabProgress[$Tab].LastProgress=0
@@ -282,7 +289,7 @@ function Start-Task([string]$Action){
     if($Action -eq 'SyncInspect'){Start-ExchangeMonitor;return}
     if($script:busy){return}
     $script:exchangeGeneration++
-    $script:activeTaskTab=switch($Action){'Apply'{1};'Diagnose'{1};'SyncCheck'{3};'SyncEnable'{3};'SyncDisable'{3};default{0}}
+    $script:activeTaskTab=switch($Action){'Apply'{1};'Diagnose'{1};'SyncCheck'{3};'SyncEnable'{3};'SyncDisable'{3};'ViewInspect'{3};default{0}}
     $script:tabProgress[$script:activeTaskTab].LastProgress=0;$script:tabProgress[$script:activeTaskTab].Bar.Value=0
     try{
         $script:jobDir=New-SetupJobDirectory 'setup'
@@ -317,6 +324,7 @@ $timer.Add_Tick({
         if($code -eq 3010){Set-TaskTime '請重新啟動 Windows 後再繼續。'}elseif($view.State -eq 'Error'){Set-TaskTime '請依上方說明處理後重試。'}else{Set-TaskTime '操作已結束，可以繼續使用其他功能。'}
         if($code -eq 0 -and $script:activeAction -in @('Install','Apply')){Refresh-PrimaryConnection}
         $script:job.Dispose();$script:job=$null
+        if($script:activeAction -eq 'ViewInspect'){Show-ViewStatusDialog $view}
         if($script:activeAction -in @('SyncEnable','SyncDisable','Install','Apply','Reset')){Start-ExchangeMonitor}
         if($script:activeAction -in @('Install','Apply','Reset')){Start-EnvironmentMonitor}
     }else{Show-TaskView (Get-SetupTaskView -Action $script:activeAction -Text $text)}

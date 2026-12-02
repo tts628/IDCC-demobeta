@@ -183,3 +183,18 @@ SELECT * FROM spc."StepVisits";
 可在 PHP CLI 執行 `php DataExchange/tests/test-views.php`，驗證缺欄位、未來新增欄位、名稱衝突與搬移計畫。`test.php` 另驗證 View／搬移失敗會使同步回復；`test-target.php` 驗證增欄不刪欄。
 
 PostgreSQL 核心整合測試使用僅供開發測試的 PGlite（不隨產品安裝，也不連客戶資料庫）：將 `generate-view-fixtures.php` 的 JSON 輸出存到暫存檔，再執行 `node DataExchange/tests/test-views-pg.mjs <PGlite dist/index.js 絕對路徑> <JSON 絕對路徑>`。涵蓋八個 View 的完整／缺欄位結構、補上 WaterUsed、無效數字／日期、供料運算、機台 JOIN、事件分類及交易回復。
+
+
+## 查看 View 建立狀態
+
+Windows setup 的「資料同步」頁提供「檢查 View 狀態與缺少欄位」按鈕。檢查完成後會開啟可捲動的明細視窗，逐一列出八個 View：是否已建立、能否讀取、目前欄位、缺少的預期輸出欄位，以及暫以 NULL 代替的來源欄位。名稱被其他物件占用也會另外標示。
+
+這是唯讀檢查，固定查正式 IDCC PostgreSQL，不受 Demo 模式影響，不會啟用同步或修改資料。來源欄位依「已同步至 spc 的結構」判斷，不會即時連線 SPC；來源新增欄位後，需完成下一次同步再檢查。檢查不逐筆掃描資料，也不代表資料值皆完整。
+
+命令列亦可在專案根目錄執行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\docker.ps1 compose exec -T web php DataExchange/view-status.php
+```
+
+按鈕需要新版容器內程式；完整更新專案後，先在第一頁執行「安裝／啟動環境」。

@@ -51,3 +51,18 @@ powershell.exe -NoProfile -STA -NoExit -ExecutionPolicy Bypass -File 'C:\IDCC-de
 介面的連線測試不再檢查業務資料表、欄位、日期範圍或首頁 API。它只建立連線，執行不涉及資料表的 SELECT 1，並在結束時關閉連線；不修改資料。SQL Server 會確認 SQLSRV 與 PDO 兩種網站使用的連線方式，單一方式失敗也會說明是哪個方式。
 
 三個資料庫分開測試、分開顯示結果，其中一個失敗仍會繼續測其他項目。未填完整顯示「尚未設定，已略過」，不算連線成功。測試使用容器已載入的設定，修改後先儲存並套用。舊的 diagnose-db.php 為額外深入檢查工具，已不由此按鈕呼叫。
+
+
+## 查看 View 建立狀態
+
+Windows setup 的「資料同步」頁提供「檢查 View 狀態與缺少欄位」按鈕。檢查完成後會開啟可捲動的明細視窗，逐一列出八個 View：是否已建立、能否讀取、目前欄位、缺少的預期輸出欄位，以及暫以 NULL 代替的來源欄位。名稱被其他物件占用也會另外標示。
+
+這是唯讀檢查，固定查正式 IDCC PostgreSQL，不受 Demo 模式影響，不會啟用同步或修改資料。來源欄位依「已同步至 spc 的結構」判斷，不會即時連線 SPC；來源新增欄位後，需完成下一次同步再檢查。檢查不逐筆掃描資料，也不代表資料值皆完整。
+
+命令列亦可在專案根目錄執行：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\docker.ps1 compose exec -T web php DataExchange/view-status.php
+```
+
+按鈕需要新版容器內程式；完整更新專案後，先在第一頁執行「安裝／啟動環境」。

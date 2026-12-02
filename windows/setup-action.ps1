@@ -1,6 +1,6 @@
 ﻿#Requires -Version 5.1
 [CmdletBinding()]
-param([ValidateSet('Install','Plan','Apply','Diagnose','Reset','SyncCheck','SyncEnable','SyncDisable','SyncInspect','EnvironmentInspect')][string]$Action,[ValidateRange(1024,65535)][int]$Port=8080)
+param([ValidateSet('Install','Plan','Apply','Diagnose','Reset','SyncCheck','SyncEnable','SyncDisable','SyncInspect','ViewInspect','EnvironmentInspect')][string]$Action,[ValidateRange(1024,65535)][int]$Port=8080)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false)
 try {
@@ -12,6 +12,7 @@ try {
         Plan { & (Join-Path $PSScriptRoot 'install.ps1') -Port $Port -Plan }
         Apply { & (Join-Path $PSScriptRoot 'docker.ps1') compose up -d --force-recreate --wait --wait-timeout 180 }
         Diagnose { & (Join-Path $PSScriptRoot 'docker.ps1') compose exec -T web php docker/diagnose-setup.php }
+        ViewInspect { & (Join-Path $PSScriptRoot 'docker.ps1') compose exec -T web php DataExchange/view-status.php }
         SyncCheck { & (Join-Path $PSScriptRoot 'docker.ps1') compose exec -T web php DataExchange/sync.php --check }
         SyncEnable { & (Join-Path $PSScriptRoot '..\DataExchange\schedule.ps1') -Action Enable }
         SyncDisable { & (Join-Path $PSScriptRoot '..\DataExchange\schedule.ps1') -Action Disable }

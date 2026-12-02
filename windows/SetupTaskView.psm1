@@ -1,4 +1,5 @@
-﻿function Get-ConnectionTaskView {
+﻿Import-Module (Join-Path $PSScriptRoot 'ViewStatusTask.psm1') -Force
+function Get-ConnectionTaskView {
     param([string]$Text='',[int]$ExitCode=-99999)
     $reasons=@{
         TLS_CERTIFICATE='憑證驗證未通過，請檢查憑證或信任設定'
@@ -64,7 +65,8 @@
 }
 function Get-SetupTaskView {
     [CmdletBinding()]
-    param([ValidateSet('Install','Plan','Apply','Diagnose','Reset','SyncCheck','SyncEnable','SyncDisable','SyncInspect')][string]$Action,[string]$Text='',[int]$ExitCode=-99999)
+    param([ValidateSet('Install','Plan','Apply','Diagnose','Reset','SyncCheck','SyncEnable','SyncDisable','SyncInspect','ViewInspect')][string]$Action,[string]$Text='',[int]$ExitCode=-99999)
+    if($Action -eq 'ViewInspect'){return (Get-ViewStatusTask -Text $Text -ExitCode $ExitCode)}
     if($Action -like 'Sync*'){
         $titles=@{SyncCheck='正在檢查同步連線與資料表';SyncEnable='正在檢查設定並啟用定時同步';SyncDisable='正在停用定時同步';SyncInspect='正在讀取同步狀態與紀錄'}
         $view=[pscustomobject]@{Title=$titles[$Action];Detail='不顯示帳號密碼。請稍候，完成後可在同步頁查看紀錄。';State='Running';Complete=($ExitCode -ne -99999);Progress=0}
