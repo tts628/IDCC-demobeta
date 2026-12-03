@@ -307,7 +307,7 @@
       success: function (result) {
         // $('#demo').html(result);
         const data = typeof result === 'string' ? JSON.parse(result) : result;
-        if (data.ok === false) { summaryMessage(data.message || '無法讀取機台資料'); return; }
+        if (data.ok === false) { summaryMessage(''); console.error('[DyeMachineSummary] 無法讀取機台資料。', {code: data.code || 'MACHINE_STATUS_UNAVAILABLE'}); return; }
         if (!data.machine_num) { document.getElementById('container').textContent = ''; document.getElementById('pagination').textContent = ''; currentPage = 0; summaryMessage('目前尚無機台資料，請先執行資料同步。'); return; }
         summaryMessage('');
         // $('#data_MainSpeed').html(data.data_MainSpeed);
@@ -582,7 +582,14 @@
 
 
       },
-      error: function () { summaryMessage('機台資料更新失敗，請檢查連線或同步狀態。'); }
+      error: function (xhr, textStatus) {
+        summaryMessage('');
+        console.error('[DyeMachineSummary] 機台資料更新失敗，請檢查連線或同步狀態。', {
+          httpStatus: xhr.status,
+          requestStatus: textStatus,
+          code: xhr.responseJSON && xhr.responseJSON.code ? xhr.responseJSON.code : 'MACHINE_STATUS_UNAVAILABLE'
+        });
+      }
     });
     setTimeout(function () {
       autoRefresh();
