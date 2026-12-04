@@ -7,9 +7,27 @@ function idccInstallDataState():void
         $state=!empty($GLOBALS['IDCC_PG_MISSING_COLUMNS'])?'partial':(!empty($GLOBALS['IDCC_PG_EMPTY_RESULT'])?'empty':'');
         if($state&&!headers_sent())header('X-IDCC-Data-State: '.$state);
         if(!preg_match('/<body\b[^>]*>/i',$body))return $body;
-        $message=$state==='partial'?'部分欄位尚未提供，目前以空值顯示。':($state==='empty'?'目前尚無對應資料，請先同步或匯入資料。':'');
-        $html='<div id="idcc-data-state" role="status" style="display:'.($message?'block':'none').';padding:10px 14px;margin:8px;background:#fff4cf;color:#493700;border-radius:4px">'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</div>';
-        $html.='<script>(function(){function notice(s){var b=document.getElementById("idcc-data-state");if(!b)return;if(s==="empty"||s==="partial"){b.textContent=s==="partial"?"部分欄位尚未提供，目前以空值顯示。":"目前尚無對應資料，請先同步或匯入資料。";b.style.display="block";}}var open=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(){this.addEventListener("load",function(){notice(this.getResponseHeader("X-IDCC-Data-State"));});return open.apply(this,arguments);};})();</script>';
-        return preg_replace('/(<body\b[^>]*>)/i','$1'.$html,$body,1);
+        $initial=json_encode($state,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);
+        $script=<<<'JS'
+<script>(function(initial){
+    if(!window.__idccDataStateConsole){
+        var seen={};
+        function notice(state){
+            if(seen[state])return;
+            if(state==='partial'){console.warn('[IDCC] 部分欄位尚未提供，目前以空值顯示。');seen[state]=true;}
+            else if(state==='empty'){console.info('[IDCC] 目前尚無對應資料，請先同步或匯入資料。');seen[state]=true;}
+        }
+        window.__idccDataStateConsole=notice;
+        var open=XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open=function(){
+            this.addEventListener('load',function(){notice(this.getResponseHeader('X-IDCC-Data-State'));});
+            return open.apply(this,arguments);
+        };
+    }
+    window.__idccDataStateConsole(initial);
+})(__INITIAL_STATE__);</script>
+JS;
+        $script=str_replace('__INITIAL_STATE__',$initial,$script);
+        return preg_replace_callback('/<body\b[^>]*>/i',static fn($match)=>$match[0].$script,$body,1);
     });
 }

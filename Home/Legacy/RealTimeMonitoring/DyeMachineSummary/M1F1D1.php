@@ -287,9 +287,8 @@
 <script>
 
   function summaryMessage(message) {
-    let element = document.getElementById('machine-summary-message');
-    if (!element) { element = document.createElement('div'); element.id = 'machine-summary-message'; element.setAttribute('role', 'status'); element.style.cssText = 'padding:12px;margin:10px;background:#fff4cf;color:#493700'; document.body.prepend(element); }
-    element.textContent = message; element.style.display = message ? 'block' : 'none';
+    if (message && message !== summaryMessage.lastMessage) console.info('[DyeMachineSummary] ' + message);
+    summaryMessage.lastMessage = message;
   }
   function summaryText(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   let currentPage = 0; // 當前頁數
