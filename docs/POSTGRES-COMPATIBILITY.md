@@ -33,7 +33,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\windows\docker.ps1 com
 
 DATEDIFF 另外維持 SQL Server 的時間邊界計算及週日起算規則；PostgreSQL session 時區跟隨容器 TZ，預設 Asia/Taipei。空 IN 選項會得到空集合結果；除以零與無法解析的轉型結果為 NULL。
 
-缺少的 View 欄位暫以 NULL 查詢，初次載入與 AJAX 的缺欄位／空資料提示統一寫到 F12 Console（warn／info），不在頁面頂端建立提示區塊；相同狀態會去除重複訊息。真正的連線／SQL 轉換問題仍會回報，不會冒充查詢成功。前端不再因未初始化的選項、空的前十名陣列或重複 session 產生 PHP 錯誤。DyeMachineSummary 另修正空資料提示、JSON 錯誤回應、色碼及缺少警報資料時的顯示。
+缺少的 View 欄位暫以 NULL 查詢，初次載入與 AJAX 的缺欄位／空資料提示統一寫到 F12 Console（warn／info），不在頁面頂端建立提示區塊；缺欄位警告會列出資料表／欄位名稱（例如 DyeMachines.SomeColumn），初次載入與 AJAX 都適用；相同缺失清單會去除重複訊息。AJAX 欄位清單過長時會標示顯示數與總數。真正的連線／SQL 轉換問題仍會回報，不會冒充查詢成功。前端不再因未初始化的選項、空的前十名陣列或重複 session 產生 PHP 錯誤。DyeMachineSummary 另修正空資料提示、JSON 錯誤回應、色碼及缺少警報資料時的顯示。
 
 ## 驗證範圍
 
