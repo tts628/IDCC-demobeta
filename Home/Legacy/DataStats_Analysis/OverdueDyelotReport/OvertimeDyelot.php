@@ -144,19 +144,9 @@ $stmt = \Config\SqlBridge\query($link, $sql, $params);
                         </thead>
                         <tbody class="table-bordered table-dark">
                             <?php
-                            $rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-                            print_r($rows);
                             while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
                                 //converting colors from 24-bit to hex
-                                $color = "#" . str_pad(dechex($rows["Color"]), 6, "0", STR_PAD_LEFT);
-
-                                //get distinct alarm values
-                                $alarms = preg_replace('/\d+,\d{4}\/\d{1,2}\/\d{1,2} [^\s]+ [^\s]+,(\d{4}\/\d{1,2}\/\d{1,2} [^\s]+ [^\s]+)/', '', $rows["EOCAlarms"]);
-                                // Split the input string into an array using the comma separator
-                                $alarms_array = explode(',', (rtrim($alarms, ',')));
-                                // Remove any duplicates from the array and trim any whitespace
-                                $unique_alarms = array_unique(array_map('trim', $alarms_array));
-                                $alarms_display = implode(',', $unique_alarms);
+                                $color = "#" . str_pad(dechex((int)($rows["Color"] ?? 16777215)), 6, "0", STR_PAD_LEFT);
 
                                 //convert and calculate time strings
                                 $hours = floor($rows["StandardTime"] * 24); // get the number of hours
@@ -182,7 +172,14 @@ $stmt = \Config\SqlBridge\query($link, $sql, $params);
                                 echo "<td>" . $OverTime . "</td>";
                                 echo "<td>" . $rows["Machine"] . "</td>";
                                 echo "<td>" . $rows["ProgramsUsed"] . "</td>";
-                                echo "<td>" . $rows["StartTime"]->format("m-d H:i") . "</td>";
+                                $startTime = $rows["StartTime"] ?? null;
+                                if ($startTime instanceof \DateTimeInterface) {
+                                    $startText = $startTime->format("m-d H:i");
+                                } elseif (is_string($startTime) && $startTime !== '') {
+                                    try { $startText = (new \DateTimeImmutable($startTime))->format("m-d H:i"); }
+                                    catch (\Exception $error) { $startText = ''; }
+                                } else { $startText = ''; }
+                                echo "<td>" . htmlspecialchars($startText, ENT_QUOTES, 'UTF-8') . "</td>";
                                 // if(strlen($alarms_display) > 50) {
                                 //     echo "<td>" . mb_substr($alarms_display, 0, 50, 'UTF-8') . "...</td>";
                                 // }
