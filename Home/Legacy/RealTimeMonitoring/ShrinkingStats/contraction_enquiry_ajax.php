@@ -248,7 +248,7 @@ WHERE TABLE_NAME = '" . $TABLE_NAME . "'
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 
@@ -290,7 +290,7 @@ order by [時間]desc
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $data_table = array();

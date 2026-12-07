@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors','1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -134,7 +134,7 @@ $today2_D=$today_D . ' 23:59:59.999';
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$today1_D' AND CreateDate<='$today2_D' group by Description order by time DESC";
     }
-    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    $result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
     while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_day = $row['time'];
         $alarm_type = $row['Description'];
@@ -164,7 +164,7 @@ $alarm_week = 0;
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$week1' AND CreateDate<='$week2' group by Description order by time DESC";
     }
-    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    $result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
     while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_week = $row['time'];
         $alarm_type = $row['Description'];
@@ -197,7 +197,7 @@ $month2=$month.'-12-31 23:59:59.999';
     }else{
         $sql="select Top 10 Description ,count(*) as count ,sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=1 AND Machine='$machine_name' AND CreateDate>='$month1' AND CreateDate<='$month2' group by Description order by time DESC";
     }
-    $result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+    $result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
     while($row=\Config\SqlBridge\fetch_array($result)){
         $alarm_month = $row['time'];
         $alarm_type = $row['Description'];

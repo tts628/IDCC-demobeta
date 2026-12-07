@@ -34,6 +34,7 @@
     }
 </style>
 <?php
+$name_array = [];
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
@@ -169,7 +170,7 @@ ORDER BY FormattedUploadTime ASC;";
 
     $stmt = \Config\SqlBridge\query($conn, $sql);
     if ($stmt === false) {
-        die(print_r(\Config\SqlBridge\errors(), true));
+        \Config\PageRuntime\database_abort();
     }
 
     $data_table_1 = array();
@@ -196,7 +197,7 @@ ORDER BY FormattedUploadTime ASC;";
     }
     //var_dump($daily_runtimes);
 
-    $activation = round($activation / $machine_num * 100, 2);
+    $activation = $machine_num > 0 ? round($activation / $machine_num * 100, 2) : null;
 
     $data_table_1[] = array(
         "Machine" => $name_array,

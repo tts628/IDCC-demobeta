@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors','1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -70,7 +70,7 @@ if ($machine_name == 'Allmachine') {
 } else {
     $sql = "select Top 10 Description ,count(*) as count from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$today1_H' AND CreateDate<='$today2_H' group by Description order by count DESC";
 }
-$result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+$result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
 
 
 //echo $machine_name ;
@@ -96,7 +96,7 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$today1_D' AND CreateDate<='$today2_D' group by Description order by count DESC";
 }
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
 while($row=\Config\SqlBridge\fetch_array($result)){
     $delay_day = $row['count'];
     $delay_type = $row['Description'];
@@ -116,7 +116,7 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count, sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$week1' AND CreateDate<='$week2' group by Description order by count DESC";
 }
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
 while($row=\Config\SqlBridge\fetch_array($result)){
     $delay_week = $row['count'];
     $delay_type = $row['Description'];
@@ -134,7 +134,7 @@ if($machine_name=='Allmachine'){
 }else{
     $sql="select Top 10 Description ,count(*) as count , sum(DATEDIFF(minute,CreateDate, FinishDate)) as time from $factory WHERE IdccEventType=2 AND Machine='$machine_name' AND CreateDate>='$month1' AND CreateDate<='$month2' group by Description order by count DESC";
 }
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
 while($row=\Config\SqlBridge\fetch_array($result)) {
     $delay_month = $row['count'];
     $delay_type = $row['Description'];

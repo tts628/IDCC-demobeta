@@ -326,7 +326,7 @@ ORDER BY CAST(SUBSTRING(Upload_yearMonth, LEN(Upload_yearMonth) - 1, 2) AS INT);
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $data_table = array();

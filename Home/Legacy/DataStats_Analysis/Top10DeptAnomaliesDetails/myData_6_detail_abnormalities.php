@@ -186,7 +186,7 @@ ORDER BY  ROUND(SUM(TRY_CAST(REPLACE([數量], ',', '') AS FLOAT)),2) DESC
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 $data_gate = array();
 $data_piechart = array();

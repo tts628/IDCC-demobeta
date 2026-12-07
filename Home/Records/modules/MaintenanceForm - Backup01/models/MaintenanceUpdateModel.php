@@ -101,10 +101,10 @@ class MaintenanceUpdateModel
                 if (\Config\SqlBridge\execute($maintenanceUpdateStmt)) {
                     return json_encode("success");
                 } else {
-                    throw new Exception("Error executing statement: " . print_r(\Config\SqlBridge\errors(), true));
+                    throw new Exception("Error executing statement: " . \Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
                 }
             } else {
-                throw new Exception("Error preparing statement: " . print_r(\Config\SqlBridge\errors(), true));
+                throw new Exception("Error preparing statement: " . \Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
             }
         } catch (Exception $e) {
             // Handle errors appropriately

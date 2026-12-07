@@ -43,7 +43,7 @@ class AllDyelotModel
             // Execute the statement
             if (!\Config\SqlBridge\execute($remoteSrvCheckStmt)) {
                 // Handle invalid sql execution
-                var_dump(\Config\SqlBridge\errors());
+                \Config\PageRuntime\debug(\Config\SqlBridge\errors());
                 throw new Exception('Query error on remoteSrvCheckStmt');
             }
 
@@ -90,7 +90,7 @@ class AllDyelotModel
             // Execute the statement
             if (!\Config\SqlBridge\execute($allDyelotStmt)) {
                 // Handle invalid sql execution
-                var_dump(\Config\SqlBridge\errors());
+                \Config\PageRuntime\debug(\Config\SqlBridge\errors());
                 throw new Exception('Query error on allDyelotStmt');
             }
 

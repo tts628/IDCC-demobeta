@@ -106,7 +106,7 @@ $stmt = \Config\SqlBridge\query($link, $sql);
                                 $Percentage = round($Duration / 600 * 100);
                                 echo "
                                         <tr>
-                                            <th>" . $rows["StartTime"]->format("Y/m/d H:i:s") . "</th>
+                                            <th>" . \Config\PageRuntime\format_date($rows["StartTime"] ?? null, "Y/m/d H:i:s") . "</th>
                                             <td>" . $rows["Machine"] . "</td>
                                             <td>" . $rows["Dyelot"] . "</td>
                                             <td>" . $rows["Name"] . "</td>

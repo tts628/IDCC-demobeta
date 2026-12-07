@@ -99,7 +99,7 @@ class MachineListModel
             // Execute the statement
             if (!\Config\SqlBridge\execute($machineListStmt)) {
                 // Handle invalid sql execution
-                var_dump(\Config\SqlBridge\errors());
+                \Config\PageRuntime\debug(\Config\SqlBridge\errors());
                 \Config\SqlBridge\close($conn);
                 throw new Exception("Error executing statement: machineListStmt");
             }

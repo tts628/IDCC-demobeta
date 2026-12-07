@@ -46,3 +46,6 @@ DATEDIFF 另外維持 SQL Server 的時間邊界計算及週日起算規則；Po
 開發測試放在 `docker/tests/pg_compat`，不透過網站執行。`native_passthrough.php` 可用 `php -n` 執行；`run_postgres.php` 只接受命名為 `idcc_compat_test...` 的拋棄式測試庫，使用 IDCC_TEST_PG_DSN／USER／PASSWORD；加 `--initialize` 可建立測試結構。不要用正式庫作測試。
 
 技術參考：[SQLGlot 文件](https://sqlglot.com/sqlglot.html)、[PostgreSQL 有效性檢查](https://www.postgresql.org/docs/17/functions-info.html#FUNCTIONS-INFO-VALIDITY)。
+
+
+後續頁面輸出、日期與空資料處理請參閱 [頁面整理紀錄](PAGE-CLEANUP.md)。

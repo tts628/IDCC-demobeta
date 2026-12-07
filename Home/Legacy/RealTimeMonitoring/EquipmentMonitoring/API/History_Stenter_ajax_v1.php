@@ -44,7 +44,7 @@ $dbMapper = new DbMapper();
 $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 if ($conn === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 

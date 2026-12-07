@@ -175,7 +175,7 @@ if (isset($_POST['checkbox'])) {
 }
 else{
   $select="WHERE [年]=''";
-  error_reporting(0); // 设置错误报告级别为 0，即不显示任何错误
+
 ini_set('display_errors', 0); // 禁用错误显示
 }
 
@@ -234,7 +234,7 @@ END
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 $data_table = array();

@@ -1,6 +1,5 @@
 <?php
-ini_set('display_errors', '1');
-var_dump("???");
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 $time_start = microtime(true);
 $execTime = 0;
 function Writecsv($filename, $data){
@@ -15,19 +14,14 @@ function Writecsv($filename, $data){
     fclose($f);
 }
 function Readcsv($filename){
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if(!isset($readData)){
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 
 
@@ -40,6 +34,7 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 //get machine name
+$Machines=[];$AllData=[];
 $PreData = Readcsv("DyeAlarmReport_all_data.csv");
 foreach($PreData as $key => $element){
     $Machines[] = ($PreData[$key])[0];
@@ -60,6 +55,8 @@ if(!file_exists("DyeAlarmReport_final_data.csv")){
 }
 $FinalData = Readcsv("DyeAlarmReport_final_data.csv");
 foreach($FinalData as $key => $element){
+    if(!isset($AllData[$key])||($element[0]??null)!==$AllData[$key][0])continue;
+    $FinalData[$key]=array_pad($element,12,'');
     if(($FinalData[$key])[6] != ""){
         ($AllData[$key])[1] = ($FinalData[$key])[1];
         ($AllData[$key])[6] = ($FinalData[$key])[6];
@@ -68,10 +65,11 @@ foreach($FinalData as $key => $element){
     }
 }
 $time1 = microtime(true);
-printf("1st database connection(csv file) execution time: %f<br><br>",$time1 - $time_start);
+
 $execTime += $time1 - $time_start;
 
 //get valid alarm data from database
+$AlarmDatas=[];
 foreach($Machines as $Machine){
     $sql = "SELECT TOP (1) * FROM dbo.DyeEvent WHERE Machine = '$Machine' AND IdccEventType = '1' OR IdccEventType = '2' ORDER BY FinishDate DESC";
     $stmt = \Config\SqlBridge\query( $link, $sql );
@@ -79,13 +77,13 @@ foreach($Machines as $Machine){
         $AlarmDatas[] = [
             $rows["Machine"],
             $rows["Description"],
-            $rows["CreateDate"]->format('Y-m-d H:i:s'),
+            \Config\PageRuntime\format_date($rows["CreateDate"] ?? null, 'Y-m-d H:i:s'),
             $rows["IdccEventType"]
         ];
     }
 }
 $time2 = microtime(true);
-printf("2nd database connection execution time: %f<br><br>",$time2 - $time1);
+
 $execTime += $time2 - $time1;
 
 //data process
@@ -119,7 +117,7 @@ if($i < sizeof($AllData)){
         }
     }
 }
-$AllData[0][11] = $AlarmCount;
+if($AllData)$AllData[0][11] = $AlarmCount;
 Writecsv("DyeAlarmReport_final_data.csv",$AllData);
 file_put_contents("DyeAlarmReport_final_data.json", json_encode($AllData));
 $Update_flag = Readcsv("DyeAlarmReport_update_flag.csv");
@@ -144,7 +142,7 @@ $Alog = Readcsv("DyeAlarmReport_AlarmTimeLog.csv");
 //for time efficient check
 $time_end = microtime(true);
 $Alog[0][0] = "History Max Time";
-if($time_end - $time_start > ($Alog[0])[1]){
+if($time_end - $time_start > ($Alog[0][1] ?? 0)){
     ($Alog[0])[1] = (float)($time_end - $time_start);
 }
 $Alog[1] = ["Total Execution Time",$time_end - $time_start];
@@ -152,5 +150,5 @@ $Alog[2] = ["Max Execution Part","Max Time Used Part: " . $MaxPart,"Max Time Use
 Writecsv("DyeAlarmReport_AlarmTimeLog.csv",$Alog);
 file_put_contents("DyeAlarmReport_AlarmTimeLog.json", json_encode($Alog));
 //printf("<br><br>Expected time consume: %f<br>",$execTime);
-printf("<br><br>Took %f seconds for execution<br>", $time_end - $time_start);
+
 ?>

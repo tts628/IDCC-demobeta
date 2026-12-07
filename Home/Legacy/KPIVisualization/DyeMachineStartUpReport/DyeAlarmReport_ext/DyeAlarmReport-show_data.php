@@ -2,19 +2,14 @@
 $time_start = microtime(true);
 function Readcsv($filename)
 {
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if (!isset($readData)) {
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 
 
@@ -53,6 +48,8 @@ $flag4 = 0;
 $flag5 = 0;
 $flag6 = 0;
 foreach ($data as $key => $row) {
+    if(!isset($row[0])||$row[0]==='')continue;
+    $row=array_pad($row,12,'');
     if ($key > $offsetCount && $key <= $offsetCount + 10) {
         $slicedata[] = $row;
         $T1 = substr((string) $row[3], 0, -1);
@@ -97,9 +94,9 @@ foreach ($data as $key => $row) {
     }
 }
 
-$machineGroup1 = $data[0][0] . "-" . $data[10][0];
-$machineGroup2 = $data[11][0] . "-" . $data[20][0];
-$machineGroup3 = $data[21][0] . "-" . $data[30][0];
+$machineGroup1 = ($data[0][0] ?? 0) . "-" . ($data[10][0] ?? 0);
+$machineGroup2 = ($data[11][0] ?? 0) . "-" . ($data[20][0] ?? 0);
+$machineGroup3 = ($data[21][0] ?? 0) . "-" . ($data[30][0] ?? 0);
 ?>
 <div class="container-fluid" style="height:26vh;width:98vw;color:white;">
     <div class="row">
@@ -125,7 +122,7 @@ $machineGroup3 = $data[21][0] . "-" . $data[30][0];
                     <b><?php echo $BIdle; ?></b>
                 </div>
                 <div class="col border border-white px-2 mx-2 py-2" style="background-color:#ff5252">
-                    <b><?php echo ($data[0])[11]; ?></b>
+                    <b><?php echo ($data[0][11] ?? 0); ?></b>
                 </div>
             </div>
             <div class="row text-center" style="font-size:1.1vw">

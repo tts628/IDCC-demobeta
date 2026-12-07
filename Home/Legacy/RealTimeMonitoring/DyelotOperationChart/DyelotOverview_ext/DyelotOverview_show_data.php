@@ -12,19 +12,14 @@
 <?php
 function Readcsv($filename)
 {
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if (!isset($readData)) {
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 function Block($data)
 {
@@ -154,7 +149,9 @@ if (isset($_REQUEST["counter"])) {
     $counter = 0;
 }
 
-$currentGroup = floor(($counter - 1) % 3);
+$machineGroup=[];
+$groupCount=max(1,(int)ceil(count($data)/15));
+$currentGroup=((max(1,(int)$counter)-1)%$groupCount);
 $offsetCount = $currentGroup * 15;
 
 for ($i = 0; $i < sizeof($data); $i += 15) {

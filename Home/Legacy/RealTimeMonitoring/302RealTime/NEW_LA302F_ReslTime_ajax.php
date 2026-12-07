@@ -2,6 +2,7 @@
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
 
+$allRows=[];$allRows2=[];$allRows3=[];
 $dbMapper = new DbMapper();
 $conn = $dbMapper->getLink(['IDCC', 'ReturnDatesAsStrings']);
 
@@ -10,7 +11,7 @@ $sql = " SELECT * FROM [Dispenser_LA302F_RealtimeFlie] ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 } else {
     while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
@@ -30,7 +31,7 @@ $sql2 = " SELECT [ProductCode] ,[ProductName] FROM [DispenserProduction] GROUP B
 $stmt2 = \Config\SqlBridge\query($conn, $sql2);
 
 if ($stmt2 === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 } else {
     while ($row2 = \Config\SqlBridge\fetch_array($stmt2, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
@@ -49,7 +50,7 @@ $sql3 = " SELECT [Dyelot] ,[OrderNo] FROM [Dyelots] ";
 $stmt3 = \Config\SqlBridge\query($conn2, $sql3);
 
 if ($stmt3 === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 } else {
     while ($row3 = \Config\SqlBridge\fetch_array($stmt3, SQLSRV_FETCH_ASSOC)) {
         // 处理每一行数据
@@ -69,7 +70,8 @@ $info = [
 $showdata = [];
 foreach ($allRows as $key => $data) {
     $Filename = $data['Filename'];
-    $info['Dyelot'] = $data['Dyelot'];
+    $Dyelot = $data['Dyelot'];
+    $info['Dyelot'] = $Dyelot;
     $info['DyeMachine'] = $data['DyeMachine'];
     $info['ProductCode'] = $data['ProductCode'];
     $info['Tank'] = $data['ProductCode'];

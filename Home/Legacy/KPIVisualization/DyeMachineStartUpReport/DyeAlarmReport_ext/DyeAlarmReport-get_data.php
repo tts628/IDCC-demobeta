@@ -12,19 +12,14 @@ function Writecsv($filename, $data){
     fclose($f);
 }
 function Readcsv($filename){
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if(!isset($readData)){
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -35,6 +30,7 @@ $link = $dbMapper->getLink(['IDCC']);
 
 $sql = "SELECT * FROM dbo.DyeMachines ORDER BY Name ASC";
 $stmt = \Config\SqlBridge\query( $link, $sql );
+$data=[];
 while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     $data[] = array(
         $rows["Name"],
@@ -43,7 +39,7 @@ while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         $rows["Program"],
         $rows["Step"],
         $rows["Capacity"],
-        $rows["State"]
+        $rows["State"] ?? null
     );
 }
 

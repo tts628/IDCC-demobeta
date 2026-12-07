@@ -87,7 +87,7 @@ ORDER BY [new_end_hour_plus_one_hour] DESC
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 
@@ -134,7 +134,7 @@ FROM [DyeEnergyUsage]";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 $machine_num = 0;
 
@@ -205,7 +205,7 @@ GROUP BY [Machine],  [new_end_hour_plus_one_hour]";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 $machine_using_num_array = array();
 

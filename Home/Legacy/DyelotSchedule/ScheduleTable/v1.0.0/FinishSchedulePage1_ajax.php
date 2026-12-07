@@ -20,7 +20,7 @@ $data[3]=array("id" => "F04","text" => "F04","start_date" => '',"type" => 'proje
 
 
 $sql="SELECT * From [FinishProduction] WHERE StartTime BETWEEN '$start_date' AND '$end_date'";
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors()); 
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort(); 
    while ($row=\Config\SqlBridge\fetch_array($result)) {
     $Date_List_1=date_format($row['StartTime'],"Y-m-d H:i:s");
     $Date_List_2=date_format($row['EndTime'],"Y-m-d H:i:s");

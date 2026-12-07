@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/language/language.php");
@@ -194,7 +194,7 @@ $piechart_sql = [$dateselect];
 $stmt = \Config\SqlBridge\query($conn, $sql, $piechart_sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 $data_piechart = array();
@@ -286,7 +286,7 @@ ORDER BY FORMAT(CONVERT(datetime, [Time]), 'MM/dd')
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 $data_date = array();
@@ -334,7 +334,7 @@ AND TRY_CONVERT(datetime, [Time]) IS NOT NULL
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {

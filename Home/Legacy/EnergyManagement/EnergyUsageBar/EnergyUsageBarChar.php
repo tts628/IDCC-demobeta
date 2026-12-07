@@ -36,7 +36,7 @@ $params = array($yesterdayStartTime, $todayStartTime);
 $stmt = \Config\SqlBridge\query($link, $sql, $params);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 // 将查询结果填充到固定的能耗数据中

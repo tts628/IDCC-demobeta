@@ -10,10 +10,10 @@ $link = $dbMapper->getLink(['IDCC']);
 $sql = "SELECT TOP (1) * FROM BoilerMachine_Steam ORDER BY Time DESC";
 $stmt = \Config\SqlBridge\query($link, $sql);
 while (($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))) {
-    $data[] = $rows["Time"]->format('Y-m-d H:i:s');
+    $data[] = \Config\PageRuntime\format_date($rows["Time"] ?? null, 'Y-m-d H:i:s');
     $waterFlag = $rows["WaterLevelLow"];
     $temperature = $rows["FurnaceTemp"];
-    $time = $rows["Time"]->format("Y-m-d H:i:s");
+    $time = \Config\PageRuntime\format_date($rows["Time"] ?? null, "Y-m-d H:i:s");
     $flow = $rows["Flow"];
     $steamNum = $rows["SteamPressure"];
     $stoker = $rows["StokerSpeed"];
@@ -48,7 +48,7 @@ $oil_line_x = array();
 $oil_line_y = array();
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {

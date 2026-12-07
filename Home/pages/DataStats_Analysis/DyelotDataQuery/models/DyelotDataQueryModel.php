@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -53,7 +53,6 @@ class DyelotDataQueryModel
             $data = $this->executeAndFetch($dyelotStmt);
             return json_encode($this->buildResult($data));
         } catch (\Exception $e) {
-            var_dump($e->getMessage());
             error_log('Error in queryDyelotData: ' . $e->getMessage());
             return json_encode(['error' => 'An error occurred while processing your request.']);
         } finally {
@@ -98,7 +97,7 @@ class DyelotDataQueryModel
         $stmt = \Config\SqlBridge\prepare($this->conn, $sql, $params);
 
         if (!$stmt) {
-            throw new \Exception('SQLSRV statement preparation failed: ' . print_r(\Config\SqlBridge\errors(), true));
+            throw new \Exception('SQLSRV statement preparation failed: ' . \Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
         }
 
         return $stmt;
@@ -107,7 +106,7 @@ class DyelotDataQueryModel
     private function executeAndFetch($stmt): array
     {
         if (!\Config\SqlBridge\execute($stmt)) {
-            throw new \Exception('SQLSRV execution failed: ' . print_r(\Config\SqlBridge\errors(), true));
+            throw new \Exception('SQLSRV execution failed: ' . \Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
         }
 
         $data = [];

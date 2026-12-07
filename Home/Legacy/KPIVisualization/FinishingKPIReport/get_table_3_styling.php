@@ -1,4 +1,23 @@
 <?php
+$T01_tem_01 = null;
+$T01_tem_05 = null;
+$T01_tem_09 = null;
+$T01_wid_01 = null;
+$T01_wid_05 = null;
+$T01_wid_09 = null;
+$T03_tem_01 = null;
+$T03_tem_05 = null;
+$T03_tem_09 = null;
+$T03_wid_01 = null;
+$T03_wid_05 = null;
+$T03_wid_09 = null;
+$T05_tem_01 = null;
+$T05_tem_05 = null;
+$T05_tem_09 = null;
+$T05_wid_01 = null;
+$T05_wid_05 = null;
+$T05_wid_09 = null;
+
 // ini_set('display_errors', '1');
 // error_reporting(E_ALL);
 
@@ -218,7 +237,7 @@ where Dyelot  IN (
 //$sql_machine = "select * from DyeMachines ORDER BY ID ASC";
 
 // var_dump($sql_machine);
-$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or \Config\PageRuntime\database_abort();
 
 $activation=0;
 $machine_num=0;
@@ -370,18 +389,18 @@ while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
             <!-- <div class="label-top">T07</div> -->
             
 
-            <div style='font-size:2.5vw'><?php echo $machine_activation['T01'];?>%</div>
+            <div style='font-size:2.5vw'><?php echo ($machine_activation['T01'] ?? '');?>%</div>
         </div>
         <div class="grid-item">
             <!-- <div class="label-top">T08</div> -->
             <br><br>
 
-            <div style='font-size:2.5vw'><?php echo $machine_activation['T03'];?>%</div>
+            <div style='font-size:2.5vw'><?php echo ($machine_activation['T03'] ?? '');?>%</div>
 
         </div>
         <div class="grid-item">
             <br><br>
     
-            <div style='font-size:2.5vw'><?php echo $machine_activation['T05'];?>%</div>
+            <div style='font-size:2.5vw'><?php echo ($machine_activation['T05'] ?? '');?>%</div>
 
         </div>

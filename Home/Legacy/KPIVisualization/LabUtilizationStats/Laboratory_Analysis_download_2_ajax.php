@@ -32,7 +32,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 檢查連接是否成功
 if (!$conn) {
-  die (print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 

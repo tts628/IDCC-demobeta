@@ -55,7 +55,7 @@ A.Machine = B.Machine
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 

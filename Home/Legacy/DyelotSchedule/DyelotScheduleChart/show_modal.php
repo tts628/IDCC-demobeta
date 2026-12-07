@@ -68,7 +68,7 @@ strlen($end_date) > 15){
 }
 
 $sql1="SELECT * from DyeMachines";
-$result_mach=\Config\SqlBridge\query($link,$sql1)or die("sql error:".\Config\SqlBridge\errors()); 
+$result_mach=\Config\SqlBridge\query($link,$sql1)or \Config\PageRuntime\database_abort(); 
 while ($row_mach=\Config\SqlBridge\fetch_array($result_mach)){
     //$today=date("2020-10-24");
     $today=date("Y_m-d");
@@ -170,7 +170,7 @@ while ($row_mach=\Config\SqlBridge\fetch_array($result_mach)){
         ,[State]
         ,[DeliveryTime] from DyeProduction where '$today' between CONVERT(varchar,StartTime ,23) and CONVERT(varchar,EndTime ,23)";
     }
-    $result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors());
+    $result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
         echo "
         <div class='card-deck'>
             <div class='card'>

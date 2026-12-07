@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -46,7 +46,7 @@ for ($i = 0; $i < 24; $i++) {
     } else {
         $sql = "select Water1Usage, Water2Usage, Water3Usage, Water4Usage from $factory WHERE Machine='$machine_name' AND StartTime>='$hour1' AND StartTime<='$hour2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Water1Usage_hour += $row['Water1Usage'];
         $Water2Usage_hour += $row['Water2Usage'];
@@ -96,7 +96,7 @@ for ($i = 1; $i <= 7; $i++) {
     } else {
         $sql = "select Water1Usage, Water2Usage, Water3Usage, Water4Usage from $factory WHERE Machine='$machine_name' AND StartTime>='$day1' AND StartTime<='$day2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Water1Usage_day += $row['Water1Usage'];
         $Water2Usage_day += $row['Water2Usage'];
@@ -152,7 +152,7 @@ for ($i = 1; $i <= $end_date; $i++) {
     } else {
         $sql = "select Water1Usage, Water2Usage, Water3Usage, Water4Usage from $factory WHERE Machine='$machine_name' AND StartTime>='$week1' AND StartTime<='$week2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Water1Usage_week += $row['Water1Usage'];
         $Water2Usage_week += $row['Water2Usage'];
@@ -231,7 +231,7 @@ for ($i = 1; $i < 13; $i++) {
     } else {
         $sql = "select  Water1Usage, Water2Usage, Water3Usage, Water4Usage from $factory WHERE Machine='$machine_name' AND StartTime>='$month1' AND StartTime<='$month2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Water1Usage_month += $row['Water1Usage'];
         $Water2Usage_month += $row['Water2Usage'];

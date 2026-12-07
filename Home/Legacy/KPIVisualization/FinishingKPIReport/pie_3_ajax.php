@@ -1,6 +1,11 @@
 <?php
+$alarm_array = [];
+$fix_array = [];
+$stop_array = [];
+$work_array = [];
+$name_array = [];
 /*
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 require_once('./common/database.php');
 $today_start = date("Y-m-d H:i:s", strtotime("-24 hours"));
@@ -364,7 +369,7 @@ echo json_encode($all_data_array);
 
 
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -575,7 +580,7 @@ where Dyelot  IN (
 //$sql_machine = "select * from DyeMachines ORDER BY ID ASC";
 
 // var_dump($sql_machine);
-$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . json_encode(\Config\SqlBridge\errors()));
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or \Config\PageRuntime\database_abort();
 
 $activation=0;
 $machine_num=0;
@@ -599,7 +604,7 @@ while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
 // //echo json_encode($activation);
 // $activation = '0';
 // }
-$activation=round($activation/$machine_num*100,2);
+$activation = $machine_num > 0 ? round($activation / $machine_num * 100, 2) : null;
 // var_dump(($machine_num));
 
 $all_data_array[] = array("chart_name" => 'bar4', "machine" => $name_array, "work" => $work_array, "stop" => $stop_array, "fix" => $fix_array, "alarm" => $alarm_array, "activation" => $activation);

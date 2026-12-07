@@ -168,13 +168,17 @@ $sql = "   SELECT DISTINCT [年]
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $data_title[] = $row['年'];
 }
+$years = array_values(array_filter($data_title, static fn($year)=>preg_match('/^\d{4}$/', (string)$year)));
+if(!$years){echo '<script>console.info("[IDCC] 尚無年度報表資料，請先同步或匯入資料。");</script>';exit;}
+$latestYear=(int)max($years);
+$data_title=array_map('strval', range($latestYear,$latestYear-4));
 $data_tabletitle = [
     "月份",
     $data_title[4],
@@ -223,7 +227,7 @@ END
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 // $data_gate = array();
 // $data_piechart= array();

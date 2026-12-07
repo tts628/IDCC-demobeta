@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -39,7 +39,7 @@ $result = \Config\SqlBridge\query($link, $sql, array(), array("Scrollable" => SQ
 
 if ($result === false) {
     // 查询执行失败，打印错误信息
-    die( print_r( \Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $num = \Config\SqlBridge\num_rows($result);//生產缸數

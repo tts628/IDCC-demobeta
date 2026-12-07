@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -40,7 +40,7 @@ for ($i = 1; $i <= 7; $i++) {
     }
     $result = \Config\SqlBridge\query($link, $sql);
     if ($result === false) {
-        die("SQL error: " . print_r(\Config\SqlBridge\errors(), true));
+        \Config\PageRuntime\database_abort();
     }
 
     while ($row = \Config\SqlBridge\fetch_array($result)) {
@@ -68,7 +68,7 @@ for ($i = 1; $i <= $end_date; $i++) {
     } else {
         $sql = "select TotalWeight from $factory WHERE Machine='$machine_name' AND StartTime>='$week1' AND StartTime<='$week2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die(json_encode(\Config\SqlBridge\errors()));
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $TotalWeight_week += $row['TotalWeight'];
     }
@@ -104,7 +104,7 @@ for ($i = 1; $i < 13; $i++) {
     } else {
         $sql = "select TotalWeight from $factory WHERE Machine='$machine_name' AND StartTime>='$month1' AND StartTime<='$month2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $TotalWeight_month += $row['TotalWeight'];
     }

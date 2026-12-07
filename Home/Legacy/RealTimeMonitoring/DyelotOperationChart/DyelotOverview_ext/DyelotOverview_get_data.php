@@ -17,29 +17,26 @@ function Writecsv($filename, $data){
     fclose($f);
 }
 function Readcsv($filename){
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if(!isset($readData)){
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 
 $sql = "SELECT * FROM dbo.DyeMachines ORDER BY Name";
 $stmt = \Config\SqlBridge\query( $link, $sql );
+if($stmt===false)\Config\PageRuntime\database_abort();
+$data=[];
 while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     if($rows["Dyelot"] == ""){
         $data[] = [
             $rows["Name"],
             substr((string)$rows["MainTemperature"],0,-1) . "." . substr((string)$rows["MainTemperature"],-1) . "°C",
-            ""
+            "", "", "", "", ""
         ];
     }
     else{
@@ -151,10 +148,10 @@ while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         
         // 下一工單背景顏色設定完成
 
-        $rows["DyelotStartTime"]->modify('+7 hours');
-        $rows["DyelotEndTime"]->modify('+7 hours');
-        $rows["Dyelot1StartTime"]->modify('+7 hours');
-        $rows["Dyelot1EndTime"]->modify('+7 hours');
+        $rows["DyelotStartTime"] = \Config\PageRuntime\modify_date($rows["DyelotStartTime"] ?? null, '+7 hours');
+        $rows["DyelotEndTime"] = \Config\PageRuntime\modify_date($rows["DyelotEndTime"] ?? null, '+7 hours');
+        $rows["Dyelot1StartTime"] = \Config\PageRuntime\modify_date($rows["Dyelot1StartTime"] ?? null, '+7 hours');
+        $rows["Dyelot1EndTime"] = \Config\PageRuntime\modify_date($rows["Dyelot1EndTime"] ?? null, '+7 hours');
 
         $data[] = [
             $rows["Name"],
@@ -162,24 +159,24 @@ while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
             $rows["Program"] ?? '',
             $rows["Step"] ?? '',
             $rows["ActiveAlarms"] ?? '',
-            $rows["DyelotEndTime"]->format('Y-m-d H:i:s'),
+            \Config\PageRuntime\format_date($rows["DyelotEndTime"] ?? null, 'Y-m-d H:i:s'),
             // $rows["DyelotEndTime"]->modify('+7 hours')->format('Y-m-d H:i:s'),
             $rows["Dyelot"],
             $color,
             $rows["DyelotProgramUsed"] ?? '',
-            $rows["DyelotStartTime"]->format('m-d H:i'),
+            \Config\PageRuntime\format_date($rows["DyelotStartTime"] ?? null, 'm-d H:i'),
             // $rows["DyelotStartTime"]->modify('+7 hours')->format('Y-m-d H:i'),
 
-            $rows["DyelotEndTime"]->format('m-d H:i'),
+            \Config\PageRuntime\format_date($rows["DyelotEndTime"] ?? null, 'm-d H:i'),
             // $rows["DyelotEndTime"]->modify('+7 hours')->format('Y-m-d H:i'),
 
             $rows["Dyelot1"] ?? '',
             $next_color ?? '',
             $rows["Dyelot1ProgramUsed"] ?? '',
-            $rows["Dyelot1StartTime"]->format('m-d H:i'),
+            \Config\PageRuntime\format_date($rows["Dyelot1StartTime"] ?? null, 'm-d H:i'),
             // $rows["Dyelot1StartTime"]->modify('+7 hours')->format('Y-m-d H:i'),
 
-            $rows["Dyelot1EndTime"]->format('m-d H:i'),
+            \Config\PageRuntime\format_date($rows["Dyelot1EndTime"] ?? null, 'm-d H:i'),
             // $rows["Dyelot1EndTime"]->modify('+7 hours')->format('Y-m-d H:i'),
 
             $textcolor,
@@ -187,7 +184,6 @@ while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
         ];
     }
 }
-var_dump($data);
 Writecsv("DyelotOverview_data.csv",$data);
 Writecsv("DyelotOverview_check_update.csv",[[1]]);
 ?>

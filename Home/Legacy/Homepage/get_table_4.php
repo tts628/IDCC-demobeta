@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -9,7 +9,7 @@ $dbMapper = new DbMapper();
 $link = $dbMapper->getLink(['IDCC']);
 
 $sql_machine = "select Name,Note from DyeMachines ORDER BY ID ASC";
-$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or \Config\PageRuntime\database_abort();
 while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     $machine = $row_machine['Name'];
 
@@ -28,7 +28,7 @@ while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     if ($num > 0) {
         while ($row = \Config\SqlBridge\fetch_array($result)) {
             $description = $row['Description'];
-            $create_date = ($row['CreateDate']->format('Y-m-d H:i:s'));
+            $create_date = (\Config\PageRuntime\format_date($row['CreateDate'] ?? null, 'Y-m-d H:i:s'));
             $state = $row['IdccEventType'];
 
         }

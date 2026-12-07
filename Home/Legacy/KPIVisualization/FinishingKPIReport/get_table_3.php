@@ -1,5 +1,6 @@
 <?php
-ini_set('display_errors', '1');
+$table_arr=[];
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -68,7 +69,7 @@ RowNumber = 1
 ORDER BY
 Machine";
 
-$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die ("sql error" . \Config\SqlBridge\errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or \Config\PageRuntime\database_abort();
 while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
     if ($row_machine['MachineSpeed'] >= 10)
         $state = 4;

@@ -157,7 +157,7 @@ order by LogTimeStamp desc
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 $temperature = array();
@@ -286,7 +286,7 @@ order by LogTimeStamp desc
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {

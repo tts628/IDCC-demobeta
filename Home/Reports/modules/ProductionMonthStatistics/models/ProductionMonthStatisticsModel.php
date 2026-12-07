@@ -42,7 +42,7 @@ class ProductionMonthStatisticsModel
             if (!\Config\SqlBridge\execute($productionStatisticsStmt)) {
                 // Handle invalid sql execution
                 \Config\SqlBridge\close($conn);
-                var_dump(\Config\SqlBridge\errors());
+                \Config\PageRuntime\debug(\Config\SqlBridge\errors());
                 throw new Exception('SQL SRV ERROR');
             }
 

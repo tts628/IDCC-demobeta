@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -27,7 +27,7 @@ FROM [LabProduction]
 where EndTime >= '$today_start' and EndTime <= '$today_end'
 and [Name] <> 'test'";
 
-$result_quantity = \Config\SqlBridge\query($link, $sql_quantity) or die("sql error" . \Config\SqlBridge\errors());
+$result_quantity = \Config\SqlBridge\query($link, $sql_quantity) or \Config\PageRuntime\database_abort();
 
 //$num = sqlsrv_num_rows($result);
 $quantity_total = 0;
@@ -45,7 +45,7 @@ while ($row_quantity = \Config\SqlBridge\fetch_array($result_quantity)) {
 
 $sql_reconsider = "select COUNT(*) AS reconsider from LabProduction where EndTime >= '$today_start' and EndTime <= '$today_end' and ExportCode<>'' GROUP BY Dyelot ";
 
-$result_reconsider = \Config\SqlBridge\query($link, $sql_reconsider) or die("sql error" . \Config\SqlBridge\errors());
+$result_reconsider = \Config\SqlBridge\query($link, $sql_reconsider) or \Config\PageRuntime\database_abort();
 
 //$num = sqlsrv_num_rows($result);
 $reconsider_total = 0;
@@ -59,7 +59,7 @@ while ($row_reconsider = \Config\SqlBridge\fetch_array($result_reconsider)) {
 
 $sql_confirm = "select COUNT(*) AS confirm from LabProduction where EndTime >= '$today_start' and EndTime <= '$today_end' and ExportCode='' GROUP BY Dyelot , ShotNo , ExportCode ";
 
-$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or die("sql error" . \Config\SqlBridge\errors());
+$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or \Config\PageRuntime\database_abort();
 
 //$num = sqlsrv_num_rows($result);
 $confirm_total = 0;
@@ -92,7 +92,7 @@ SELECT [Machine],
   
   ";
 
-$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or die("sql error" . \Config\SqlBridge\errors());
+$result_confirm = \Config\SqlBridge\query($link, $sql_confirm) or \Config\PageRuntime\database_abort();
 
 //$num = sqlsrv_num_rows($result);
 $confirm_total = 0;

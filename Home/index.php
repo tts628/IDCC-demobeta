@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 $rootPath = $_SERVER['DOCUMENT_ROOT'];
 $clientRoot = explode('/', $_SERVER["REQUEST_URI"])[1];
 

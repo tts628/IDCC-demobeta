@@ -209,7 +209,7 @@ if($machines=='DyeMachines'){
         $note= $data1['Note'];
         $t5 = $data1['StartTemperature']/10;
         $t1 = sprintf('%.1f', (float)$t5);
-        $time1 = $data1['StartTime']->format('U');
+        $time1 = \Config\PageRuntime\format_date($data1['StartTime'] ?? null, 'U');
         $time2=$time1.'000';
         $line_array[] = array("x"=>(int)$time2,"y"=>floatval($t5),"z"=>$note,"dye"=>$dye);
     }
@@ -288,7 +288,7 @@ if($machines=='FinishMachines'){
         $t14=$data5['StartTemperature4'];
         $t15=$data5['StartTemperature5'];
         $t16=$data5['StartTemperature6'];
-        $time4 = $data5['StartTime']->format('U');
+        $time4 = \Config\PageRuntime\format_date($data5['StartTime'] ?? null, 'U');
         $time3=$time4.'000';
         $lobt1_array[]=array("x" =>(int)$time3,"y" =>floatval($t11),"job"=>$job11,"note1"=>$note1);
         $lobt2_array[]=array("x" =>(int)$time3,"y" =>floatval($t12),"job"=>$job11,"note1"=>$note1);
@@ -399,7 +399,7 @@ if($machines=='DispenserMachines') {
         $sql00 = "SELECT TOP 1 * FROM DispenserProduction WHERE (DispenseSeconds > 0) ORDER BY StartTime DESC";
         $result00 = \Config\SqlBridge\query($link, $sql00);
         while ($data8 = \Config\SqlBridge\fetch_array($result00)) {
-            $day1=$data8['StartTime']->format('U');
+            $day1=\Config\PageRuntime\format_date($data8['StartTime'] ?? null, 'U');
             $day=date("Y-m-d",$day1);
         }
         if($i<10){
@@ -411,7 +411,7 @@ if($machines=='DispenserMachines') {
         }
         $sql0="select * from DispenserProduction WHERE Dispenser LIKE ? AND (DispenseSeconds > 0) AND StartTime>='$hour1' AND StartTime<='$hour2'";
         $params5 = array("%${name}%");
-        $result0=\Config\SqlBridge\query($link,$sql0,$params5, array(), array("Scrollable" => 'static'))or die("sql error".\Config\SqlBridge\errors());
+        $result0=\Config\SqlBridge\query($link,$sql0,$params5, array(), array("Scrollable" => 'static'))or \Config\PageRuntime\database_abort();
         $data7=\Config\SqlBridge\num_rows($result0);
         $hour += $data7;
         $hour3=date('H',strtotime('+1 hour', strtotime($hour1)));

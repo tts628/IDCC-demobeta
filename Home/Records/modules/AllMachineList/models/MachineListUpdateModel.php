@@ -158,10 +158,6 @@ class MachineListUpdateModel
         } catch (Exception $e) {
             // Handle errors appropriately
             $PDOconn->rollBack();
-            var_dump($machineTypeUpdateSql);
-            var_dump($machineTypeParams);
-            var_dump($machineListUpdateSql);
-            var_dump($machineListParams);
             return json_encode('Error: ' . $e->getMessage());
         }
     }

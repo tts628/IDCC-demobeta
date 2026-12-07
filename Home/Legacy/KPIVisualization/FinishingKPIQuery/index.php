@@ -6,7 +6,7 @@ $lang->load("menu");
 $lang->load("finishing");
 
 
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 ?>
 <!doctype html>
@@ -77,13 +77,13 @@ error_reporting(E_ALL);
                                 $link = $dbMapper->getLink(['IDCC']);
 
                                 $sql_top = "select TOP 1 Name from FinishMachines  order by Name ASC ";
-                                $result_top = \Config\SqlBridge\query($link, $sql_top) or die("sql error" . \Config\SqlBridge\errors());
+                                $result_top = \Config\SqlBridge\query($link, $sql_top) or \Config\PageRuntime\database_abort();
                                 $row_top = \Config\SqlBridge\fetch_array($result_top);
                                 $first_machine = $row_top['Name'] ?? '';
                                 echo ' <option value=' . $first_machine . '>' . $first_machine . '</option>';
 
                                 $sql = "select Name from FinishMachines where Name !='$first_machine' order by Name ASC ";
-                                $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+                                $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
                                 while ($row = \Config\SqlBridge\fetch_array($result)) {
                                     echo "<option value=" . $row["Name"] . ">" . $row["Name"] . "</option>";
                                 }

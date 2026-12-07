@@ -12,19 +12,14 @@ function Writecsv($filename, $data){
     fclose($f);
 }
 function Readcsv($filename){
-    //fetching data from local csv
+    $fallback = preg_match('/flag|MaxTimeLog/i', $filename) ? [[0, 0]] : [];
+    if(!is_file($filename))return $fallback;
     $f = fopen($filename, 'r');
-    if ($f === false) {
-        die('Cannot raed the file ' . $filename);
-    }
-    while (($row = fgetcsv($f)) !== false) {
-        $readData[] = $row;
-    }
-    fclose($f);
-    if(!isset($readData)){
-        $readData = [[0]];
-    }
-    return $readData;
+    if($f===false)throw new RuntimeException('CACHE_READ_FAILED');
+    $readData=[];
+    try { while(($row=fgetcsv($f))!==false)$readData[]=$row; }
+    finally { fclose($f); }
+    return $readData ?: $fallback;
 }
 
 date_default_timezone_set('Asia/Taipei');
@@ -46,10 +41,10 @@ ORDER BY StartTime DESC";
 $stmt = \Config\SqlBridge\query( $link, $sql );
 while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
     if($rows["StartTime"] == NULL){
-        $StartTime = $rows["EndTime"] -> format("Y-m-d H:i:s");
+        $StartTime = \Config\PageRuntime\format_date($rows["EndTime"] ?? null, "Y-m-d H:i:s");
     }
     else{
-        $StartTime = $rows["StartTime"] -> format("Y-m-d H:i:s");
+        $StartTime = \Config\PageRuntime\format_date($rows["StartTime"] ?? null, "Y-m-d H:i:s");
     }
     $data[] = [
         $rows["Destination"],
@@ -73,11 +68,11 @@ if($i < 30){
     ORDER BY StartTime DESC";
     $stmt = \Config\SqlBridge\query( $link, $sql );
     while(($rows = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC))){
-        if($rows["StartTime"] -> format("Y-m-d H:i:s") == "NULL"){
-            $StartTime = $rows["EndTime"] -> format("Y-m-d H:i:s");
+        if(\Config\PageRuntime\format_date($rows["StartTime"] ?? null, "Y-m-d H:i:s") == "NULL"){
+            $StartTime = \Config\PageRuntime\format_date($rows["EndTime"] ?? null, "Y-m-d H:i:s");
         }
         else{
-            $StartTime = $rows["StartTime"] -> format("Y-m-d H:i:s");
+            $StartTime = \Config\PageRuntime\format_date($rows["StartTime"] ?? null, "Y-m-d H:i:s");
         }
         $data[] = [
             $rows["Destination"],
@@ -93,6 +88,7 @@ if($i < 30){
     }
 }
 
+$data = $data ?? [];
 //data process
 $todayErr = 0;
 foreach($data as $key => $element){
@@ -189,7 +185,7 @@ if(($lastDate[0])[0] <= $today){
             $rows["TargetGrams"],
             abs($rows["DispenseError"]),
             $rows["ProductType"],
-            $rows["EndTime"] -> format("Y-m-d H:i:s")
+            \Config\PageRuntime\format_date($rows["EndTime"] ?? null, "Y-m-d H:i:s")
         ];
     }
 

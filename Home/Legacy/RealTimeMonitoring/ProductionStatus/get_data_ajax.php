@@ -29,7 +29,7 @@ FROM [FinishMachines]
 $stmt = \Config\SqlBridge\query($link, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $data_Name = array();
@@ -73,7 +73,7 @@ WHERE [Name] = '$machine_name'
 $stmt = \Config\SqlBridge\query($link, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 

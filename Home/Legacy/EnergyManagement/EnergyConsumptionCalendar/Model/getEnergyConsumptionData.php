@@ -91,8 +91,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $query = \Config\SqlBridge\query($link, $sql);
     
     if ($query === false) {
-        var_dump(\Config\SqlBridge\errors());
-        die("Error executing the query: " . \Config\SqlBridge\errors());
+        \Config\PageRuntime\debug(\Config\SqlBridge\errors());
+        \Config\PageRuntime\database_abort();
     }
     
     $data = $monthlyData = array();

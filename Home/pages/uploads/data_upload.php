@@ -1,6 +1,6 @@
 <?php
 // data_upload.php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 

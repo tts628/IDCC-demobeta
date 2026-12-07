@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace Config\SqlBridge;
+require_once __DIR__.'/PageRuntime.php';
 
 // SQLSRV numeric values are documented constants; keep CLI tests independent of the extension.
 (static function(){foreach(['SQLSRV_FETCH_NUMERIC'=>1,'SQLSRV_FETCH_ASSOC'=>2,'SQLSRV_FETCH_BOTH'=>3,'SQLSRV_SCROLL_NEXT'=>1,'SQLSRV_CURSOR_KEYSET'=>'keyset','SQLSRV_CURSOR_STATIC'=>'static','SQLSRV_CURSOR_CLIENT_BUFFERED'=>'buffered','SQLSRV_CURSOR_FORWARD'=>'forward','SQLSRV_ERR_ALL'=>0,'SQLSRV_ERR_ERRORS'=>1,'SQLSRV_ERR_WARNINGS'=>2]as$name=>$value)if(!defined($name))define($name,$value);})();

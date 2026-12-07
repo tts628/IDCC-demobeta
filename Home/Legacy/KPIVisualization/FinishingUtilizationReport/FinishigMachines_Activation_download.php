@@ -9,8 +9,6 @@ function getTableName_v1($selectedOption, $selectedOption_machine_number)
     $selectedOption_machine_number_prefix = substr($selectedOption_machine_number, 0, 3);
     $tableName = '';
     // Debugging information
-    var_dump($selectedOption);
-    var_dump($selectedOption_machine_number_prefix);
     switch ($selectedOption) {
         case "定型":
             $tableName = '[FinishMachines_Stenter_Machine_' . $selectedOption_machine_number_prefix . ']';
@@ -281,7 +279,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 处理数据库连接错误
 if ($conn === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 //GET數據
@@ -314,7 +312,7 @@ $sqlquery = SQLQuery($selectedOption, $table_name, $selectedOption_machine_numbe
 // sql查詢
 $stmt = \Config\SqlBridge\query($conn, $sqlquery);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 //var_dump($sqlquery);
 

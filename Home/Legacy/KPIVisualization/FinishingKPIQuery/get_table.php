@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -40,7 +40,7 @@ if (
 //$machine_name = 'A01';
 
 $sql_machine = "select * from FinishMachines where Name='$machine_name' ORDER BY ID ASC";
-$result_machine = \Config\SqlBridge\query($link, $sql_machine) or die("sql error" . \Config\SqlBridge\errors());
+$result_machine = \Config\SqlBridge\query($link, $sql_machine) or \Config\PageRuntime\database_abort();
 while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
 
     $note = $row_machine['Note'];
@@ -58,7 +58,7 @@ while ($row_machine = \Config\SqlBridge\fetch_array($result_machine)) {
 
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $description = $row['Description'];
-        $create_date = ($row['CreateDate']->format('Y-m-d H:i:s'));
+        $create_date = (\Config\PageRuntime\format_date($row['CreateDate'] ?? null, 'Y-m-d H:i:s'));
         $state = $row['IdccEventType'];
         $table_arr[] = array('name' => $machine_name, 'description' => $description, 'note' => $note, 'date' => $create_date, 'state' => $state);
 

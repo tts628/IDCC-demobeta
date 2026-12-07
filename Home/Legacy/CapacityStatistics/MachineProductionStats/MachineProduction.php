@@ -75,21 +75,21 @@ OFFSET 18 ROWS FETCH NEXT 18 ROWS ONLY";
 $params = array($this_month, $today, $yesterday, $today);
 $stmt_1 = \Config\SqlBridge\prepare($link, $sql_1, $params);
 if (!$stmt_1) {
-    var_dump(\Config\SqlBridge\errors());
+    \Config\PageRuntime\debug(\Config\SqlBridge\errors());
     die();
 }
 if (!\Config\SqlBridge\execute($stmt_1)) {
-    var_dump(\Config\SqlBridge\errors());
+    \Config\PageRuntime\debug(\Config\SqlBridge\errors());
     die();
 }
 
 $stmt_2 = \Config\SqlBridge\prepare($link, $sql_2, $params);
 if (!$stmt_2) {
-    var_dump(\Config\SqlBridge\errors());
+    \Config\PageRuntime\debug(\Config\SqlBridge\errors());
     die();
 }
 if (!\Config\SqlBridge\execute($stmt_2)) {
-    var_dump(\Config\SqlBridge\errors());
+    \Config\PageRuntime\debug(\Config\SqlBridge\errors());
     die();
 }
 ?>

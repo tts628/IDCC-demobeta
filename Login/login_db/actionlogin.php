@@ -1,5 +1,5 @@
 <?php \Config\SqlBridge\start_session();
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 date_default_timezone_set("Asia/Taipei");
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -69,7 +69,7 @@ if (
 $sql1 = "select * from member where [user]='$user' AND status ='1'";
 $params = array();
 $options = array("Scrollable" => SQLSRV_CURSOR_KEYSET);
-$result1 = \Config\SqlBridge\query($link, $sql1, $params, $options) or die("sql error" . \Config\SqlBridge\errors());
+$result1 = \Config\SqlBridge\query($link, $sql1, $params, $options) or \Config\PageRuntime\database_abort();
 $num1 = \Config\SqlBridge\num_rows($result1);
 //echo $num1;
 //echo $_SESSION['user'];
@@ -84,7 +84,7 @@ if ($num1 < 1) {
     //判斷session是否已啟動
     if ($_SESSION["login_limit"] < 0) {
         $sql = "SELECT * FROM login WHERE account ='$user' and login_status ='2'  ORDER BY insertime DESC";
-        $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+        $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
         $row = \Config\SqlBridge\fetch_array($result);
         $lastLogin=$row[3]??null;
         $newDate=$lastLogin instanceof DateTimeInterface?$lastLogin->format('Y-m-d H:i:s'):null;
@@ -114,7 +114,7 @@ if ($num1 < 1) {
                 $sql2 = "select * from member where [user]='$user' AND pw ='$pw_en'";
                 $params1 = array();
                 $options1 = array("Scrollable" => SQLSRV_CURSOR_KEYSET);
-                $result2 = \Config\SqlBridge\query($link, $sql2, $params1, $options1) or die("sql error" . \Config\SqlBridge\errors());
+                $result2 = \Config\SqlBridge\query($link, $sql2, $params1, $options1) or \Config\PageRuntime\database_abort();
                 $row2 = \Config\SqlBridge\fetch_array($result2);
                 $num = \Config\SqlBridge\num_rows($result2);
                 $position = $row2[7];
@@ -145,7 +145,7 @@ if ($num1 < 1) {
             echo json_encode(["error" => "驗證碼未輸入!"]);
         }
         $sql4 = "INSERT INTO login (account,login_status)  VALUES ('$user','$login_status')";
-        $result4 = \Config\SqlBridge\query($link, $sql4) or die("sql error" . \Config\SqlBridge\errors());
+        $result4 = \Config\SqlBridge\query($link, $sql4) or \Config\PageRuntime\database_abort();
     }
 }
 ?>

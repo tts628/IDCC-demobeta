@@ -141,14 +141,11 @@ font-size: 20px !important;
     }
 </style>
 <?php
-$file = fopen('no5.csv', 'r'); // 開啟CSV檔案
 $datatitle = [];
-$i = 0;
-while (($row = fgetcsv($file)) !== false) {
-    $datatitle = $row;
-    break;
+if(is_file('no5.csv')){
+    $file = fopen('no5.csv', 'r');
+    if($file!==false){$datatitle=fgetcsv($file) ?: [];fclose($file);}
 }
-fclose($file);
 // var_dump($datatitle);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -176,7 +173,7 @@ ORDER BY ROUND(SUM(TRY_CAST(REPLACE([異常數量], ',', '') AS FLOAT)),2) DESC
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
@@ -194,7 +191,7 @@ $sql = "
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     //$data_piechart[] = array("name"=>$row['區域別'], "num"=>$row['total']); // 将查询结果保存到数组中

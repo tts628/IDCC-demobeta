@@ -40,7 +40,7 @@ where [Name] in $selectedOption_machine_number
 ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 if ($stmt === false) {
-  die(print_r(\Config\SqlBridge\errors(), true));
+  \Config\PageRuntime\database_abort();
 }
 
 $temperature = array();
@@ -69,8 +69,6 @@ foreach ($dataArray as $item) {
     $value = trim($value);
     // 将键值对添加到关联数组
     $resultArray[$key] = $value;
-    var_dump($key);
-    var_dump($value);
 }
 
 \Config\SqlBridge\close($conn);

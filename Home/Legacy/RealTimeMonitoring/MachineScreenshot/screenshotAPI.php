@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
 use Config\DbMapper;
 

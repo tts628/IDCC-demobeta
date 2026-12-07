@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 require_once __DIR__ . '/../../../common/language/language.php';
 $lang = new Language();
 $lang->load("header");

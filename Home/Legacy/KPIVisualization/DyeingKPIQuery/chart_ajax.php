@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -102,7 +102,7 @@ for ($i = 1; $i <= 7; $i++) {
 
     $sql = "select * from DyeProduction WHERE Machine = '$machine_name' AND StartTime < '$day2' AND EndTime > '$day1' order by StartTime asc";
 
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $data_work = 0;
 
@@ -111,11 +111,11 @@ for ($i = 1; $i <= 7; $i++) {
 //        $Dyelot = $row['Dyelot'];
 
         //  工單開始時間
-        $DyelotStartTime = ($row['StartTime']->format('Y-m-d H:i:s'));
+        $DyelotStartTime = (\Config\PageRuntime\format_date($row['StartTime'] ?? null, 'Y-m-d H:i:s'));
         $DyelotStartTime_minus = strtotime($DyelotStartTime);
 
         //  工單結束時間
-        $DyelotEndTime = ($row['EndTime']->format('Y-m-d H:i:s'));
+        $DyelotEndTime = (\Config\PageRuntime\format_date($row['EndTime'] ?? null, 'Y-m-d H:i:s'));
         $DyelotEndTime_minus = strtotime($DyelotEndTime);
         // 狀態1 這小時一開始就有運作
         if ($DyelotStartTime <= $day1) {
@@ -236,7 +236,7 @@ for ($i = 1; $i <= 7; $i++) {
 //                        $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
 //                        $create_alarm_minus = strtotime($create_alarm);
 
-                    $finish_alarm = ($row_alarm['FinishDate']->format('Y-m-d H:i:s'));
+                    $finish_alarm = (\Config\PageRuntime\format_date($row_alarm['FinishDate'] ?? null, 'Y-m-d H:i:s'));
                     $finish_alarm_minus = strtotime($finish_alarm);
 
                     $data_alarm = (($finish_alarm_minus - $day1_minus) / 3600); //60s*60min /小時
@@ -250,7 +250,7 @@ for ($i = 1; $i <= 7; $i++) {
                 }
                 //                    從中間到之後
                 if ($row_alarm['CreateDate'] > $day1 && $row_alarm['CreateDate'] < $day2 && $row_alarm['FinishDate'] >= $day2) {
-                    $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
+                    $create_alarm = (\Config\PageRuntime\format_date($row_alarm['CreateDate'] ?? null, 'Y-m-d H:i:s'));
                     $create_alarm_minus = strtotime($create_alarm);
 
                     $data_alarm = (($day2_minus - $create_alarm_minus) / 3600); //60s*60min /小時
@@ -258,20 +258,20 @@ for ($i = 1; $i <= 7; $i++) {
                 }
                 //                    從中間到中間
                 if ($row_alarm['CreateDate'] > $day1 && $row_alarm['CreateDate'] < $day2 && $row_alarm['FinishDate'] < $day2) {
-                    $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
+                    $create_alarm = (\Config\PageRuntime\format_date($row_alarm['CreateDate'] ?? null, 'Y-m-d H:i:s'));
                     $create_alarm_minus = strtotime($create_alarm);
 
-                    $finish_alarm = ($row_alarm['FinishDate']->format('Y-m-d H:i:s'));
+                    $finish_alarm = (\Config\PageRuntime\format_date($row_alarm['FinishDate'] ?? null, 'Y-m-d H:i:s'));
                     $finish_alarm_minus = strtotime($finish_alarm);
 
                     $data_alarm = (($finish_alarm_minus - $day1_minus) / 3600); //60s*60min /小時
                     $data_alarm_total = $data_alarm_total + $data_alarm;
                 }
                 else {
-                    $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
+                    $create_alarm = (\Config\PageRuntime\format_date($row_alarm['CreateDate'] ?? null, 'Y-m-d H:i:s'));
                     $create_alarm_minus = strtotime($create_alarm);
 
-                    $finish_alarm = ($row_alarm['FinishDate']->format('Y-m-d H:i:s'));
+                    $finish_alarm = (\Config\PageRuntime\format_date($row_alarm['FinishDate'] ?? null, 'Y-m-d H:i:s'));
                     $finish_alarm_minus = strtotime($finish_alarm);
 
                 }
@@ -303,7 +303,7 @@ for ($i = 1; $i <= 7; $i++) {
 //                        $create_alarm = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
 //                        $create_alarm_minus = strtotime($create_alarm);
 
-                    $finish_fix = ($row_fix['FinishDate']->format('Y-m-d H:i:s'));
+                    $finish_fix = (\Config\PageRuntime\format_date($row_fix['FinishDate'] ?? null, 'Y-m-d H:i:s'));
                     $finish_fix_minus = strtotime($finish_fix);
 
                     $data_fix = (($finish_fix_minus - $day1_minus) / 3600); //60s*60min /小時
@@ -317,7 +317,7 @@ for ($i = 1; $i <= 7; $i++) {
                 }
                 //                    從中間到之後
                 if ($row_fix['CreateDate'] > $day1 && $row_fix['CreateDate'] < $day2 && $row_fix['FinishDate'] >= $day2) {
-                    $create_fix = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
+                    $create_fix = (\Config\PageRuntime\format_date($row_alarm['CreateDate'] ?? null, 'Y-m-d H:i:s'));
                     $create_alarm_minus = strtotime($create_fix);
 
                     $data_fix = (($day2_minus - $create_alarm_minus) / 3600); //60s*60min /小時
@@ -325,10 +325,10 @@ for ($i = 1; $i <= 7; $i++) {
                 }
                 //                    從中間到中間
                 if ($row_fix['CreateDate'] > $day1 && $row_fix['CreateDate'] < $day2 && $row_fix['FinishDate'] < $day2) {
-                    $create_fix = ($row_alarm['CreateDate']->format('Y-m-d H:i:s'));
+                    $create_fix = (\Config\PageRuntime\format_date($row_alarm['CreateDate'] ?? null, 'Y-m-d H:i:s'));
                     $create_alarm_minus = strtotime($create_fix);
 
-                    $finish_fix = ($row_fix['FinishDate']->format('Y-m-d H:i:s'));
+                    $finish_fix = (\Config\PageRuntime\format_date($row_fix['FinishDate'] ?? null, 'Y-m-d H:i:s'));
                     $finish_fix_minus = strtotime($finish_fix);
 
                     $data_fix = (($finish_fix_minus - $day1_minus) / 3600); //60s*60min /小時

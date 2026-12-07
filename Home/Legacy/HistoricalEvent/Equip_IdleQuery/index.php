@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 $rootPath = $_SERVER['DOCUMENT_ROOT'];
 require_once($rootPath . "/common/language/language.php");
 $lang = new Language();

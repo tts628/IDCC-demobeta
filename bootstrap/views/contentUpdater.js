@@ -699,7 +699,6 @@ export async function languageLoader(pageName) {
 }
 
 function contentLanguageUpdate(languagePhrases) {
-	console.log(languagePhrases);
 	Object.entries(languagePhrases).forEach(([key, value]) => {
 		const $el = $(`#${key}`);
 		if ($el.length) {
@@ -721,14 +720,11 @@ function sidebarEdgeLanguage(languagePack) {
 	if (currentLanguage === "en-us") {
 		$(".upload-db-btn").css("transform", "translateX(-20px)");
 		$(".upload-db-btn").data("translated", true); // mark it
-	} else if (
-		currentLanguage === "zh-tw" &&
-		$(".upload-db-btn").data("translated")
-	) {
+	} else if (currentLanguage === "zh-tw") {
 		$(".upload-db-btn").css("transform", "translateX(0px)");
 		$(".upload-db-btn").data("translated", false); // mark it
 	} else {
-		console.warn("could not adjust sidebar styling due to unkown language");
+		console.warn("could not adjust sidebar styling due to unknown language");
 	}
 }
 

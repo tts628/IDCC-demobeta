@@ -11,7 +11,7 @@ $link = $dbMapper->getLink(['IDCC']);
 
 
 $sql1="SELECT * from DyeMachines";
-$result_mach=\Config\SqlBridge\query($link,$sql1)or die("sql error:".\Config\SqlBridge\errors()); 
+$result_mach=\Config\SqlBridge\query($link,$sql1)or \Config\PageRuntime\database_abort(); 
 while ($row_mach=\Config\SqlBridge\fetch_array($result_mach)) {
 $data[]=
         array(
@@ -74,7 +74,7 @@ $sql="SELECT
       ,[DeliveryTime]
       
        from DyeProduction WHERE StartTime BETWEEN '$start_date' AND '$end_date'";
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error:".\Config\SqlBridge\errors()); 
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort(); 
    while ($row=\Config\SqlBridge\fetch_array($result)) {
     $Date_List_1=date_format($row['StartTime'],"Y-m-d H:i:s");
     $Date_List_2=date_format($row['EndTime'],"Y-m-d H:i:s");

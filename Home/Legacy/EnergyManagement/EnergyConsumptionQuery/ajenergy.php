@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -43,7 +43,7 @@ for ($i = 0; $i < 24; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$hour1' AND StartTime<='$hour2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_hour += $row['PowerUsage'];
         $SteamUsage_hour += $row['SteamUsage'];
@@ -87,7 +87,7 @@ for ($i = 1; $i <= 7; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$day1' AND StartTime<='$day2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_day += $row['PowerUsage'];
         $SteamUsage_day += $row['SteamUsage'];
@@ -137,7 +137,7 @@ for ($i = 1; $i <= $end_date; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$week1' AND StartTime<='$week2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_week += $row['PowerUsage'];
         $SteamUsage_week += $row['SteamUsage'];
@@ -205,7 +205,7 @@ for ($i = 1; $i < 13; $i++) {
     } else {
         $sql = "select PowerUsage,SteamUsage,WaterUsage from $factory WHERE Machine='$machine_name' AND StartTime>='$month1' AND StartTime<='$month2'";
     }
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $PowerUsage_month += $row['PowerUsage'];
         $SteamUsage_month += $row['SteamUsage'];

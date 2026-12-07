@@ -241,14 +241,14 @@ strlen($number) > 15){
 $sql = "select * from member where [user] ='$user' AND status!='4'";//查詢整個表單
 $params = array();
 $options =  array( "Scrollable" => SQLSRV_CURSOR_KEYSET );
-$result = \Config\SqlBridge\query($link ,$sql, $params, $options)or die("sql error".\Config\SqlBridge\errors());
+$result = \Config\SqlBridge\query($link ,$sql, $params, $options)or \Config\PageRuntime\database_abort();
 $num=\Config\SqlBridge\num_rows($result);
 
 
 
 if($num==0){
     $sql1 = "INSERT INTO member ([user], pw, pw1, name, email, number,position, pos_num, status) VALUES ('$user','$pw_en','$pw1_en','$name','$email','$number','$position','$pos_num','2')";
-    $query=\Config\SqlBridge\query($link,$sql1)or die("sql error".\Config\SqlBridge\errors());
+    $query=\Config\SqlBridge\query($link,$sql1)or \Config\PageRuntime\database_abort();
         echo "success";
 }
 if($num!=0){

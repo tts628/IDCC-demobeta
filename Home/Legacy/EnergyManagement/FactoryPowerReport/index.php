@@ -312,7 +312,7 @@ order by '日期' ";
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $data_date = array();
@@ -360,7 +360,7 @@ AND TRY_CONVERT(datetime, [Time]) IS NOT NULL
 $stmt = \Config\SqlBridge\query($conn, $sql);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 while ($row = \Config\SqlBridge\fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {

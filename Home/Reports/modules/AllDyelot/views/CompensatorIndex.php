@@ -73,12 +73,12 @@ if ($cachedCreationTime === null || !is_numeric($cachedCreationTime)) {
     // Execute the statement
     if (!\Config\SqlBridge\execute($allDyelotStmt)) {
         // Handle invalid sql execution
-        var_dump(\Config\SqlBridge\errors());
+        \Config\PageRuntime\debug(\Config\SqlBridge\errors());
         throw new Exception('Query error on allDyelotStmt');
     }
 
     while ($row = \Config\SqlBridge\fetch_array($allDyelotStmt, SQLSRV_FETCH_ASSOC)) {
-        $lastCreationTime = $row["CreationTime"]->format("Ymd His");
+        $lastCreationTime = \Config\PageRuntime\format_date($row["CreationTime"] ?? null, "Ymd His");
     }
     $lastTimeStamp = strtotime($lastCreationTime);
 

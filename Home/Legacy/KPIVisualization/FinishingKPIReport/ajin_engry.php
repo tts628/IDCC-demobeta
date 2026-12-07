@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -40,7 +40,7 @@ for ($i = 0; $i < 24; $i++) {
         $hour2 = $day . ':59:59.999';
     }
     $sql = "select PowerUsage,SteamUsage,WaterUsage from DyeEnergyUsage WHERE StartTime>='$hour1' AND StartTime<='$hour2'";
-    $result = \Config\SqlBridge\query($link, $sql) or die("sql error" . \Config\SqlBridge\errors());
+    $result = \Config\SqlBridge\query($link, $sql) or \Config\PageRuntime\database_abort();
     while ($row = \Config\SqlBridge\fetch_array($result)) {
         $Dye_PowerUsage_hour += $row['PowerUsage'];
         $Dye_SteamUsage_hour += $row['SteamUsage'];
@@ -48,7 +48,7 @@ for ($i = 0; $i < 24; $i++) {
     }
 
     $sql1 = "select PowerUsage,SteamUsage,WaterUsage from FinishEnergyUsage WHERE StartTime>='$hour1' AND StartTime<='$hour2'";
-    $result1 = \Config\SqlBridge\query($link, $sql1) or die("sql error" . \Config\SqlBridge\errors());
+    $result1 = \Config\SqlBridge\query($link, $sql1) or \Config\PageRuntime\database_abort();
     while ($row1 = \Config\SqlBridge\fetch_array($result1)) {
         $Finish_PowerUsage_hour += $row1['PowerUsage'];
         $Finish_SteamUsage_hour += $row1['SteamUsage'];

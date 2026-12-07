@@ -10,7 +10,7 @@ $conn = $dbMapper->getLink(['IDCC', "ReturnDatesAsStrings"]);
 
 // 處理資料庫連結錯誤，回傳json格式
 if ($conn === false) {
-    die(json_encode(array("status" => "error", "message" => "Database connection failed", "error" => \Config\SqlBridge\errors())));
+    \Config\PageRuntime\database_abort();
 }
 //====================Mapping映射(依據前端傳來的數據做映射)=====================
 $tableNames = [
@@ -203,11 +203,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             // sqlsrv預處理語句成功返回$stmt
             $stmt = \Config\SqlBridge\prepare($conn, $sql, $params);
             if ($stmt === false) {
-                throw new Exception(print_r(\Config\SqlBridge\errors(), true));
+                throw new Exception(\Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
             }
             // sqlsrv執行語句成功返回true
             if (!\Config\SqlBridge\execute($stmt)) {
-                throw new Exception(print_r(\Config\SqlBridge\errors(), true));
+                throw new Exception(\Config\PageRuntime\debug(\Config\SqlBridge\errors(), true));
             }
             //====================執行下載CSV========================
             writeToCSV_V3($stmt, $selectedOption_machine_number, $startDateTime, $endDateTime);

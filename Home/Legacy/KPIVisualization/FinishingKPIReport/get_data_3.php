@@ -1,4 +1,8 @@
 <?php
+$T01_speed = null;
+$T03_speed = null;
+$T05_speed = null;
+
 // ini_set('display_errors', '1');
 // error_reporting(E_ALL);
 // require_once('./common/database.php');
@@ -55,7 +59,7 @@
 
 
 <?php
-ini_set('display_errors', '1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");

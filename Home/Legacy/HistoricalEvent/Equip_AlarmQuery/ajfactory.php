@@ -1,5 +1,5 @@
 <?php
-ini_set('display_errors','1');
+// Error display follows the server configuration; diagnostics remain in the PHP log.
 error_reporting(E_ALL);
 
 require_once realpath($_SERVER['DOCUMENT_ROOT'] . "/common/autoload.php");
@@ -67,7 +67,7 @@ strlen($machine_name_text) > 15){
 }
 // echo $factory_name;
 $sql="select Name from $factory_name";
-$result=\Config\SqlBridge\query($link,$sql)or die("sql error".\Config\SqlBridge\errors());
+$result=\Config\SqlBridge\query($link,$sql)or \Config\PageRuntime\database_abort();
 // $res = '';
 $res = '<option value="Allmachine">'.$machine_name_text.'</option>';//翻譯
 while($row=\Config\SqlBridge\fetch_array($result)){

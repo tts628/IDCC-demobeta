@@ -87,7 +87,7 @@ $params = array($yesterdayStartTime, $todayStartTime);
 $stmt = \Config\SqlBridge\query($link, $sql, $params);
 
 if ($stmt === false) {
-    die(print_r(\Config\SqlBridge\errors(), true));
+    \Config\PageRuntime\database_abort();
 }
 
 $usage_data = [];

@@ -62,7 +62,7 @@ class DateLimitModel
             // Execute the statement
             if (!\Config\SqlBridge\execute($dateLimitStmt)) {
                 // Handle invalid sql execution
-                var_dump(\Config\SqlBridge\errors());
+                \Config\PageRuntime\debug(\Config\SqlBridge\errors());
                 throw new Exception('Query error on dateLimitStmt');
             }
 
