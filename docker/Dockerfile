@@ -31,6 +31,7 @@ COPY --chown=www-data:www-data . /var/www/html/DemoBeta/
 
 RUN a2enconf idcc \
     && mkdir -p /var/www/html/DemoBeta/env \
+    && test -f /var/www/html/DemoBeta/common/images/logo_header.png \
     && test -f /var/www/html/DemoBeta/common/IDCC_plugin/jquery/jquery.min.js \
     && ln -s /var/www/html/DemoBeta/common /var/www/html/common \
     && apache2ctl -t \
