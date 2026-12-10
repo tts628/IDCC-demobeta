@@ -16,10 +16,10 @@ $lang->load("production");
     <title><?php echo $lang->line("header.web_title"); ?></title>
     <?php require_once realpath($rootPath . '/common/legacyTemplate/head.php'); ?>
     <link rel="stylesheet" href="/common/IDCC_plugin/bootstrap-5.0.0-dist/css/bootstrap.css">
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/exporting.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/export-data.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="true"></script>
+    
+    
+    
     <style>
         .mdl-card__title-text {
             color: #ffffff;

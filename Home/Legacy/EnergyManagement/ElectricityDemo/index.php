@@ -679,10 +679,10 @@ $jsonData_total_power_consumption_linechart = json_encode($data_total_power_cons
   <script src="monitor.js"></script>
 
   <!-- 外部JS CSS資料 -->
-  <script src="https://code.highcharts.com/highcharts.js"></script>
-  <script src="https://code.highcharts.com/modules/no-data-to-display.js"></script>
+  <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="true"></script>
+  
 
-  <script src="https://code.highcharts.com/modules/exporting.js"></script>
+  
   <script src="http://www.jq22.com/jquery/jquery-1.10.2.js"></script>
 
   <link rel="stylesheet" type="Wtext/css" href="chart.css">
@@ -706,7 +706,7 @@ $jsonData_total_power_consumption_linechart = json_encode($data_total_power_cons
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-  <script src="https://code.highcharts.com/highcharts.js"></script>
+  
   <style>
     .form-container {
       width: 150px;

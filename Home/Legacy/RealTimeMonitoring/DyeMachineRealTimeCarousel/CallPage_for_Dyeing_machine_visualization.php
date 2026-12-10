@@ -12,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="../../common/js/jquery.js"></script>
 
-    <script src="../../common/highcharts/highcharts.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
     <script type="text/javascript" language="javascript">
         // var webURLs ='<?php //echo $_GET['web_name']; ?>';
         // webURLs=webURLs.split(",");

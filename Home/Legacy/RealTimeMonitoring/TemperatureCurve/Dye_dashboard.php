@@ -12,16 +12,16 @@ date_default_timezone_set("Asia/Taipei");
 <!doctype html>
 <html>
 <head>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts-more.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts-3d.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/sankey.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/variable-pie.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/organization.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/cylinder.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/solid-gauge.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
+    
+    
+    
+    
+    
+    
+    
     <!-- <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.src.js"></script> -->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
+    
     <title>染機總覽</title>
     <?php require_once($rootPath . '/common/legacyTemplate/head.php');?>
     <script src="/common/IDCC_plugin/bootstrap-5.0.0-dist/js/bootstrap.js"></script>

@@ -12,9 +12,9 @@
             right: 0;
         }
     </style>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/no-data-to-display.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
+    
+    
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">

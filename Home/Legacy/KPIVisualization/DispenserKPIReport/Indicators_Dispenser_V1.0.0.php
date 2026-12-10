@@ -13,7 +13,7 @@ $lang->load("home_index");
     <!-- 模板預設 -->
 
     <!-- 插件引用 -->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
     <!--    <script src="./common/highcharts/modules/series-label.js"></script>-->
     <link rel="stylesheet" href="/common/IDCC_plugin/bootstrap-5.0.0-dist/css/bootstrap.css">
 

@@ -277,13 +277,13 @@ $lang->load("menu");
         }
     </style>
     <!-- 插件引用 -->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
     <link href="/common/IDCC_plugin/bootstrap-5.0.0-dist/css/bootstrap.min.css" rel="stylesheet">
 
     <script src="/common/IDCC_plugin/deprecated/DataTables/DataTables/js/jquery.dataTables.js"></script>
     <link rel="stylesheet" type="text/css"
         href="/common/IDCC_plugin/deprecated/DataTables/DataTables/css/jquery.dataTables.css">
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/data.js"></script>
+    
 
     <link rel="stylesheet" type="text/css" href="/common/IDCC_plugin/gauge/jquery-gauge.css">
     <script src="/common/IDCC_plugin/gauge/jquery-gauge.min.js"></script>

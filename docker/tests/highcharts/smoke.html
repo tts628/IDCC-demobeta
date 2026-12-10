@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>IDCC chart tests</title>
+<div id="basic" style="width:600px;height:350px"></div><div id="gauge" style="width:350px;height:300px"></div><div id="flow" style="width:600px;height:350px"></div><div id="quiet" style="width:500px;height:300px"></div><pre id="result">RUNNING</pre>
+<script>window.testErrors=[];window.addEventListener('error',e=>window.testErrors.push(e.message));</script>
+<script src="../../../common/IDCC_plugin/highcharts-idcc.js"></script>
+<script>
+try {
+ const h=window.Highcharts; if(h.version!=='8.1.2')throw Error('Wrong version');
+ const c=h.chart('basic',{chart:{animation:false},title:{text:'IDCC export test'},accessibility:{enabled:false},series:[{name:'Weight',data:[1,2,3]}]});
+ if(!c.getCSV().includes('Weight'))throw Error('CSV export missing');
+ if(!c.getTable().includes('<table'))throw Error('Table export missing');
+ if(!c.getSVG().includes('<svg'))throw Error('SVG export missing');
+ const g=h.chart('gauge',{chart:{type:'solidgauge',animation:false},title:{text:'Gauge'},accessibility:{enabled:false},yAxis:{min:0,max:100},series:[{data:[42]}]});
+ const f=h.chart('flow',{title:{text:'Flow'},accessibility:{enabled:false},series:[{type:'sankey',keys:['from','to','weight'],data:[['A','B',3]]}]});
+ window.originalHighcharts=h; window.originalChart=c;
+ window.testChecks=['core','CSV export','HTML table export','SVG export','solid gauge','sankey'];
+} catch(e){window.testErrors.push(e.message);}
+</script>
+<script src="../../../common/IDCC_plugin/highcharts-idcc.js"></script>
+<script src="../../../common/IDCC_plugin/highcharts-idcc.js" data-idcc-exporting="false"></script>
+<script>
+const quiet=Highcharts.chart('quiet',{title:{text:'No added menu'},accessibility:{enabled:false},series:[{data:[1]}]});
+if(quiet.exportSVGElements && quiet.exportSVGElements.length)window.testErrors.push('An export menu was added to a page that did not request it');
+window.testChecks.push('original export menu visibility');
+</script>
+<script src="../../../common/IDCC_plugin/highcharts-idcc.js" data-idcc-exporting="true"></script>
+<script>
+if(!Highcharts.getOptions().exporting.enabled)window.testErrors.push('Export options not restored');
+if(window.Highcharts!==window.originalHighcharts||window.Highcharts.charts[window.originalChart.index]!==window.originalChart)window.testErrors.push('Duplicate bundle replaced existing charts');
+window.testChecks.push('duplicate loading preserves existing charts');
+document.getElementById('result').textContent=JSON.stringify({checks:window.testChecks,errors:window.testErrors});
+</script>

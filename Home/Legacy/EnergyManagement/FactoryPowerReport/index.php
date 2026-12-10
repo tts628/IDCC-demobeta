@@ -710,9 +710,9 @@ $jsonData_total_power_consumption_linechart = json_encode($data_total_power_cons
     <!-- <script src="monitor.js"></script> -->
 
     <!-- 外部JS CSS資料 -->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/no-data-to-display.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/exporting.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="true"></script>
+    
+    
     <script src="/common/IDCC_plugin/bootstrap-5.0.0-dist/js/bootstrap.js"></script>
 
     <link rel="stylesheet" type="Wtext/css" href="chart.css">

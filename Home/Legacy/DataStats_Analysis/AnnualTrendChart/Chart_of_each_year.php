@@ -5,10 +5,10 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
     <!-- Include the JS for AG Grid -->
     <script src="/common/IDCC_plugin/ag-grid/ag-grid-community.min.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts-3d.js"></script>
+    
     <!-- 引入 Highcharts 主题 -->
     <script src="/common/IDCC_plugin/deprecated/highcharts/themes/high-contrast-light.js"></script>
     <script src="/common/IDCC_plugin/jquery/jquery.min.js"></script>

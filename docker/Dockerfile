@@ -29,7 +29,8 @@ COPY docker/apache.conf /etc/apache2/conf-available/idcc.conf
 COPY docker/health.php docker/healthcheck.php /opt/idcc/
 COPY --chown=www-data:www-data . /var/www/html/DemoBeta/
 
-RUN a2enconf idcc \
+RUN python3 /var/www/html/DemoBeta/docker/build-highcharts.py \
+    && a2enconf idcc \
     && mkdir -p /var/www/html/DemoBeta/env \
     && test -f /var/www/html/DemoBeta/common/images/logo_header.png \
     && test -f /var/www/html/DemoBeta/common/IDCC_plugin/jquery/jquery.min.js \

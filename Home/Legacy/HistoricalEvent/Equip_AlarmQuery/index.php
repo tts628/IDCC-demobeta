@@ -42,11 +42,11 @@ $lang->load("alarm");
     </style>
     <!-- 插件引用 -->
     <link rel="stylesheet" href="/common/IDCC_plugin/bootstrap-5.0.0-dist/css/bootstrap.min.css">
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/variable-pie.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/exporting.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/export-data.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="true"></script>
+    
+    
+    
+    
     <!-- 插件引用 -->
 </head>
 

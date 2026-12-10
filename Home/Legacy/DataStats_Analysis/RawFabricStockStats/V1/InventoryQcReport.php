@@ -68,10 +68,10 @@ function Readcsv($filepath)
         <script src="C:/var/www/LAIDCC/Highcharts-10.2.0/code/modules/accessibility.js"></script>
         <script src="C:/var/www/LAIDCC/Highcharts-10.2.0/code/modules/data.js"></script>
         <script src="C:/var/www/LAIDCC/Highcharts-10.2.0/code/modules/no-data-to-display.js"></script> -->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/data.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/no-data-to-display.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
+    
+    
+    
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>

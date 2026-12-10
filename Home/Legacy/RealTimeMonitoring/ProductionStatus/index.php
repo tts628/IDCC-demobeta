@@ -66,15 +66,15 @@ date_default_timezone_set("Asia/Taipei");
             flex-grow: 1;
         }
     </style>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts-more.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts-3d.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/sankey.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/variable-pie.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/organization.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/cylinder.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/solid-gauge.js"></script>
-    <script src="/common/IDCC_plugin/deprecated/highcharts/modules/accessibility.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
+    
+    
+    
+    
+    
+    
+    
+    
 
     <title>
         <?php echo $lang->line("header.web_title"); ?>

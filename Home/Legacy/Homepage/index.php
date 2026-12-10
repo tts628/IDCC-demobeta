@@ -17,7 +17,7 @@ $lang->load("home_index");
     <!-- 插件引用 -->
     <?php require_once __DIR__ . '/../../../common/legacyTemplate/head.php'; ?>
     <!--    <script src="./common/highcharts/modules/series-label.js"></script>-->
-    <script src="/common/IDCC_plugin/deprecated/highcharts/highcharts.js"></script>
+    <script src="/common/IDCC_plugin/highcharts-idcc.js?v=8.1.2-idcc1" data-idcc-exporting="false"></script>
     <link rel="stylesheet" href="/common/IDCC_plugin/bootstrap-5.0.0-dist/css/bootstrap.css">
 
     <!-- 插件引用 -->
